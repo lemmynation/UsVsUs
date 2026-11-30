@@ -56,6 +56,15 @@ export default function PrivacyPage() {
               answers.
             </li>
             <li>
+              <strong>Where your visit came from</strong>: a campaign tag on the link (like &quot;invite&quot;) or the
+              name of the website that linked here (just the site, like &quot;facebook.com&quot;, never the page). It
+              sits in a cookie for 30 days so we can tell which links bring people who actually play.
+            </li>
+            <li>
+              <strong>On your phone only</strong>: the nickname you used last (so you don&apos;t retype it) and whether
+              game sounds are on. These stay in your browser and are never sent to us.
+            </li>
+            <li>
               <strong>Feedback you choose to give</strong> after a game: a rating and, if you write one, a comment. We
               read it without names, and it&apos;s unlinked from your room when the room is deleted.
             </li>

@@ -26,6 +26,8 @@ export interface Metrics {
     /** Live reactions sent per finished game. */
     reactionsPerGame: number | null;
   };
+  /** Sprint 1 validation: where players come from, whether invites convert, and whether people return. */
+  growth: Growth;
   /** Mutation Machine (UsVsUs 4.2 doc 11): does a match finish, and does anyone sit idle? */
   chaos: {
     matchesStarted: number;
@@ -65,6 +67,151 @@ export interface Metrics {
 export interface Spread {
   median: number;
   p90: number;
+}
+
+export interface Growth {
+  /** Visits (landing page and invite links) → rooms → finished games, per first-touch source. */
+  sources: Array<{
+    source: string;
+    visits: number;
+    roomsCreated: number;
+    playersJoined: number;
+    gamesFinished: number;
+  }>;
+  /** Room creators per home-page visitor (counts, not linked people). */
+  visitToRoom: Rate;
+  /** Rooms that shared an invite and got at least one player in afterwards. */
+  inviteConversion: Rate;
+  /** Joins credited to an invite link, per invite-link visit. */
+  inviteOpenToJoin: Rate;
+  /** Rooms that saw a pack (for sale, or "coming soon") and tapped interest or checkout. */
+  premiumInterest: Rate;
+  /** Hosts shown the priced "coming soon" card who tapped that they'd pay it. */
+  priceInterest: Rate;
+  retention: Retention;
+}
+
+export interface Retention {
+  /** People whose first activity falls in the window (none in the look-back before it). */
+  cohort: number;
+  /** Came back on day 1 / 7 / 30 after their first day; only people that old are counted. */
+  d1: Rate;
+  d7: Rate;
+  d30: Rate;
+  /** Cohort members active on two or more different days. */
+  returning: Rate;
+}
+
+/** Things a player does in a game (each recorded with their anonymous id). */
+const ACTIVITY_EVENTS = new Set([
+  "room_created",
+  "player_joined",
+  "game_started",
+  "question_answered",
+  "rematch_started",
+  "chaos_match_started",
+  "contribution_submitted",
+]);
+
+/**
+ * Day-N retention: a person's first activity starts day 0; they count for day N if they did
+ * anything in [N, N+1) days after it. People who can't have reached day N yet are left out.
+ * `events` should reach back before `from` (the admin page loads 31 extra days) so returning
+ * players aren't mistaken for new ones.
+ */
+export function computeRetention(events: AnalyticsEvent[], window: { from: Date; now: Date }): Retention {
+  const first = new Map<string, number>();
+  const activity = new Map<string, number[]>();
+  for (const e of events) {
+    if (!e.anonymousSessionId || !ACTIVITY_EVENTS.has(e.eventName)) continue;
+    const t = Date.parse(e.createdAt);
+    const id = e.anonymousSessionId;
+    if (!first.has(id) || t < first.get(id)!) first.set(id, t);
+    activity.set(id, [...(activity.get(id) ?? []), t]);
+  }
+  const from = window.from.getTime();
+  const now = window.now.getTime();
+  const cohort = [...first].filter(([, t]) => t >= from && t <= now);
+
+  const dayN = (n: number): Rate => {
+    let eligible = 0;
+    let back = 0;
+    for (const [id, start] of cohort) {
+      if (start + (n + 1) * DAY_MS > now) continue;
+      eligible++;
+      if (activity.get(id)!.some((t) => t >= start + n * DAY_MS && t < start + (n + 1) * DAY_MS)) back++;
+    }
+    return rate(back, eligible);
+  };
+  const returning = cohort.filter(([id, start]) => activity.get(id)!.some((t) => t >= start + DAY_MS)).length;
+
+  return { cohort: cohort.length, d1: dayN(1), d7: dayN(7), d30: dayN(30), returning: rate(returning, cohort.length) };
+}
+
+function growthMetrics(inWindow: AnalyticsEvent[], all: AnalyticsEvent[], window: { from: Date; now: Date }): Growth {
+  const named = (name: string) => inWindow.filter((e) => e.eventName === name);
+  const sourceOf = (e: AnalyticsEvent) => String(e.properties.source ?? "unknown");
+
+  const rows = new Map<string, Growth["sources"][number]>();
+  const row = (source: string) => {
+    const r = rows.get(source) ?? { source, visits: 0, roomsCreated: 0, playersJoined: 0, gamesFinished: 0 };
+    rows.set(source, r);
+    return r;
+  };
+  for (const e of [...named("landing_view"), ...named("invite_opened")]) row(sourceOf(e)).visits++;
+  const roomSource = new Map<string, string>();
+  for (const e of named("room_created")) {
+    row(sourceOf(e)).roomsCreated++;
+    if (e.roomId) roomSource.set(e.roomId, sourceOf(e));
+  }
+  for (const e of named("player_joined")) row(sourceOf(e)).playersJoined++;
+  const finishedRooms = new Set(named("game_completed").flatMap((e) => (e.roomId ? [e.roomId] : [])));
+  for (const id of finishedRooms) if (roomSource.has(id)) row(roomSource.get(id)!).gamesFinished++;
+
+  const landings = named("landing_view");
+  const landingVisitors =
+    new Set(landings.flatMap((e) => (e.anonymousSessionId ? [e.anonymousSessionId] : []))).size +
+    landings.filter((e) => !e.anonymousSessionId).length;
+  const creators = new Set(named("room_created").flatMap((e) => (e.anonymousSessionId ? [e.anonymousSessionId] : [])));
+
+  // Invite conversion: a share followed by someone joining that same room.
+  const firstShare = new Map<string, string>();
+  for (const e of named("invite_shared")) {
+    if (!e.roomId) continue;
+    const prev = firstShare.get(e.roomId);
+    if (!prev || e.createdAt < prev) firstShare.set(e.roomId, e.createdAt);
+  }
+  const convertedRooms = new Set(
+    named("player_joined").flatMap((e) =>
+      e.roomId && firstShare.has(e.roomId) && e.createdAt >= firstShare.get(e.roomId)! ? [e.roomId] : [],
+    ),
+  );
+  const inviteJoins = named("player_joined").filter((e) => e.properties.source === "invite").length;
+
+  const packRooms = new Set(named("premium_pack_viewed").flatMap((e) => (e.roomId ? [e.roomId] : [])));
+  const interested = new Set(
+    [...named("premium_interest"), ...named("premium_price_interest"), ...named("checkout_started")].flatMap((e) =>
+      e.roomId && packRooms.has(e.roomId) ? [e.roomId] : [],
+    ),
+  );
+
+  // Per host (their anonymous id), not per room: one keen host with three rooms counts once.
+  const hosts = (list: AnalyticsEvent[]) =>
+    new Set(list.flatMap((e) => (e.anonymousSessionId ? [e.anonymousSessionId] : [])));
+  const pricedHosts = hosts(named("premium_pack_viewed").filter((e) => e.properties.comingSoon === true));
+  const wouldPay = [...hosts(named("premium_price_interest"))].filter((id) => pricedHosts.has(id));
+
+  return {
+    sources: [...rows.values()].sort((a, b) => b.visits + b.roomsCreated - (a.visits + a.roomsCreated)),
+    // First visits carry no player id yet, so this compares counts (it can pass 100% if people
+    // bookmark the create page); it's still the trend to watch.
+    visitToRoom: rate(creators.size, landingVisitors),
+    inviteConversion: rate(convertedRooms.size, firstShare.size),
+    inviteOpenToJoin: rate(inviteJoins, named("invite_opened").length),
+    premiumInterest: rate(interested.size, packRooms.size),
+    priceInterest: rate(wouldPay.length, pricedHosts.size),
+    retention: computeRetention(all, window),
+  };
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -277,6 +424,7 @@ export function computeMetrics(events: AnalyticsEvent[], window: { from: Date; n
       rematchRate: rate([...roomsWith("rematch_started")].filter((id) => completed.has(id)).length, completed.size),
       reactionsPerGame: completedGames > 0 ? named("reaction_sent").length / completedGames : null,
     },
+    growth: growthMetrics(inWindow, events, window),
     chaos: chaosMetrics(inWindow),
     health: {
       joinFailureRate: rate(hardJoinFailures, hardJoinFailures + joins),

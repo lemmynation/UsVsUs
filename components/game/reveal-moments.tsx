@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { STREAK_CALLOUT } from "@/lib/game/moments";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { play } from "@/lib/sound";
 import type { GameView } from "@/types/game";
 
-/** How long the "3 · 2 · 1" lasts before the answers flip. */
-export const DRUMROLL_MS = 1200;
+/** How long the "3 · 2 · 1" lasts before the answers flip: long enough to lean in, short enough to keep pace. */
+export const DRUMROLL_MS = 1500;
 /** A phone that arrives later than this into a reveal (refresh, slow network) skips the drumroll. */
 const LATE_ARRIVAL_MS = 2500;
 
@@ -30,15 +31,34 @@ export function useDrumroll(phaseAgeMs: number): boolean {
 export function Drumroll() {
   const [n, setN] = useState(3);
   useEffect(() => {
+    play("tick");
     const step = DRUMROLL_MS / 3;
-    const timer = setInterval(() => setN((x) => Math.max(1, x - 1)), step);
+    const timer = setInterval(
+      () =>
+        setN((x) => {
+          if (x > 1) play("tick");
+          return Math.max(1, x - 1);
+        }),
+      step,
+    );
     return () => clearInterval(timer);
   }, []);
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-2 py-10" role="status">
-      <span className="text-muted-foreground text-base">And the answer is…</span>
-      <span key={n} className="font-heading animate-in zoom-in-50 fade-in text-7xl font-extrabold duration-300">
-        {n}
+    <div className="flex flex-1 flex-col items-center justify-center gap-3 py-10" role="status">
+      <span className="text-muted-foreground text-lg font-semibold">And the answer is…</span>
+      <span className="relative grid size-36 place-items-center">
+        {/* The ring pulses on each beat; the number pops in. Both stay still with reduced motion. */}
+        <span
+          key={`ring-${n}`}
+          aria-hidden
+          className="border-mode-gradient animate-in zoom-in-75 fade-in absolute inset-0 rounded-full border-4 duration-500"
+        />
+        <span
+          key={n}
+          className="font-heading text-mode-gradient animate-in zoom-in-50 fade-in text-8xl font-extrabold duration-300"
+        >
+          {n}
+        </span>
       </span>
     </div>
   );
@@ -59,7 +79,8 @@ export function Callouts({ moments, nameOf }: { moments: GameView["moments"]; na
       {lines.map((line) => (
         <span
           key={line}
-          className="animate-in zoom-in-90 fade-in bg-mode-gradient fill-mode-both rounded-full px-4 py-2 text-base font-bold text-[oklch(0.18_0.04_300)] delay-300 duration-500"
+          className="stamp-in-soft bg-mode-gradient rounded-full border-2 border-(--us-ink) px-4 py-2 text-lg font-extrabold text-[oklch(0.18_0.04_300)] shadow-[3px_3px_0_0_var(--us-ink)]"
+          style={{ animationDelay: "350ms" }}
         >
           {line}
         </span>

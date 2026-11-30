@@ -85,6 +85,15 @@ describe("premium view", () => {
     expect((await premiumView(room.id)).enabled).toBe(false);
   });
 
+  it("shows the mode's packs as coming soon, with the proposed price, while payments are off", async () => {
+    build(null);
+    const room = await setup();
+    const view = await premiumView(room.id);
+    expect(view.packs).toEqual([]);
+    expect(view.comingSoon?.length).toBeGreaterThan(0);
+    for (const pack of view.comingSoon ?? []) expect(pack.price).toBe("₱99");
+  });
+
   it("is hidden for modes with no packs", async () => {
     const room = await setup("friends", ["Ana"]);
     expect(await premiumView(room.id)).toMatchObject({ enabled: false, packs: [] });

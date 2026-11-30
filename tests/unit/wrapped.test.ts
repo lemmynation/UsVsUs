@@ -190,6 +190,18 @@ describe("buildWrapped: 2-player", () => {
     expect(wrappedHeadline(report, "lem")).toBe("It's a tie! 🤝");
   });
 
+  it("says who read the other better in 2-player games, from each side and on the share card", () => {
+    const plays = [
+      // Lem answers about himself; Ana guesses right → Ana scores.
+      play("couple", [0, 0], q("m1", "mind_reader"), [r("lem", { optionId: "a" }), r("ana", { optionId: "a" })], "lem"),
+    ];
+    const report = buildWrapped(input("couple", plays));
+    expect(report.winnerIds).toEqual(["ana"]);
+    expect(wrappedHeadline(report, "ana")).toBe("You know Lem better 👑");
+    expect(wrappedHeadline(report, "lem")).toBe("Ana knows you better 👑");
+    expect(wrappedHeadline(report, null)).toBe("Ana knows Lem better 👑");
+  });
+
   it("has no winner or Us Score when the game ended early", () => {
     const plays = [
       play("couple", [0, 0], q("m1", "mind_reader"), [r("lem", { optionId: "a" }), r("ana", { optionId: "a" })], "lem"),

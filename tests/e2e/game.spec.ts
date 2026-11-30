@@ -113,8 +113,9 @@ test("Couple: a full game through all three game types ends with a Game Score wi
   }
 
   // Ana guessed 3 Mind Reader questions to Lem's 2, so Ana wins (925 to 825).
-  await expect(guest.getByRole("heading", { name: "You win! 🏆" })).toBeVisible();
-  await expect(host.getByRole("heading", { name: "Ana wins! 🏆" })).toBeVisible();
+  // The headline says what the points measure (who read the other better), not "You win!".
+  await expect(guest.getByRole("heading", { name: "You know Lem better 👑" })).toBeVisible();
+  await expect(host.getByRole("heading", { name: "Ana knows you better 👑" })).toBeVisible();
   await expect(host.getByText("925")).toBeVisible();
   expect(prompts.size).toBe(15); // no repeats within a game
 

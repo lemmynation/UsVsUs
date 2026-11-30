@@ -38,4 +38,9 @@ export interface PremiumView {
   }>;
   /** A checkout was started and hasn't been confirmed yet. */
   pendingCheckout: boolean;
+  /**
+   * While payments are off: the mode's packs shown as "coming soon" with the proposed price (nothing
+   * to buy), so the host can say they'd play one. Measures demand before anyone can pay.
+   */
+  comingSoon?: Array<{ slug: string; name: string; emoji: string; tagline: string; price: string }>;
 }

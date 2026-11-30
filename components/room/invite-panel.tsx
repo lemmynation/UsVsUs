@@ -3,6 +3,7 @@
 import { Check, Copy, Share2 } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
+import { withTags } from "@/lib/analytics/attribution";
 import { trackClient } from "@/lib/client-api";
 
 const noSubscribe = () => () => {};
@@ -12,11 +13,27 @@ function useBrowserValue<T>(read: () => T, serverValue: T): T {
   return useSyncExternalStore(noSubscribe, read, () => serverValue);
 }
 
-export function InvitePanel({ roomId, joinCode }: { roomId: string; joinCode: string }) {
+/**
+ * The room code and the one thing a host needs to do first: get the link to the others.
+ * Phones get the native share sheet (Messenger, Viber, SMS…); everything gets Copy link.
+ * Once the room is full it shrinks to a single line so Start moves up.
+ */
+export function InvitePanel({
+  roomId,
+  joinCode,
+  gameName = "Us vs. Us",
+  full = false,
+}: {
+  roomId: string;
+  joinCode: string;
+  gameName?: string;
+  full?: boolean;
+}) {
   const origin = useBrowserValue(() => window.location.origin, "");
   const canShare = useBrowserValue(() => typeof navigator.share === "function", false);
   const [copied, setCopied] = useState(false);
-  const inviteUrl = `${origin}/join/${joinCode}`;
+  // Tagged so the dashboard can tell invite arrivals from other visits (see lib/analytics/attribution.ts).
+  const inviteUrl = origin ? withTags(`${origin}/join/${joinCode}`, "invite") : `/join/${joinCode}`;
 
   async function copy() {
     try {
@@ -33,7 +50,7 @@ export function InvitePanel({ roomId, joinCode }: { roomId: string; joinCode: st
     try {
       await navigator.share({
         title: "Us vs. Us",
-        text: `Join my Us vs. Us room — code ${joinCode}`,
+        text: `Play ${gameName} with me on Us vs. Us! Tap to join, no app needed (code ${joinCode}).`,
         url: inviteUrl,
       });
       trackClient("invite_shared", { method: "native" }, roomId);
@@ -41,6 +58,20 @@ export function InvitePanel({ roomId, joinCode }: { roomId: string; joinCode: st
       if (err instanceof DOMException && err.name === "AbortError") return; // user closed the sheet
       await copy();
     }
+  }
+
+  if (full) {
+    return (
+      <p className="bg-card flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-base">
+        <span>Everyone&apos;s in 🎉</span>
+        <span className="text-muted-foreground">
+          Code{" "}
+          <span className="text-foreground font-mono font-semibold" data-testid="join-code">
+            {joinCode}
+          </span>
+        </span>
+      </p>
+    );
   }
 
   return (
@@ -52,6 +83,7 @@ export function InvitePanel({ roomId, joinCode }: { roomId: string; joinCode: st
         <p className="font-mono text-5xl font-bold tracking-[0.2em]" data-testid="join-code">
           {joinCode}
         </p>
+        <p className="text-muted-foreground text-sm">Send the link: they tap it and they&apos;re in. No app needed.</p>
       </div>
       <div className="flex gap-3">
         {canShare && (

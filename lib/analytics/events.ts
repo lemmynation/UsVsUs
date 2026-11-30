@@ -35,6 +35,12 @@ export const CLIENT_EVENTS = [
   "wrapped_shared",
   "play_again_clicked",
   "premium_pack_viewed",
+  // Sprint 1 validation: someone opened an invite link (/join/<code>), and "I'd play this" on a pack
+  // shown as coming soon while payments are off.
+  "invite_opened",
+  "premium_interest",
+  // "I'd pay ₱99" on the same card: interest at the proposed price, counted apart.
+  "premium_price_interest",
   // Sent when a phone gets its connection back (it can't report while offline).
   "connection_restored",
 ] as const;

@@ -16,7 +16,9 @@ export function JoinCodeForm({ compact = false }: { compact?: boolean }) {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   // Keep anything typed before the page's code loaded (slow phones).
-  useEffect(() => takeTypedValue("code", setCode), []);
+  useEffect(() => {
+    takeTypedValue("code", setCode);
+  }, []);
 
   function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

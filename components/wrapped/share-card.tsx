@@ -5,7 +5,7 @@
  * because the card is seen by people outside the room. Circle cards show badge
  * winners only — never who voted for whom.
  */
-import { CATEGORY_META, formatNames, GAME_TYPE_META, percentOf, wrappedHeadline } from "@/lib/game/presentation";
+import { CATEGORY_META, formatNames, percentOf, wrappedHeadline } from "@/lib/game/presentation";
 import { MODE_META } from "@/lib/modes";
 import type { WrappedReport } from "@/types/game";
 import type { Mode } from "@/types/room";
@@ -33,6 +33,8 @@ export function ShareCard({ report, site }: { report: WrappedReport; site: strin
   const twoPlayer = report.mode !== "circle";
   const subtitle = report.roomName ?? `${MODE_META[report.mode].label} night`;
   const topCategory = report.categories[0];
+  const nick = (id: string) => report.players.find((p) => p.id === id)?.nickname ?? "?";
+  const twist = report.highlight?.kind === "disagreement" ? report.highlight : null;
 
   return (
     <div
@@ -42,22 +44,26 @@ export function ShareCard({ report, site }: { report: WrappedReport; site: strin
         display: "flex",
         flexDirection: "column",
         backgroundColor: BG,
-        backgroundImage: `radial-gradient(circle at 50% 0%, ${from}55, ${BG} 60%)`,
+        backgroundImage: `radial-gradient(circle at 50% 0%, ${from}66, ${BG} 62%)`,
         color: FG,
-        padding: "110px 90px 90px",
+        padding: "100px 84px 80px",
         fontSize: 40,
-        gap: 48,
+        gap: 44,
+        // Sections spread over the card, so a short report doesn't leave a hole above the footer.
+        justifyContent: "space-between",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
-        <div style={{ display: "flex", fontSize: 34, letterSpacing: 8, color: MUTED }}>US VS. US · WRAPPED</div>
-        <div style={{ display: "flex", fontSize: 44, color: MUTED, textAlign: "center" }}>{subtitle}</div>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+        <div style={{ display: "flex", fontSize: 32, letterSpacing: 8, color: MUTED }}>
+          {`US VS. US · ${subtitle.toUpperCase()}`}
+        </div>
         <div
           style={{
             display: "flex",
-            fontSize: 104,
-            lineHeight: 1.1,
+            fontSize: 92,
+            lineHeight: 1.08,
             textAlign: "center",
+            justifyContent: "center",
             backgroundImage: gradient,
             backgroundClip: "text",
             color: "transparent",
@@ -67,47 +73,50 @@ export function ShareCard({ report, site }: { report: WrappedReport; site: strin
         </div>
       </div>
 
+      {/* The roast is the line people quote: big, near the top. */}
+      <div style={{ display: "flex", justifyContent: "center", textAlign: "center", fontSize: 62, lineHeight: 1.22 }}>
+        {`“${report.roast}”`}
+      </div>
+
       {report.usScore !== null && (
         <div style={{ display: "flex", justifyContent: "center" }}>
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
               alignItems: "center",
-              padding: "36px 90px",
+              gap: 36,
+              padding: "28px 64px",
               borderRadius: 60,
               backgroundImage: gradient,
               color: BG,
             }}
           >
-            <div style={{ display: "flex", fontSize: 40 }}>Us Score</div>
-            <div style={{ display: "flex", alignItems: "baseline", fontSize: 200, lineHeight: 1 }}>
+            <div style={{ display: "flex", alignItems: "baseline", fontSize: 170, lineHeight: 1 }}>
               {report.usScore}
-              <span style={{ fontSize: 64 }}>/100</span>
+              <span style={{ fontSize: 56 }}>/100</span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", fontSize: 40, lineHeight: 1.15 }}>
+              <span>Us</span>
+              <span>Score</span>
             </div>
           </div>
         </div>
       )}
 
       {twoPlayer ? (
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           {report.players.map((p) => (
             <Row key={p.id} left={p.nickname} right={`${p.points} pts`} highlight={report.winnerIds?.[0] === p.id} />
           ))}
-          {topCategory && topCategory.possible > 0 && (
-            <div style={{ display: "flex", justifyContent: "center", color: MUTED, fontSize: 38 }}>
-              {`Best category: ${CATEGORY_META[topCategory.category].emoji} ${CATEGORY_META[topCategory.category].label} · ${percentOf(topCategory.earned, topCategory.possible)}%`}
-            </div>
-          )}
         </div>
       ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           {report.awards.slice(0, MAX_AWARD_ROWS).map((a, i) => (
             <Row
               key={i}
               left={a.label}
               right={formatNames(
-                a.playerIds.map((id) => report.players.find((p) => p.id === id)?.nickname ?? "?"),
+                a.playerIds.map((id) => nick(id)),
                 MAX_NAMED_TIE,
               )}
             />
@@ -118,45 +127,48 @@ export function ShareCard({ report, site }: { report: WrappedReport; site: strin
         </div>
       )}
 
-      {twoPlayer && report.rounds.some((r) => r.possible > 0) && (
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 20 }}>
-          {report.rounds.map((r, i) => (
-            <div
-              key={i}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                flex: 1,
-                padding: "24px 12px",
-                borderRadius: 36,
-                backgroundColor: CARD,
-              }}
-            >
-              <div style={{ display: "flex", fontSize: 30, color: MUTED }}>{GAME_TYPE_META[r.gameType].title}</div>
-              <div style={{ display: "flex", fontSize: 56 }}>{`${percentOf(r.earned, r.possible)}%`}</div>
+      {/* 2-player: the funniest disagreement (only what the reveal already showed, nicknames only). */}
+      {twist ? (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
+            padding: "32px 40px",
+            borderRadius: 40,
+            backgroundColor: CARD,
+            border: `4px solid ${from}`,
+          }}
+        >
+          <div style={{ display: "flex", fontSize: 32, color: MUTED }}>😬 BIGGEST PLOT TWIST</div>
+          <div style={{ display: "flex", fontSize: 44, lineHeight: 1.2 }}>{twist.prompt}</div>
+          {twist.lines.map((line) => (
+            <div key={line.playerId} style={{ display: "flex", fontSize: 40, color: MUTED }}>
+              {`${nick(line.playerId)} ${line.verb} `}
+              <span style={{ color: FG, marginLeft: 12 }}>{line.answer}</span>
             </div>
           ))}
         </div>
+      ) : (
+        topCategory &&
+        topCategory.possible > 0 && (
+          <div style={{ display: "flex", justifyContent: "center", color: MUTED, fontSize: 40 }}>
+            {`Best topic: ${CATEGORY_META[topCategory.category].emoji} ${CATEGORY_META[topCategory.category].label} · ${percentOf(topCategory.earned, topCategory.possible)}%`}
+          </div>
+        )
       )}
 
       <div
         style={{
           display: "flex",
-          flex: 1,
+          flexDirection: "column",
           alignItems: "center",
-          justifyContent: "center",
+          gap: 10,
           textAlign: "center",
-          fontSize: 54,
-          lineHeight: 1.3,
-          minHeight: 220,
         }}
       >
-        {`“${report.roast}”`}
-      </div>
-
-      <div style={{ display: "flex", justifyContent: "center", fontSize: 36, color: MUTED }}>
-        {`Play your own at ${site}`}
+        <div style={{ display: "flex", fontSize: 46 }}>How well do you really know your people?</div>
+        <div style={{ display: "flex", fontSize: 40, color: from }}>{`Play free at ${site} · no app needed`}</div>
       </div>
     </div>
   );

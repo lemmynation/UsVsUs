@@ -2,7 +2,10 @@
 
 import { PlayerAvatar } from "@/components/room/player-avatar";
 import { GradientText } from "@/components/ui/gradient-text";
-import { revealHeadline, tallyAnswers } from "@/lib/game/presentation";
+import { useEffect } from "react";
+import { STREAK_CALLOUT } from "@/lib/game/moments";
+import { revealCue, revealHeadline, tallyAnswers } from "@/lib/game/presentation";
+import { play } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 import type { PlayerAnswer, QuestionOption } from "@/types/game";
 import { HostAdvance } from "./host-button";
@@ -18,6 +21,21 @@ export function RevealScreen(props: GameScreenProps) {
   const { room, game } = view;
   const { question, reveal } = game;
   const counting = useDrumroll(game.phaseAgeMs);
+  // The sound lands with the answers, once (not when a late phone skips the drumroll mid-reveal).
+  const cue =
+    reveal &&
+    revealCue({
+      mode: room.mode,
+      meId: view.me.playerId,
+      myRole: game.myRole,
+      reveal,
+      streak: game.moments?.streak ?? 0,
+      streakCallout: STREAK_CALLOUT,
+    });
+  const fresh = game.phaseAgeMs < 5000;
+  useEffect(() => {
+    if (!counting && cue && fresh) play(cue);
+  }, [counting, cue, fresh]);
   if (!question || !reveal) return null;
 
   if (counting) {
