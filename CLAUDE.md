@@ -121,6 +121,10 @@ Do not introduce a new dependency unless it materially simplifies the implementa
   `Translate` argument that defaults to English. Chosen per phone, rendered client-side; share cards get `?lang=`.
   Done: home to results, both games, free questions and Mutation Machine cards (`content/i18n/`). Still English: party
   TV, premium screens, legal pages (on purpose), paid pack questions.
+- **Growth & events (Phases 3–4)**: occasion landing pages live in `lib/occasions.ts` (copy only, `/play/<slug>`,
+  listed in `app/sitemap.ts`); only promise what the free game does. Invoiced events are unlocked with
+  `scripts/grant-pack.mjs` (provider `manual`, same `grant_entitlement`). `scripts/load-test.mjs` measures
+  capacity against local or staging only, never production. Plans and triggers: `docs/phase-0` … `docs/phase-5-6`.
 - **Legal pages** (`/terms`, `/privacy`, `components/legal/`): English only. Bump `LAST_UPDATED` when either changes; keep
   the storage, cookie and retention claims true.
 - **Preserved pages**: with Cache Components, Next keeps visited pages alive (hidden `<Activity>`), so state

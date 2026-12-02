@@ -4,7 +4,7 @@
  * `duplicate` = paid, but the room already had the pack (refund it).
  */
 export type PaymentStatus = "pending" | "paid" | "duplicate";
-export type PaymentProviderName = "paymongo" | "fake";
+export type PaymentProviderName = "paymongo" | "fake" | "manual";
 
 export interface Payment {
   id: string;
