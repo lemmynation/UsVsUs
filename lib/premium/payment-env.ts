@@ -49,6 +49,10 @@ export function resolvePaymentEnv(
     if (live && !context.production) {
       throw new Error("A live PayMongo key (sk_live_…) is only allowed in production.");
     }
+    // A test-mode "payment" would grant a real pack on the live site (same database). Staging is a preview.
+    if (!live && vars.VERCEL_ENV === "production") {
+      throw new Error("A PayMongo test key (sk_test_…) is not allowed on the live site. Use a preview deployment.");
+    }
     if (context.production && !env.APP_URL) {
       throw new Error("Set APP_URL (your public site address) to enable payments.");
     }
