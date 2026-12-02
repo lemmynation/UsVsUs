@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useT } from "@/components/i18n/language";
 import { Button } from "@/components/ui/button";
 import type { GameAction } from "@/components/game/types";
 import type { RoomView } from "@/types/room";
@@ -9,6 +10,7 @@ import type { RoomView } from "@/types/room";
  * room's lobby, no new invites. Everyone else sees who they're waiting on.
  */
 export function RematchPanel({ view, act, pending }: { view: RoomView; act: GameAction; pending: string | null }) {
+  const t = useT();
   const host = view.players.find((p) => p.isHost);
   if (view.me.isHost) {
     return (
@@ -19,18 +21,19 @@ export function RematchPanel({ view, act, pending }: { view: RoomView; act: Game
         disabled={pending !== null}
         onClick={() => void act("rematch", `/api/rooms/${view.room.id}/rematch`)}
       >
-        {pending === "rematch" ? "Getting everyone back…" : "🔁 Rematch with this crew"}
+        {pending === "rematch" ? t("Getting everyone back…") : t("🔁 Rematch with this crew")}
       </Button>
     );
   }
   return (
     <p role="status" className="text-muted-foreground text-center text-base">
       {host ? (
-        <>
-          Waiting for <span className="text-foreground font-semibold">{host.nickname}</span> to start a rematch…
-        </>
+        <T
+          text="Waiting for {name} to start a rematch…"
+          vars={{ name: <span className="text-foreground font-semibold">{host.nickname}</span> }}
+        />
       ) : (
-        "Waiting for the host to start a rematch…"
+        t("Waiting for the host to start a rematch…")
       )}
     </p>
   );

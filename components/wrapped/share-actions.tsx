@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage, useT } from "@/components/i18n/language";
+import { english, type Translate } from "@/lib/i18n";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -21,12 +23,12 @@ function browserCanShareFiles(): boolean {
 }
 
 /** The line that goes with a shared result: a dare, so whoever sees it wants to try. */
-export function dareText(mode: Mode, usScore: number | null | undefined): string {
-  if (mode === "circle") return "Our barkada just played Us vs. Us 😂 Think your group knows each other better?";
+export function dareText(mode: Mode, usScore: number | null | undefined, t: Translate = english): string {
+  if (mode === "circle") return t("Our barkada just played Us vs. Us 😂 Think your group knows each other better?");
   if (usScore !== null && usScore !== undefined) {
-    return `We scored ${usScore}/100 on Us vs. Us. Think you two know each other better? 👀`;
+    return t("We scored {score}/100 on Us vs. Us. Think you two know each other better? 👀", { score: usScore });
   }
-  return "We just played Us vs. Us. How well do you really know your people? 👀";
+  return t("We just played Us vs. Us. How well do you really know your people? 👀");
 }
 
 /**
@@ -46,7 +48,8 @@ export function ShareActions({
   game?: GameKey;
   usScore?: number | null;
 }) {
-  const imageUrl = `/api/rooms/${roomId}/wrapped/image`;
+  const t = useT();
+  const imageUrl = `/api/rooms/${roomId}/wrapped/image?lang=${useLanguage()}`;
   // The server render can't know what the browser supports, so it starts as "save only".
   const canShareFiles = useSyncExternalStore(noSubscribe, browserCanShareFiles, () => false);
   const canShareLinks = useSyncExternalStore(
@@ -81,21 +84,21 @@ export function ShareActions({
       // Some apps drop `url` when there's a file, so the link also rides in the text.
       await navigator.share({
         files: [card],
-        title: "Our Us vs. Us Wrapped",
-        text: `${dareText(mode, usScore)} ${link("card")}`,
+        title: t("Our Us vs. Us Wrapped"),
+        text: `${dareText(mode, usScore, t)} ${link("card")}`,
       });
       trackClient("wrapped_shared", { method: "share" }, roomId);
     } catch (e) {
       // Closing the share sheet isn't an error.
       if (!(e instanceof DOMException && e.name === "AbortError")) {
-        setError("Couldn't share the image. Try saving it instead.");
+        setError(t("Couldn't share the image. Try saving it instead."));
       }
     }
   }
 
   async function dare() {
     setError(null);
-    const text = dareText(mode, usScore);
+    const text = dareText(mode, usScore, t);
     const url = link("dare");
     try {
       if (canShareLinks) {
@@ -106,12 +109,12 @@ export function ShareActions({
           setCopied(true);
           setTimeout(() => setCopied(false), 2000);
         } catch {
-          window.prompt("Copy this and send it to your friends:", `${text} ${url}`); // clipboard blocked
+          window.prompt(t("Copy this and send it to your friends:"), `${text} ${url}`); // clipboard blocked
         }
       }
       trackClient("wrapped_shared", { method: "dare" }, roomId);
     } catch (e) {
-      if (!(e instanceof DOMException && e.name === "AbortError")) setError("Couldn't share the link.");
+      if (!(e instanceof DOMException && e.name === "AbortError")) setError(t("Couldn't share the link."));
     }
   }
 
@@ -121,11 +124,11 @@ export function ShareActions({
       <div className="flex gap-3">
         {cardShareable && (
           <Button size="lg" className="flex-1" onClick={shareCard} disabled={card === null}>
-            {card === null ? "Preparing…" : "Share results"}
+            {card === null ? t("Preparing…") : t("Share results")}
           </Button>
         )}
         <Button size="lg" variant={cardShareable ? "secondary" : "default"} className="flex-1" onClick={dare}>
-          {copied ? "Link copied!" : "Dare your friends"}
+          {copied ? t("Link copied!") : t("Dare your friends")}
         </Button>
       </div>
       <a
@@ -134,10 +137,10 @@ export function ShareActions({
         onClick={() => trackClient("wrapped_shared", { method: "download" }, roomId)}
         className={cn(buttonVariants({ variant: "ghost" }), "w-full")}
       >
-        Save image
+        {t("Save image")}
       </a>
       <p className="sr-only" aria-live="polite">
-        {copied ? "Link copied" : ""}
+        {copied ? t("Link copied") : ""}
       </p>
       {error && (
         <p role="alert" className="text-destructive text-base">
@@ -149,7 +152,7 @@ export function ShareActions({
         onClick={() => trackClient("play_again_clicked", { mode, game }, roomId)}
         className={cn(buttonVariants({ size: "lg", variant: "outline" }), "w-full")}
       >
-        New room
+        {t("New room")}
       </Link>
     </div>
   );

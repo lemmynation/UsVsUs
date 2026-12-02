@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/language";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -80,10 +81,13 @@ async function JoinContent({ params }: { params: PageProps<"/join/[code]">["para
         <p className="text-muted-foreground text-base">
           {preview.hostNickname ? (
             <>
-              <span className="text-foreground font-semibold">{preview.hostNickname}</span> invited you to
+              <T
+                text="{name} invited you to"
+                vars={{ name: <span className="text-foreground font-semibold">{preview.hostNickname}</span> }}
+              />
             </>
           ) : (
-            <>You&apos;re invited to</>
+            <T text="You're invited to" />
           )}
         </p>
         <h1 className="font-heading text-3xl font-extrabold break-words">
@@ -91,11 +95,12 @@ async function JoinContent({ params }: { params: PageProps<"/join/[code]">["para
         </h1>
         <p className="text-muted-foreground text-base">
           {preview.name ? `${game.emoji} ${game.name} · ` : ""}
-          {audience.label} · {preview.playerCount}/{preview.maxPlayers} players · code{" "}
+          <T text={audience.label} /> · {preview.playerCount}/{preview.maxPlayers} <T text="players" /> ·{" "}
+          <T text="code" />{" "}
           <span className="text-foreground font-mono font-semibold">{preview.joinCode}</span>
         </p>
         <p className="mt-2 text-base">
-          {game.pitch} About {game.duration}.
+          <T text={game.pitch} /> <T text="About {duration}." vars={{ duration: <T text={game.duration} /> }} />
         </p>
       </section>
       <JoinRoomForm code={preview.joinCode} />

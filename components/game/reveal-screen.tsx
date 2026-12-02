@@ -1,5 +1,7 @@
 "use client";
 
+import { T, useT } from "@/components/i18n/language";
+import { msg, translatePrompt } from "@/lib/i18n";
 import { PlayerAvatar } from "@/components/room/player-avatar";
 import { GradientText } from "@/components/ui/gradient-text";
 import { useEffect } from "react";
@@ -17,6 +19,7 @@ import type { GameScreenProps } from "./types";
 
 /** S09: the reveal — answers (or anonymous votes), points, and a short reaction. */
 export function RevealScreen(props: GameScreenProps) {
+  const t = useT();
   const { view } = props;
   const { room, game } = view;
   const { question, reveal } = game;
@@ -37,23 +40,28 @@ export function RevealScreen(props: GameScreenProps) {
     if (!counting && cue && fresh) play(cue);
   }, [counting, cue, fresh]);
   if (!question || !reveal) return null;
+  const prompt = translatePrompt(
+    question.prompt,
+    view.players.map((p) => p.nickname),
+    t,
+  );
 
   if (counting) {
     return (
       <>
         <QuestionProgress game={game} />
-        <h1 className="font-heading text-3xl font-extrabold break-words">{question.prompt}</h1>
+        <h1 className="font-heading text-3xl font-extrabold break-words">{prompt}</h1>
         <Drumroll />
       </>
     );
   }
 
-  const names = playerNames(view);
+  const names = playerNames(view, t);
   const me = view.me.playerId;
   // Scored on this one, or (Circle) the room handed you the badge.
   const nailedIt = (reveal.points[me] ?? 0) > 0 || (reveal.award?.playerIds.includes(me) ?? false);
   const lastInRound = game.questionIndex + 1 >= game.questionCount;
-  const optionLabel = (id?: string) => question.options.find((o) => o.id === id)?.label ?? "—";
+  const optionLabel = (id?: string) => t(question.options.find((o) => o.id === id)?.label ?? "—");
 
   let body: React.ReactNode;
   if (reveal.votes) {
@@ -62,7 +70,7 @@ export function RevealScreen(props: GameScreenProps) {
     body = <MindReaderResult view={view} optionLabel={optionLabel} />;
   } else if (game.gameType === "this_or_that" && room.mode !== "circle") {
     body = (
-      <ul className="flex flex-col gap-3" aria-label="Answers">
+      <ul className="flex flex-col gap-3" aria-label={t("Answers")}>
         {(reveal.answers ?? []).map(({ playerId, answer }, i) => (
           <ResultCard
             key={playerId}
@@ -73,11 +81,16 @@ export function RevealScreen(props: GameScreenProps) {
             delay={i}
           >
             {answer.skipped ? (
-              "Skipped"
+              t("Skipped")
             ) : (
               <>
-                Picked <strong>{optionLabel(answer.optionId)}</strong> · guessed{" "}
-                <strong>{optionLabel(answer.predictionId)}</strong>
+                <T
+                  text="Picked {pick} · guessed {guess}"
+                  vars={{
+                    pick: <strong>{optionLabel(answer.optionId)}</strong>,
+                    guess: <strong>{optionLabel(answer.predictionId)}</strong>,
+                  }}
+                />
               </>
             )}
           </ResultCard>
@@ -86,7 +99,7 @@ export function RevealScreen(props: GameScreenProps) {
     );
   } else if (game.gameType === "most_likely") {
     body = (
-      <ul className="flex flex-col gap-3" aria-label="Votes">
+      <ul className="flex flex-col gap-3" aria-label={t("Votes")}>
         {(reveal.answers ?? []).map(({ playerId, answer }, i) => (
           <ResultCard
             key={playerId}
@@ -97,10 +110,10 @@ export function RevealScreen(props: GameScreenProps) {
             delay={i}
           >
             {answer.skipped ? (
-              "Skipped"
+              t("Skipped")
             ) : (
               <>
-                Picked <strong>{names.labelOf(answer.targetPlayerId!)}</strong>
+                <T text="Picked {pick}" vars={{ pick: <strong>{names.labelOf(answer.targetPlayerId!)}</strong> }} />
               </>
             )}
           </ResultCard>
@@ -114,7 +127,7 @@ export function RevealScreen(props: GameScreenProps) {
   return (
     <>
       <QuestionProgress game={game} />
-      <h1 className="font-heading text-3xl font-extrabold break-words">{question.prompt}</h1>
+      <h1 className="font-heading text-3xl font-extrabold break-words">{prompt}</h1>
       <p className="font-heading animate-in fade-in zoom-in-90 text-3xl font-extrabold duration-700" aria-live="polite">
         <GradientText>
           {revealHeadline({
@@ -124,6 +137,7 @@ export function RevealScreen(props: GameScreenProps) {
             options: question.options,
             subjectPlayerId: question.subjectPlayerId,
             nameOf: names.labelOf,
+            t,
           })}
         </GradientText>
       </p>
@@ -133,13 +147,13 @@ export function RevealScreen(props: GameScreenProps) {
       <ReactionBar />
       {/* 2-player cards already say "Skipped"; group views only show who picked something. */}
       {reveal.skippedCount > 0 && room.mode === "circle" && (
-        <p className="text-muted-foreground text-base">{reveal.skippedCount} skipped</p>
+        <p className="text-muted-foreground text-base">{t("{count} skipped", { count: reveal.skippedCount })}</p>
       )}
       <div className="mt-auto flex flex-col">
         <HostAdvance
           {...props}
-          label={lastInRound ? "End round" : "Next question"}
-          waitingFor={lastInRound ? "to end the round" : "to move on"}
+          label={lastInRound ? t("End round") : t("Next question")}
+          waiting={lastInRound ? msg("Waiting for {name} to end the round…") : msg("Waiting for {name} to move on…")}
         />
       </div>
     </>
@@ -188,6 +202,7 @@ function ResultCard({
 
 /** "Nailed it" / "Missed" thuds onto the card corner once the card has landed. */
 function VerdictStamp({ hit, delayMs }: { hit: boolean; delayMs: number }) {
+  const t = useT();
   return (
     <span
       aria-hidden
@@ -197,7 +212,7 @@ function VerdictStamp({ hit, delayMs }: { hit: boolean; delayMs: number }) {
       )}
       style={{ animationDelay: `${delayMs}ms` }}
     >
-      {hit ? "✓ Nailed it" : "✗ Missed"}
+      {hit ? t("✓ Nailed it") : t("✗ Missed")}
     </span>
   );
 }
@@ -220,18 +235,19 @@ function MindReaderResult({
   optionLabel: (id?: string) => string;
 }) {
   const { game } = view;
-  const names = playerNames(view);
+  const t = useT();
+  const names = playerNames(view, t);
   const subjectId = game.question!.subjectPlayerId;
   const answers = game.reveal!.answers ?? [];
   const truth = answers.find((a) => a.playerId === subjectId)?.answer;
   const guesses = answers.filter((a) => a.playerId !== subjectId);
-  const describe = (answer: PlayerAnswer) => (answer.skipped ? "Skipped" : optionLabel(answer.optionId));
+  const describe = (answer: PlayerAnswer) => (answer.skipped ? t("Skipped") : optionLabel(answer.optionId));
 
   return (
-    <ul className="flex flex-col gap-3" aria-label="Answers">
+    <ul className="flex flex-col gap-3" aria-label={t("Answers")}>
       {/* Subject first, then the guess, then points (design doc §6.1). */}
       <ResultCard playerId={subjectId ?? ""} names={names} points={undefined} showPoints={false} delay={0}>
-        Really picked <strong>{truth ? describe(truth) : "nothing"}</strong>
+        <T text="Really picked {pick}" vars={{ pick: <strong>{truth ? describe(truth) : t("nothing")}</strong> }} />
       </ResultCard>
       {guesses.map(({ playerId, answer }, i) => (
         <ResultCard
@@ -242,7 +258,7 @@ function MindReaderResult({
           skipped={answer.skipped}
           delay={i + 1}
         >
-          Guessed <strong>{describe(answer)}</strong>
+          <T text="Guessed {pick}" vars={{ pick: <strong>{describe(answer)}</strong> }} />
           {!answer.skipped && truth && !truth.skipped && (answer.optionId === truth.optionId ? " ✓" : " ✗")}
         </ResultCard>
       ))}
@@ -260,6 +276,7 @@ function VoteBars({
   options: QuestionOption[];
   names: Names;
 }) {
+  const t = useT();
   const total = votes.reduce((n, v) => n + v.count, 0);
   const withZeros = options.map((o) => ({
     targetPlayerId: o.id,
@@ -267,7 +284,7 @@ function VoteBars({
   }));
   withZeros.sort((a, b) => b.count - a.count);
   return (
-    <ul className="flex flex-col gap-2" aria-label="Votes">
+    <ul className="flex flex-col gap-2" aria-label={t("Votes")}>
       {withZeros.map(({ targetPlayerId, count }, i) => {
         const pct = total ? Math.round((count / total) * 100) : 0;
         return (
@@ -285,7 +302,7 @@ function VoteBars({
               <PlayerAvatar nickname={names.nicknameOf(targetPlayerId)} className="size-9 text-sm" />
               <span className="flex-1 text-lg font-semibold">{names.labelOf(targetPlayerId)}</span>
               <span className="text-base font-bold">
-                {count} {count === 1 ? "vote" : "votes"} · {pct}%
+                {count === 1 ? t("1 vote") : t("{count} votes", { count })} · {pct}%
               </span>
             </div>
           </li>
@@ -305,8 +322,9 @@ function GroupPicks({
   options: QuestionOption[];
   names: Names;
 }) {
+  const t = useT();
   return (
-    <ul className="flex flex-col gap-3" aria-label="Answers">
+    <ul className="flex flex-col gap-3" aria-label={t("Answers")}>
       {tallyAnswers(options, answers).map(({ option, playerIds }, i) => (
         <li
           key={option.id}
@@ -317,9 +335,9 @@ function GroupPicks({
           style={{ animationDelay: `${150 + i * 200}ms` }}
         >
           <div className="flex items-baseline justify-between gap-3">
-            <span className="text-2xl font-bold break-words">{option.label}</span>
+            <span className="text-2xl font-bold break-words">{t(option.label)}</span>
             <span className="text-muted-foreground shrink-0 text-base">
-              {playerIds.length} {playerIds.length === 1 ? "pick" : "picks"}
+              {playerIds.length === 1 ? t("1 pick") : t("{count} picks", { count: playerIds.length })}
             </span>
           </div>
           {playerIds.length > 0 && (

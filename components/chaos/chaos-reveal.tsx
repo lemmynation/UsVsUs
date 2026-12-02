@@ -1,5 +1,7 @@
 "use client";
 
+import { T, useT } from "@/components/i18n/language";
+import { msg } from "@/lib/i18n";
 import { useEffect } from "react";
 import { ReactionBar } from "@/components/game/reactions";
 import { Button } from "@/components/ui/button";
@@ -14,16 +16,19 @@ import { LayersView } from "./layers-view";
 
 /** One chain's lineage, step by step: what it was, what each mutation did, who spotted it. */
 export function ChaosReveal({ view, act, pending }: ChaosScreenProps) {
+  const t = useT();
   const { chaos, room, me, players } = view;
   const current = chaos.reveals.at(-1);
   if (!current) return null;
   const nameOf = (id: string) =>
-    id === me.playerId ? "You" : (players.find((p) => p.id === id)?.nickname ?? "Someone who left");
+    id === me.playerId ? t("You") : (players.find((p) => p.id === id)?.nickname ?? t("Someone who left"));
   const last = current.chain === chaos.chainCount - 1;
 
   return (
     <>
-      <p className="text-muted-foreground text-base font-semibold">Chain {current.chain + 1} · the reveal</p>
+      <p className="text-muted-foreground text-base font-semibold">
+        {t("Chain {number} · the reveal", { number: current.chain + 1 })}
+      </p>
       <Lineage reveal={current} nameOf={nameOf} meId={me.playerId} />
       <ReactionBar />
       {me.isHost ? (
@@ -38,7 +43,7 @@ export function ChaosReveal({ view, act, pending }: ChaosScreenProps) {
               })
             }
           >
-            {last ? "See results" : "Next chain"}
+            {last ? t("See results") : t("Next chain")}
           </Button>
           <Button
             variant="ghost"
@@ -50,12 +55,15 @@ export function ChaosReveal({ view, act, pending }: ChaosScreenProps) {
               })
             }
           >
-            Skip to results
+            {t("Skip to results")}
           </Button>
         </div>
       ) : (
         <p className="bg-card rounded-2xl p-4 text-center text-lg" aria-live="polite">
-          Waiting for <strong>{players.find((p) => p.isHost)?.nickname ?? "the host"}</strong> to show the next one…
+          <T
+            text={msg("Waiting for {name} to show the next one…")}
+            vars={{ name: <strong>{players.find((p) => p.isHost)?.nickname ?? t("the host")}</strong> }}
+          />
         </p>
       )}
     </>
@@ -63,6 +71,7 @@ export function ChaosReveal({ view, act, pending }: ChaosScreenProps) {
 }
 
 function Lineage({ reveal, nameOf, meId }: { reveal: ChainReveal; nameOf: (id: string) => string; meId: string }) {
+  const t = useT();
   const upTo = (step: number): Layer[] => reveal.layers.filter((l) => l.step <= step);
   const spotted = (step: number) => {
     const ds = reveal.detections.filter((d) => d.step === step && d.mutationRight !== null);
@@ -75,16 +84,20 @@ function Lineage({ reveal, nameOf, meId }: { reveal: ChainReveal; nameOf: (id: s
   const original = reveal.detections.filter((d) => d.step === 3 && d.objectRight !== null);
 
   return (
-    <ol className="flex flex-col gap-5" aria-label="How this chain evolved">
+    <ol className="flex flex-col gap-5" aria-label={t("How this chain evolved")}>
       <li className="flex flex-col gap-2">
         <h2 className="font-heading text-2xl font-extrabold">
-          It started as… <span className="text-mode-gradient">{reveal.object.label}</span>
+          {t("It started as…")} <span className="text-mode-gradient">{t(reveal.object.label)}</span>
         </h2>
-        <p className="text-muted-foreground text-base">drawn by {nameOf(reveal.creatorId)}</p>
-        <LayersView layers={upTo(1)} label={`The original ${reveal.object.label}`} />
+        <p className="text-muted-foreground text-base">{t("drawn by {name}", { name: nameOf(reveal.creatorId) })}</p>
+        <LayersView layers={upTo(1)} label={t("The original {object}", { object: t(reveal.object.label) })} />
         {original.length > 0 && (
           <p className="text-base">
-            🔎 {original.filter((d) => d.objectRight).length} of {original.length} guessed what it was
+            🔎{" "}
+            {t("{count} of {total} guessed what it was", {
+              count: original.filter((d) => d.objectRight).length,
+              total: original.length,
+            })}
           </p>
         )}
       </li>
@@ -93,14 +106,16 @@ function Lineage({ reveal, nameOf, meId }: { reveal: ChainReveal; nameOf: (id: s
         return (
           <li key={m.id} className="flex flex-col gap-2">
             <h2 className="font-heading text-2xl font-extrabold">
-              + <span className="text-mode-gradient">{m.label}</span>
+              + <span className="text-mode-gradient">{t(m.label)}</span>
             </h2>
-            <p className="text-muted-foreground text-base">secret mutation by {nameOf(m.mutatorId)}</p>
-            <LayersView layers={upTo(m.step)} label={`After ${m.label}`} />
+            <p className="text-muted-foreground text-base">
+              {t("secret mutation by {name}", { name: nameOf(m.mutatorId) })}
+            </p>
+            <LayersView layers={upTo(m.step)} label={t("After {mutation}", { mutation: t(m.label) })} />
             {s.total > 0 && (
               <p className="text-base">
-                🔎 {s.right} of {s.total} spotted it
-                {s.me && <strong>{s.me.mutationRight ? " · you got it! 🎉" : " · not this time"}</strong>}
+                🔎 {t("{count} of {total} spotted it", { count: s.right, total: s.total })}
+                {s.me && <strong> · {s.me.mutationRight ? t("you got it! 🎉") : t("not this time")}</strong>}
               </p>
             )}
           </li>
@@ -112,47 +127,48 @@ function Lineage({ reveal, nameOf, meId }: { reveal: ChainReveal; nameOf: (id: s
 
 /** End of the match: the frozen Group Wrapped — titles, points or the duo's sync, best moments, share, rematch. */
 export function ChaosRecap({ view, act, pending }: ChaosScreenProps) {
+  const t = useT();
   const { chaos, me, room } = view;
   const report = chaos.wrapped;
   useEffect(
     () => trackClient("wrapped_viewed", { mode: room.mode, game: "mutation_machine" }, room.id),
     [room.id, room.mode],
   );
-  if (!report) return <p className="text-muted-foreground text-center text-lg">Wrapping up your results…</p>;
+  if (!report) return <p className="text-muted-foreground text-center text-lg">{t("Wrapping up your results…")}</p>;
   const nameOf = (id: string) =>
-    id === me.playerId ? "You" : (report.players.find((p) => p.id === id)?.nickname ?? "Someone who left");
+    id === me.playerId ? t("You") : (report.players.find((p) => p.id === id)?.nickname ?? t("Someone who left"));
 
   return (
     <>
       <header className="flex flex-col gap-1 text-center">
         <p className="text-muted-foreground text-base font-semibold tracking-widest uppercase">Mutation Machine</p>
-        <h1 className="font-heading text-4xl font-extrabold">🏁 That&apos;s the chaos!</h1>
+        <h1 className="font-heading text-4xl font-extrabold">🏁 {t("That's the chaos!")}</h1>
         {(report.sync !== null || report.spotRate !== null) && (
           <p className="text-lg">
             {report.isDuo && (
               <>
-                Team score <strong>{report.teamScore}</strong> ·{" "}
+                {t("Team score")} <strong>{report.teamScore}</strong> ·{" "}
               </>
             )}
-            <strong>{chaosHeadline(report)}</strong>
+            <strong>{chaosHeadline(report, t)}</strong>
           </p>
         )}
       </header>
-      <ul className="flex flex-col gap-2" aria-label="Titles">
+      <ul className="flex flex-col gap-2" aria-label={t("Titles")}>
         {report.players.map((p) => (
           <li key={p.id} className="bg-card flex items-center justify-between gap-3 rounded-2xl p-4">
             <span className="flex min-w-0 flex-col">
               <span className="text-lg font-bold break-words">{nameOf(p.id)}</span>
               <span className="text-muted-foreground text-base">
-                {TITLE_EMOJI[p.title]} {p.title}
+                {TITLE_EMOJI[p.title]} {t(p.title)}
               </span>
             </span>
             {!report.isDuo && <span className="font-heading text-2xl font-extrabold tabular-nums">{p.points}</span>}
           </li>
         ))}
       </ul>
-      {report.sneakiest && <MomentCard title="🌪️ Sneakiest mutation" moment={report.sneakiest} nameOf={nameOf} />}
-      {report.clearest && <MomentCard title="🔎 Clearest mutation" moment={report.clearest} nameOf={nameOf} />}
+      {report.sneakiest && <MomentCard title={t("🌪️ Sneakiest mutation")} moment={report.sneakiest} nameOf={nameOf} />}
+      {report.clearest && <MomentCard title={t("🔎 Clearest mutation")} moment={report.clearest} nameOf={nameOf} />}
       <ReactionBar />
       <RematchPanel view={view} act={act} pending={pending} />
       <ShareActions roomId={room.id} mode={room.mode} game="chaos" />
@@ -170,14 +186,16 @@ function MomentCard({
   moment: MutationMoment;
   nameOf: (id: string) => string;
 }) {
+  const t = useT();
   return (
     <section className="border-mode-gradient flex flex-col gap-1 rounded-3xl p-4">
       <h2 className="text-muted-foreground text-base font-semibold">{title}</h2>
       <p className="text-xl font-bold break-words">
-        {moment.object} + <span className="text-mode-gradient">{moment.label}</span>
+        {t(moment.object)} + <span className="text-mode-gradient">{t(moment.label)}</span>
       </p>
       <p className="text-base">
-        by {nameOf(moment.mutatorId)} · {moment.spotted} of {moment.guesses} spotted it
+        {t("by {name}", { name: nameOf(moment.mutatorId) })} ·{" "}
+        {t("{count} of {total} spotted it", { count: moment.spotted, total: moment.guesses })}
       </p>
     </section>
   );

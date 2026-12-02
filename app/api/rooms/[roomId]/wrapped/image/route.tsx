@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ChaosShareCard } from "@/components/chaos/chaos-share-card";
 import { SHARE_CARD_SIZE, ShareCard } from "@/components/wrapped/share-card";
 import { apiError, isRateLimited } from "@/lib/api";
+import { isLanguage } from "@/lib/i18n";
 import { getChaosService, getGameService, getRoomStore } from "@/lib/rooms/server";
 import { readSessionHash } from "@/lib/session";
 
@@ -18,20 +19,25 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/rooms/[r
   if (!z.uuid().safeParse(roomId).success) return apiError("room_not_found");
   if (!sessionHash) return apiError("not_in_room");
 
+  const lang = request.nextUrl.searchParams.get("lang");
+  const language = isLanguage(lang) ? lang : "en";
   const room = await getRoomStore().getRoomById(roomId);
   if (room?.experience === "chain_reactions") {
     const chaos = await getChaosService().getWrapped(roomId, sessionHash);
     if (!chaos.ok) return apiError(chaos.error);
-    return new ImageResponse(<ChaosShareCard report={chaos.value} mode={room.mode} site={request.nextUrl.host} />, {
-      ...SHARE_CARD_SIZE,
-      headers: HEADERS,
-    });
+    return new ImageResponse(
+      <ChaosShareCard report={chaos.value} mode={room.mode} site={request.nextUrl.host} language={language} />,
+      {
+        ...SHARE_CARD_SIZE,
+        headers: HEADERS,
+      },
+    );
   }
 
   const result = await getGameService().getWrapped(roomId, sessionHash);
   if (!result.ok) return apiError(result.error);
 
-  return new ImageResponse(<ShareCard report={result.value} site={request.nextUrl.host} />, {
+  return new ImageResponse(<ShareCard report={result.value} site={request.nextUrl.host} language={language} />, {
     ...SHARE_CARD_SIZE,
     headers: HEADERS,
   });

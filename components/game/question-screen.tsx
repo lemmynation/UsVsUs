@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
+import { translatePrompt } from "@/lib/i18n";
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { PlayerAvatar } from "@/components/room/player-avatar";
@@ -14,12 +16,16 @@ import type { GameScreenProps } from "./types";
 /** S07 question + S08 "locked in" waiting state, for every game type. */
 export function QuestionScreen({ view, act, pending }: GameScreenProps) {
   const { room, game, me, players } = view;
-  const { nicknameOf, labelOf, partnerOf } = playerNames(view);
+  const t = useT();
+  const { nicknameOf, labelOf, partnerOf } = playerNames(view, t);
   // This or That in 2-player modes is two taps: your pick, then your guess of your partner's.
   const [ownPick, setOwnPick] = useState<string | null>(null);
   const [sending, setSending] = useState<PlayerAnswer | null>(null);
   const question = game.question;
   if (!question) return null;
+  // Who's More Likely options are nicknames: never translate those.
+  const optionText = (label: string) => (game.gameType === "most_likely" ? label : t(label));
+  const nicknames = players.map((p) => p.nickname);
 
   const predicting = game.gameType === "this_or_that" && isTwoPlayer(room.mode);
   const partner = partnerOf(me.playerId);
@@ -52,24 +58,33 @@ export function QuestionScreen({ view, act, pending }: GameScreenProps) {
   } else if (predicting) {
     selectedId = mine ? (mine.predictionId ?? null) : null;
     instruction = mine
-      ? `You picked ${question.options.find((o) => o.id === mine.optionId)?.label}. Your guess for ${partner?.nickname ?? "your partner"}:`
+      ? t("You picked {option}. Your guess for {name}:", {
+          option: optionText(question.options.find((o) => o.id === mine.optionId)?.label ?? ""),
+          name: partner?.nickname ?? t("your partner"),
+        })
       : ownPick
-        ? `You picked ${question.options.find((o) => o.id === ownPick)?.label}. Now guess ${partner?.nickname ?? "your partner"}'s pick:`
-        : "Step 1: your own pick";
+        ? t("You picked {option}. Now guess {name}'s pick:", {
+            option: optionText(question.options.find((o) => o.id === ownPick)?.label ?? ""),
+            name: partner?.nickname ?? t("your partner"),
+          })
+        : t("Step 1: your own pick");
   } else {
     selectedId = mine?.optionId ?? null;
   }
 
   if (game.myRole === "subject")
-    instruction = `It's about you — answer honestly. ${partner?.nickname ?? "Your partner"} is guessing.`;
-  if (game.myRole === "predictor") instruction = `Guess what ${nicknameOf(question.subjectPlayerId ?? "")} picks`;
-  if (game.gameType === "most_likely" && !isTwoPlayer(room.mode)) instruction = "Your vote is anonymous.";
+    instruction = t("It's about you — answer honestly. {name} is guessing.", {
+      name: partner?.nickname ?? t("Your partner"),
+    });
+  if (game.myRole === "predictor")
+    instruction = t("Guess what {name} picks", { name: nicknameOf(question.subjectPlayerId ?? "") });
+  if (game.gameType === "most_likely" && !isTwoPlayer(room.mode)) instruction = t("Your vote is anonymous.");
 
   return (
     <>
       <QuestionProgress game={game} />
       <h1 className="font-heading animate-in fade-in slide-in-from-bottom-2 text-4xl font-extrabold break-words duration-300">
-        {question.prompt}
+        {translatePrompt(question.prompt, nicknames, t)}
       </h1>
       {instruction && (
         <p className="text-muted-foreground -mt-2 text-lg" aria-live="polite">
@@ -80,12 +95,12 @@ export function QuestionScreen({ view, act, pending }: GameScreenProps) {
       <div
         className="flex flex-col gap-3"
         role="group"
-        aria-label={predicting && ownPick && !lockedIn ? "Your guess" : "Answers"}
+        aria-label={predicting && ownPick && !lockedIn ? t("Your guess") : t("Answers")}
       >
         {question.options.map((option) => (
           <AnswerButton
             key={option.id}
-            option={option}
+            option={{ ...option, label: optionText(option.label) }}
             player={
               game.gameType === "most_likely" ? { nickname: option.label, isMe: option.id === me.playerId } : null
             }
@@ -101,7 +116,7 @@ export function QuestionScreen({ view, act, pending }: GameScreenProps) {
         <div className="flex gap-3">
           {predicting && ownPick && (
             <Button variant="ghost" className="flex-1" onClick={() => setOwnPick(null)} disabled={sending !== null}>
-              Change my pick
+              {t("Change my pick")}
             </Button>
           )}
           <Button
@@ -110,7 +125,7 @@ export function QuestionScreen({ view, act, pending }: GameScreenProps) {
             onClick={() => submit({ skipped: true })}
             disabled={sending !== null}
           >
-            Skip this one
+            {t("Skip this one")}
           </Button>
         </div>
       )}
@@ -118,10 +133,10 @@ export function QuestionScreen({ view, act, pending }: GameScreenProps) {
       <section aria-live="polite" className="bg-card flex flex-col gap-3 rounded-2xl p-4">
         <p className="text-lg font-semibold">
           {lockedIn
-            ? `${mine?.skipped ? "⏭️ Skipped." : "🔒 Locked in!"} ${waitingOn.length > 0 ? `Waiting for ${waitingOn.length} more…` : "Revealing…"}`
-            : `${answered.size} of ${players.length} answered`}
+            ? `${mine?.skipped ? t("⏭️ Skipped.") : t("🔒 Locked in!")} ${waitingOn.length > 0 ? t("Waiting for {count} more…", { count: waitingOn.length }) : t("Revealing…")}`
+            : t("{count} of {total} answered", { count: answered.size, total: players.length })}
         </p>
-        <ul className="flex flex-wrap gap-3" aria-label="Who has answered">
+        <ul className="flex flex-wrap gap-3" aria-label={t("Who has answered")}>
           {players.map((p) => (
             <li key={p.id} className="flex items-center gap-2">
               <PlayerAvatar
@@ -130,7 +145,7 @@ export function QuestionScreen({ view, act, pending }: GameScreenProps) {
               />
               <span className="text-sm">
                 {labelOf(p.id)}
-                <span className="text-muted-foreground"> {answered.has(p.id) ? "✓ answered" : "thinking…"}</span>
+                <span className="text-muted-foreground"> {answered.has(p.id) ? t("✓ answered") : t("thinking…")}</span>
               </span>
             </li>
           ))}
@@ -146,7 +161,7 @@ export function QuestionScreen({ view, act, pending }: GameScreenProps) {
           disabled={pending !== null}
           onClick={() => act("advance", `/api/rooms/${room.id}/advance`, { stateVersion: game.stateVersion })}
         >
-          Reveal now (don&apos;t wait)
+          {t("Reveal now (don't wait)")}
         </Button>
       )}
     </>
@@ -168,6 +183,7 @@ function AnswerButton({
   disabled: boolean;
   onClick: () => void;
 }) {
+  const t = useT();
   return (
     <button
       type="button"
@@ -186,7 +202,7 @@ function AnswerButton({
       {player && <PlayerAvatar nickname={player.nickname} />}
       <span className="flex-1 break-words">
         {option.label}
-        {player?.isMe && <span className="font-normal opacity-70"> (you)</span>}
+        {player?.isMe && <span className="font-normal opacity-70"> {t("(you)")}</span>}
       </span>
       {selected && <Check aria-hidden className="size-7 shrink-0" />}
     </button>

@@ -18,6 +18,7 @@ import type {
 } from "@/types/game";
 import type { Mode } from "@/types/room";
 import { isTwoPlayer, renderPrompt } from "./engines";
+import { english, type Translate } from "@/lib/i18n";
 import { possiblePoints, totalPoints } from "./scoring";
 
 export interface PlayedQuestion {
@@ -270,6 +271,15 @@ export const ROASTS = {
     "Some reputations were made tonight. Others were ruined. 😈",
   ],
 } as const;
+
+/** The report freezes the roast in English; find its template again to show it translated. */
+export function translateRoast(report: Pick<WrappedReport, "roast" | "players">, t: Translate = english): string {
+  for (const { nickname } of report.players) {
+    const template = ROASTS.circleHog.find((line) => line.replaceAll("{name}", nickname) === report.roast);
+    if (template) return t(template, { name: nickname });
+  }
+  return t(report.roast);
+}
 
 /** A stable small hash so the same game always picks the same line. */
 function seedOf(text: string): number {

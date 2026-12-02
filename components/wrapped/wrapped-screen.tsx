@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useEffect } from "react";
 import type { GameScreenProps } from "@/components/game/types";
 import { trackClient } from "@/lib/client-api";
@@ -24,6 +25,7 @@ import {
  * detailed numbers for anyone who scrolls.
  */
 export function WrappedScreen(props: GameScreenProps) {
+  const t = useT();
   const { view } = props;
   const report = view.game.wrapped;
   const roomId = view.room.id;
@@ -34,9 +36,9 @@ export function WrappedScreen(props: GameScreenProps) {
   }, [fresh, report]);
 
   if (!report) {
-    return <p className="text-muted-foreground text-center text-lg">Wrapping up your results…</p>;
+    return <p className="text-muted-foreground text-center text-lg">{t("Wrapping up your results…")}</p>;
   }
-  const names = reportNames(report, view.me.playerId);
+  const names = reportNames(report, view.me.playerId, t);
   const twoPlayer = report.mode !== "circle";
 
   return (

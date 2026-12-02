@@ -1,15 +1,21 @@
+import { useT } from "@/components/i18n/language";
 import type { GameView } from "@/types/game";
 
 export function QuestionProgress({ game }: { game: GameView }) {
+  const t = useT();
   return (
     <div className="flex flex-col gap-2">
       <p className="text-muted-foreground text-base font-semibold">
-        Round {game.roundIndex + 1} · Question {game.questionIndex + 1} of {game.questionCount}
+        {t("Round {round} · Question {question} of {total}", {
+          round: game.roundIndex + 1,
+          question: game.questionIndex + 1,
+          total: game.questionCount,
+        })}
       </p>
       <div
         className="bg-muted h-2 overflow-hidden rounded-full"
         role="progressbar"
-        aria-label="Round progress"
+        aria-label={t("Round progress")}
         aria-valuemin={0}
         aria-valuemax={game.questionCount}
         aria-valuenow={game.questionIndex + 1}

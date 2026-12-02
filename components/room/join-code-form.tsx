@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,7 @@ import { cn } from "@/lib/utils";
 /** `compact`: one row under the home page hero, no autofocus (it would pop the keyboard on load). */
 export function JoinCodeForm({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
+  const t = useT();
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   // Keep anything typed before the page's code loaded (slow phones).
@@ -33,7 +35,7 @@ export function JoinCodeForm({ compact = false }: { compact?: boolean }) {
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-2" noValidate>
       <Label htmlFor="code" className={cn("text-base", compact && "sr-only")}>
-        Room code
+        {t("Room code")}
       </Label>
       <div className={cn("flex gap-2", !compact && "flex-col gap-5")}>
         <Input
@@ -63,12 +65,12 @@ export function JoinCodeForm({ compact = false }: { compact?: boolean }) {
           disabled={code.trim().length === 0}
           className={cn(compact && "press-3d [--press-shadow:var(--us-blue-deep)] bg-(--us-blue) text-(--us-ink) hover:bg-(--us-blue)/90")}
         >
-          {compact ? "Join" : "Find room"}
+          {compact ? t("Join") : t("Find room")}
         </Button>
       </div>
       {error && (
         <p id="code-error" role="alert" className="text-destructive text-base">
-          {error}
+          {t(error)}
         </p>
       )}
     </form>

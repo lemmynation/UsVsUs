@@ -1,5 +1,7 @@
 "use client";
 
+import { msg } from "@/lib/i18n";
+import { useT } from "@/components/i18n/language";
 import { createContext, useContext } from "react";
 import type { FloatingReaction } from "@/hooks/use-room";
 import { REACTIONS, type Reaction } from "@/lib/realtime/channel";
@@ -9,25 +11,26 @@ import { cn } from "@/lib/utils";
 export const ReactionsContext = createContext<((emoji: Reaction) => void) | null>(null);
 
 const LABELS: Record<Reaction, string> = {
-  "😂": "Laugh",
-  "🔥": "Fire",
-  "😳": "Shocked",
-  "💀": "Dead",
-  "😍": "Love it",
-  "👏": "Clap",
+  "😂": msg("Laugh"),
+  "🔥": msg("Fire"),
+  "😳": msg("Shocked"),
+  "💀": msg("Dead"),
+  "😍": msg("Love it"),
+  "👏": msg("Clap"),
 };
 
 /** Tap to send an anonymous emoji that floats up on everyone's phone. */
 export function ReactionBar({ className }: { className?: string }) {
   const send = useContext(ReactionsContext);
+  const t = useT();
   if (!send) return null;
   return (
-    <div role="group" aria-label="React" className={cn("flex justify-between gap-1", className)}>
+    <div role="group" aria-label={t("React")} className={cn("flex justify-between gap-1", className)}>
       {REACTIONS.map((emoji) => (
         <button
           key={emoji}
           type="button"
-          aria-label={`React: ${LABELS[emoji]}`}
+          aria-label={t("React: {label}", { label: t(LABELS[emoji]) })}
           onClick={() => send(emoji)}
           className="bg-card hover:bg-muted focus-visible:ring-ring/50 flex size-12 items-center justify-center rounded-full text-2xl transition-transform outline-none focus-visible:ring-3 active:scale-90"
         >

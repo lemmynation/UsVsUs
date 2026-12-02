@@ -1,0 +1,88 @@
+import { expect, test, type Page } from "@playwright/test";
+import fil from "../../content/i18n/fil.json";
+import { closeExtraPhones, expectAccessible, expectPhoneFriendly, newPlayer } from "./helpers";
+
+test.afterEach(closeExtraPhones);
+
+async function pickLanguage(page: Page, name: "English" | "Filipino") {
+  await page.locator("summary", { hasText: /^(Language|Wika): / }).click();
+  await page.getByRole("button", { name }).click();
+}
+
+test("@layout the language menu switches the page, survives a reload and switches back", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /Start a game/ })).toBeVisible();
+
+  await pickLanguage(page, "Filipino");
+  await expect(page.getByRole("link", { name: /Magsimula ng laro/ })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "fil");
+  await expectPhoneFriendly(page);
+  await expectAccessible(page);
+
+  await page.reload();
+  await expect(page.getByRole("link", { name: /Magsimula ng laro/ })).toBeVisible();
+  await page.goto("/create?mode=couple");
+  await expect(page.getByLabel("Nickname mo")).toBeVisible();
+
+  await pickLanguage(page, "English");
+  await expect(page.getByLabel("Your nickname")).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("two phones in different languages play the same question and reveal", async ({ browser }) => {
+  const host = await newPlayer(browser);
+  await host.goto("/create?mode=couple");
+  await pickLanguage(host, "Filipino");
+  await host.getByLabel("Nickname mo").fill("Lem");
+  await host.getByRole("button", { name: "Gumawa ng room: Magkasintahan" }).click();
+  await expect(host).toHaveURL(/\/room\//);
+  const code = (await host.getByTestId("join-code").textContent())!.trim();
+
+  const guest = await newPlayer(browser);
+  await guest.goto(`/join/${code}`);
+  await guest.getByLabel("Your nickname").fill("Ana");
+  await guest.getByRole("button", { name: "Join room" }).click();
+  await expect(guest).toHaveURL(/\/room\//);
+
+  await host.getByRole("button", { name: "Simulan ang laro" }).click();
+  await host.getByRole("button", { name: "Simulan ang round" }).click();
+
+  const answers = (page: Page, group: string) => page.getByRole("group", { name: group }).getByRole("button");
+  await expect(answers(host, "Mga sagot").first()).toBeVisible();
+  await expect(answers(guest, "Answers").first()).toBeVisible();
+
+  // Same options in the same order, each phone in its own language.
+  const english = await answers(guest, "Answers").allTextContents();
+  const filipino = await answers(host, "Mga sagot").allTextContents();
+  expect(filipino).toHaveLength(english.length);
+  const translations = Object.entries(fil as Record<string, string>);
+  english.forEach((text, i) => {
+    const match = translations.filter(([en]) => text.endsWith(en)).sort((a, b) => b[0].length - a[0].length)[0];
+    expect(match, `no translation for option "${text}"`).toBeDefined();
+    expect(filipino[i]).toContain(match![1]);
+  });
+
+  await answers(host, "Mga sagot").first().click();
+  await answers(guest, "Answers").first().click();
+  await expect(guest.getByRole("list", { name: "Answers" })).toBeVisible();
+  await expect(host.getByRole("list", { name: "Mga sagot" })).toBeVisible();
+  await expectPhoneFriendly(host);
+  await expectAccessible(host);
+});
+
+test("@layout Terms and Privacy are linked from home and readable on a phone", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Terms" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Terms of Use" })).toBeVisible();
+  await expect(page.getByText(/at least 13/)).toBeVisible();
+  await expect(page.getByText("No refunds", { exact: true })).toBeVisible();
+  await expectPhoneFriendly(page);
+  await expectAccessible(page);
+
+  await page.getByRole("link", { name: "Privacy", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Privacy" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your rights and how to reach us" })).toBeVisible();
+  await expect(page.locator('a[href^="mailto:"]').first()).toBeVisible();
+  await expectPhoneFriendly(page);
+  await expectAccessible(page);
+});

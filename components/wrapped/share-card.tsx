@@ -6,6 +6,8 @@
  * winners only — never who voted for whom.
  */
 import { CATEGORY_META, formatNames, percentOf, wrappedHeadline } from "@/lib/game/presentation";
+import { translateRoast } from "@/lib/game/wrapped";
+import { translate, translatePrompt, type Language, type Translate } from "@/lib/i18n";
 import { MODE_META } from "@/lib/modes";
 import type { WrappedReport } from "@/types/game";
 import type { Mode } from "@/types/room";
@@ -27,11 +29,20 @@ const MAX_AWARD_ROWS = 5;
 /** Ties of more people than this read as "4-way tie" on the card. */
 const MAX_NAMED_TIE = 3;
 
-export function ShareCard({ report, site }: { report: WrappedReport; site: string }) {
+export function ShareCard({
+  report,
+  site,
+  language = "en",
+}: {
+  report: WrappedReport;
+  site: string;
+  language?: Language;
+}) {
+  const t: Translate = (text, vars) => translate(language, text, vars);
   const [from, to] = MODE_COLORS[report.mode];
   const gradient = `linear-gradient(135deg, ${from}, ${to})`;
   const twoPlayer = report.mode !== "circle";
-  const subtitle = report.roomName ?? `${MODE_META[report.mode].label} night`;
+  const subtitle = report.roomName ?? t("{label} night", { label: t(MODE_META[report.mode].label) });
   const topCategory = report.categories[0];
   const nick = (id: string) => report.players.find((p) => p.id === id)?.nickname ?? "?";
   const twist = report.highlight?.kind === "disagreement" ? report.highlight : null;
@@ -69,13 +80,13 @@ export function ShareCard({ report, site }: { report: WrappedReport; site: strin
             color: "transparent",
           }}
         >
-          {wrappedHeadline(report, null)}
+          {wrappedHeadline(report, null, t)}
         </div>
       </div>
 
       {/* The roast is the line people quote: big, near the top. */}
       <div style={{ display: "flex", justifyContent: "center", textAlign: "center", fontSize: 62, lineHeight: 1.22 }}>
-        {`“${report.roast}”`}
+        {`“${translateRoast(report, t)}”`}
       </div>
 
       {report.usScore !== null && (
@@ -106,7 +117,12 @@ export function ShareCard({ report, site }: { report: WrappedReport; site: strin
       {twoPlayer ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           {report.players.map((p) => (
-            <Row key={p.id} left={p.nickname} right={`${p.points} pts`} highlight={report.winnerIds?.[0] === p.id} />
+            <Row
+              key={p.id}
+              left={p.nickname}
+              right={t("{points} pts", { points: p.points })}
+              highlight={report.winnerIds?.[0] === p.id}
+            />
           ))}
         </div>
       ) : (
@@ -114,15 +130,16 @@ export function ShareCard({ report, site }: { report: WrappedReport; site: strin
           {report.awards.slice(0, MAX_AWARD_ROWS).map((a, i) => (
             <Row
               key={i}
-              left={a.label}
+              left={t(a.label)}
               right={formatNames(
                 a.playerIds.map((id) => nick(id)),
                 MAX_NAMED_TIE,
+                t,
               )}
             />
           ))}
           {report.awards.length === 0 && (
-            <div style={{ display: "flex", justifyContent: "center", color: MUTED }}>No badges this time</div>
+            <div style={{ display: "flex", justifyContent: "center", color: MUTED }}>{t("No badges this time")}</div>
           )}
         </div>
       )}
@@ -140,12 +157,20 @@ export function ShareCard({ report, site }: { report: WrappedReport; site: strin
             border: `4px solid ${from}`,
           }}
         >
-          <div style={{ display: "flex", fontSize: 32, color: MUTED }}>😬 BIGGEST PLOT TWIST</div>
-          <div style={{ display: "flex", fontSize: 44, lineHeight: 1.2 }}>{twist.prompt}</div>
+          <div style={{ display: "flex", fontSize: 32, color: MUTED }}>{`😬 ${t("BIGGEST PLOT TWIST")}`}</div>
+          <div style={{ display: "flex", fontSize: 44, lineHeight: 1.2 }}>
+            {translatePrompt(
+              twist.prompt,
+              twist.lines.map((l) => nick(l.playerId)),
+              t,
+            )}
+          </div>
           {twist.lines.map((line) => (
             <div key={line.playerId} style={{ display: "flex", fontSize: 40, color: MUTED }}>
-              {`${nick(line.playerId)} ${line.verb} `}
-              <span style={{ color: FG, marginLeft: 12 }}>{line.answer}</span>
+              {`${nick(line.playerId)} ${t(line.verb)} `}
+              <span style={{ color: FG, marginLeft: 12 }}>
+                {twist.gameType === "most_likely" ? line.answer : t(line.answer)}
+              </span>
             </div>
           ))}
         </div>
@@ -153,7 +178,7 @@ export function ShareCard({ report, site }: { report: WrappedReport; site: strin
         topCategory &&
         topCategory.possible > 0 && (
           <div style={{ display: "flex", justifyContent: "center", color: MUTED, fontSize: 40 }}>
-            {`Best topic: ${CATEGORY_META[topCategory.category].emoji} ${CATEGORY_META[topCategory.category].label} · ${percentOf(topCategory.earned, topCategory.possible)}%`}
+            {`${t("Best topic:")} ${CATEGORY_META[topCategory.category].emoji} ${t(CATEGORY_META[topCategory.category].label)} · ${percentOf(topCategory.earned, topCategory.possible)}%`}
           </div>
         )
       )}
@@ -167,8 +192,10 @@ export function ShareCard({ report, site }: { report: WrappedReport; site: strin
           textAlign: "center",
         }}
       >
-        <div style={{ display: "flex", fontSize: 46 }}>How well do you really know your people?</div>
-        <div style={{ display: "flex", fontSize: 40, color: from }}>{`Play free at ${site} · no app needed`}</div>
+        <div style={{ display: "flex", fontSize: 46 }}>{t("How well do you really know your people?")}</div>
+        <div style={{ display: "flex", fontSize: 40, color: from }}>
+          {t("Play free at {site} · no app needed", { site })}
+        </div>
       </div>
     </div>
   );

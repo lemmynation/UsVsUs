@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/language";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { createHref, type GameMeta } from "@/lib/games";
@@ -16,7 +17,7 @@ export function HowToPlay({
   return (
     <details open={open} className="group rounded-2xl bg-white/5 px-4">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 text-base font-semibold [&::-webkit-details-marker]:hidden">
-        How to play
+        <T text="How to play" />
         <span aria-hidden className="text-muted-foreground transition-transform group-open:rotate-180">
           ▾
         </span>
@@ -24,7 +25,9 @@ export function HowToPlay({
       {children}
       <ol className="text-muted-foreground flex list-decimal flex-col gap-2 pb-4 pl-5 text-base">
         {game.howToPlay.map((step) => (
-          <li key={step}>{step}</li>
+          <li key={step}>
+            <T text={step} />
+          </li>
         ))}
       </ol>
     </details>
@@ -55,24 +58,26 @@ export function GameCard({ game, tilt = "left" }: { game: GameMeta; tilt?: "left
         </h3>
       </header>
       <p className="flex flex-wrap gap-1.5 text-sm font-semibold">
-        <span className="rounded-full bg-white/10 px-2.5 py-0.5">👥 {game.players}</span>
-        <span className="rounded-full bg-white/10 px-2.5 py-0.5">⏱ {game.duration}</span>
+        <span className="rounded-full bg-white/10 px-2.5 py-0.5">👥 <T text={game.players} /></span>
+        <span className="rounded-full bg-white/10 px-2.5 py-0.5">⏱ <T text={game.duration} /></span>
       </p>
-      <p className="text-lg">{game.pitch}</p>
+      <p className="text-lg">
+        <T text={game.pitch} />
+      </p>
       <HowToPlay game={game}>
         <figure className="border-mode-gradient mb-3 rounded-2xl p-4">
           <figcaption className="text-muted-foreground mb-1 text-sm font-semibold tracking-wide uppercase">
-            {game.example.label}
+            <T text={game.example.label} />
           </figcaption>
           {game.example.lines.map((line) => (
             <p key={line} className="text-base">
-              {line}
+              <T text={line} />
             </p>
           ))}
         </figure>
       </HowToPlay>
       <Link href={createHref(game.key)} className={cn(buttonVariants({ size: "lg" }), "press-3d w-full")}>
-        Play {game.name}
+        <T text="Play {name}" vars={{ name: game.name }} />
       </Link>
     </article>
   );

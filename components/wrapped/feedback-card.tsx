@@ -1,15 +1,17 @@
 "use client";
 
+import { msg } from "@/lib/i18n";
+import { useT } from "@/components/i18n/language";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { apiFetch } from "@/lib/client-api";
 import { cn } from "@/lib/utils";
 
 const RATINGS = [
-  { value: 4, emoji: "😍", label: "Loved it" },
-  { value: 3, emoji: "🙂", label: "Liked it" },
-  { value: 2, emoji: "😐", label: "It was okay" },
-  { value: 1, emoji: "😕", label: "Not for us" },
+  { value: 4, emoji: "😍", label: msg("Loved it") },
+  { value: 3, emoji: "🙂", label: msg("Liked it") },
+  { value: 2, emoji: "😐", label: msg("It was okay") },
+  { value: 1, emoji: "😕", label: msg("Not for us") },
 ] as const;
 type Rating = (typeof RATINGS)[number]["value"];
 
@@ -31,6 +33,7 @@ function alreadyDone(roomId: string): boolean {
  * asked again after a refresh.
  */
 export function FeedbackCard({ roomId }: { roomId: string }) {
+  const t = useT();
   const [rating, setRating] = useState<Rating | null>(null);
   const [comment, setComment] = useState("");
   const [state, setState] = useState<"idle" | "saving" | "done" | "error">("idle");
@@ -80,7 +83,7 @@ export function FeedbackCard({ roomId }: { roomId: string }) {
   if (state === "done" || doneBefore) {
     return (
       <p role="status" className="text-muted-foreground text-center text-base">
-        Thanks for the feedback! 💜
+        {t("Thanks for the feedback! 💜")}
       </p>
     );
   }
@@ -88,7 +91,7 @@ export function FeedbackCard({ roomId }: { roomId: string }) {
   return (
     <section aria-labelledby="feedback-heading" className="bg-card flex flex-col gap-3 rounded-3xl p-4">
       <h2 id="feedback-heading" className="font-heading text-lg font-bold">
-        How was the game?
+        {t("How was the game?")}
       </h2>
       <div role="group" aria-labelledby="feedback-heading" className="grid grid-cols-4 gap-2">
         {RATINGS.map((r) => (
@@ -105,7 +108,7 @@ export function FeedbackCard({ roomId }: { roomId: string }) {
             <span aria-hidden className="text-2xl">
               {r.emoji}
             </span>
-            {r.label}
+            {t(r.label)}
           </button>
         ))}
       </div>
@@ -119,7 +122,7 @@ export function FeedbackCard({ roomId }: { roomId: string }) {
           }}
         >
           <label htmlFor="feedback-comment" className="text-sm font-medium">
-            Anything we should know? <span className="text-muted-foreground font-normal">(optional)</span>
+            {t("Anything we should know?")} <span className="text-muted-foreground font-normal">{t("(optional)")}</span>
           </label>
           <textarea
             id="feedback-comment"
@@ -127,18 +130,18 @@ export function FeedbackCard({ roomId }: { roomId: string }) {
             maxLength={COMMENT_MAX}
             value={comment}
             onChange={(e) => setComment(e.target.value)}
-            placeholder="What made you laugh, what was confusing, what you'd add…"
+            placeholder={t("What made you laugh, what was confusing, what you'd add…")}
             className="border-input focus-visible:border-ring focus-visible:ring-ring/50 min-h-24 w-full rounded-xl border bg-transparent px-4 py-3 text-base outline-none focus-visible:ring-3"
           />
           <Button type="submit" variant="secondary" disabled={state === "saving"}>
-            {state === "saving" ? "Sending…" : comment.trim() ? "Send" : "Done"}
+            {state === "saving" ? t("Sending…") : comment.trim() ? t("Send") : t("Done")}
           </Button>
         </form>
       )}
 
       {state === "error" && (
         <p role="alert" className="text-destructive text-sm">
-          Couldn&apos;t send that. Check your connection and try again.
+          {t("Couldn't send that. Check your connection and try again.")}
         </p>
       )}
     </section>

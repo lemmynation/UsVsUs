@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/language";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Wordmark } from "@/components/brand/wordmark";
@@ -38,14 +39,18 @@ async function CreateContent({ searchParams }: { searchParams: PageProps<"/creat
     return (
       <div className={cn(game.className, "flex flex-col gap-6")}>
         <Link href="/" className={backLink}>
-          ← All games
+          ← <T text="All games" />
         </Link>
         <div className="flex flex-col gap-2">
           <span className="bg-mode-gradient w-fit rounded-full px-3 py-1 text-sm font-semibold text-[oklch(0.18_0.04_300)]">
-            {game.emoji} {game.name} · ⏱ {game.duration}
+            {game.emoji} {game.name} · ⏱ <T text={game.duration} />
           </span>
-          <h1 className="font-heading text-4xl font-extrabold">Who&apos;s playing?</h1>
-          <p className="text-muted-foreground text-lg">{game.pitch}</p>
+          <h1 className="font-heading text-4xl font-extrabold">
+            <T text="Who's playing?" />
+          </h1>
+          <p className="text-muted-foreground text-lg">
+            <T text={game.pitch} />
+          </p>
         </div>
         <ModePicker game={key} />
         <HowToPlay game={game} />
@@ -56,15 +61,18 @@ async function CreateContent({ searchParams }: { searchParams: PageProps<"/creat
   return (
     <div className={cn(MODE_META[audience.mode].className, "flex flex-col gap-6")}>
       <Link href={createHref(key)} className={backLink}>
-        ← Change who&apos;s playing
+        ← <T text="Change who's playing" />
       </Link>
       <div className="flex flex-col gap-2">
         <span className="bg-mode-gradient w-fit rounded-full px-3 py-1 text-sm font-semibold text-[oklch(0.18_0.04_300)]">
-          {game.emoji} {game.name} · {audience.label} · {audience.players}
+          {game.emoji} {game.name} · <T text={audience.label} /> · <T text={audience.players} />
         </span>
-        <h1 className="font-heading text-4xl font-extrabold">Create your room</h1>
+        <h1 className="font-heading text-4xl font-extrabold">
+          <T text="Create your room" />
+        </h1>
         <p className="text-muted-foreground text-lg">
-          You&apos;ll get a link to share once it&apos;s ready. About {game.duration}.
+          <T text="You'll get a link to share once it's ready." />{" "}
+          <T text="About {duration}." vars={{ duration: <T text={game.duration} /> }} />
         </p>
       </div>
       <CreateRoomForm mode={audience.mode} experience={game.experience} label={audience.label} />
