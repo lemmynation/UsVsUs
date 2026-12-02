@@ -19,7 +19,7 @@ import type { ChaosPhase } from "@/lib/chaos/state-machine";
 import type { ChaosWrappedReport } from "@/lib/chaos/wrapped";
 import type { ChaosMatch, ChaosScoreEntry, ContributionPayload } from "@/types/chaos";
 import type { DisplayStatus, PartyDisplay } from "@/types/party";
-import type { Payment, PaymentProviderName, PaymentStatus } from "@/types/premium";
+import type { Payment, PaymentProviderName, PaymentStatus, RestoreOutcome } from "@/types/premium";
 import type { Experience, Mode, Player, PlayerStatus, Room, RoomStatus } from "@/types/room";
 import type { AnalyticsEvent, CleanupCutoffs, CleanupResult, FeedbackEntry, FeedbackRating, RoomStore } from "./store";
 
@@ -620,6 +620,29 @@ export class SupabaseRoomStore implements RoomStore {
     });
     check(error, "claim_owned_packs");
     return typeof data === "number" ? data : 0;
+  }
+
+  async listOwnedPacks(sessionTokenHash: string) {
+    const { data, error } = await this.db
+      .from("owned_packs")
+      .select("payment_id, granted_at, pack:packs(slug)")
+      .eq("session_token_hash", sessionTokenHash)
+      .order("granted_at", { ascending: false });
+    check(error, "listOwnedPacks");
+    type Row = { payment_id: string; granted_at: string; pack: { slug: string } | null };
+    return (data as unknown as Row[]).flatMap((r) =>
+      r.pack ? [{ packSlug: r.pack.slug, paymentId: r.payment_id, grantedAt: r.granted_at }] : [],
+    );
+  }
+
+  async restoreOwnedPack(paymentId: string, sessionTokenHash: string, now: string) {
+    const { data, error } = await this.db.rpc("restore_owned_pack", {
+      p_payment_id: paymentId,
+      p_session_token_hash: sessionTokenHash,
+      p_now: now,
+    });
+    check(error, "restore_owned_pack");
+    return data as RestoreOutcome;
   }
 
   async recordPaymentEvent(provider: PaymentProviderName, eventId: string, now: string) {

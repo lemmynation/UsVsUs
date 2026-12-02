@@ -417,6 +417,51 @@ describe("packs follow your phone", () => {
   });
 });
 
+describe("restore on another phone", () => {
+  async function bought() {
+    const room = await setup("circle");
+    const { checkoutUrl, paymentId } = await checkout(room.id);
+    fake.pay(checkoutIdOf(checkoutUrl));
+    await premium.confirmForRoom(room.id, "host");
+    return paymentId;
+  }
+  async function hostNewCircle(sessionHash: string) {
+    const created = await rooms.createRoom({ mode: "circle", nickname: "Lem", sessionHash });
+    if (!created.ok) throw new Error(created.error);
+    return created.value.room;
+  }
+
+  it("lists the buyer's packs with the restore code, and nothing for anyone else", async () => {
+    const code = await bought();
+    expect(await premium.ownedPacks("host")).toEqual([
+      { slug: "chaos-night", name: CHAOS.name, emoji: CHAOS.emoji, code, since: expect.any(String) },
+    ]);
+    expect(await premium.ownedPacks("g1")).toEqual([]);
+  });
+
+  it("gives the pack to a new phone, which then unlocks it in rooms it hosts", async () => {
+    const code = await bought();
+    expect(await premium.restore(code, "new-phone")).toBe("restored");
+    expect(await premium.restore(code, "new-phone")).toBe("already");
+    expect(await store.listEntitlements((await hostNewCircle("new-phone")).id)).toEqual(["chaos-night"]);
+  });
+
+  it("works on at most 3 phones per purchase, the buyer's included", async () => {
+    const code = await bought();
+    expect(await premium.restore(code, "phone-2")).toBe("restored");
+    expect(await premium.restore(code, "phone-3")).toBe("restored");
+    expect(await premium.restore(code, "phone-4")).toBe("limit");
+  });
+
+  it("refuses unknown codes and unpaid checkouts", async () => {
+    const room = await setup("circle");
+    const { paymentId } = await checkout(room.id); // started, never paid
+    expect(await premium.restore(paymentId, "thief")).toBe("not_found");
+    expect(await premium.restore("00000000-0000-4000-8000-000000000000", "thief")).toBe("not_found");
+    expect(await premium.ownedPacks("thief")).toEqual([]);
+  });
+});
+
 describe("owned packs never block a game", () => {
   it("still creates the room if unlocking owned packs fails", async () => {
     class FlakyStore extends MemoryRoomStore {

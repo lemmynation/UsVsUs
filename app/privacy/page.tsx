@@ -26,14 +26,13 @@ export default function PrivacyPage() {
             players only see answers after each reveal.
           </li>
           <li>
-            <strong>Drawings and short descriptions</strong> you make in Mutation Machine, stored as lines (not
-            photos). Only the players you pass them to see them during the game; everyone in the room sees them at the
-            reveal.
+            <strong>Drawings and short descriptions</strong> you make in Mutation Machine, stored as lines (not photos).
+            Only the players you pass them to see them during the game; everyone in the room sees them at the reveal.
           </li>
           <li>
             <strong>A random cookie</strong> that keeps you in your room if you refresh and lets this phone keep the
-            packs it bought. It lasts about a year and renews while you play. We store only a scrambled (hashed)
-            version of it, never anything that identifies you.
+            packs it bought. It lasts about a year and renews while you play. We store only a scrambled (hashed) version
+            of it, never anything that identifies you.
           </li>
           <li>
             <strong>A TV or laptop you connect as a Party Screen</strong> gets its own random cookie (hashed the same
@@ -44,19 +43,18 @@ export default function PrivacyPage() {
             <strong>Which questions your browser has seen</strong>, so your group doesn&apos;t get repeats.
           </li>
           <li>
-            <strong>Anonymous usage events</strong> like &quot;a room was created&quot; or &quot;a game
-            finished&quot;, plus error reports with personal details stripped out. These never include nicknames or
-            answers.
+            <strong>Anonymous usage events</strong> like &quot;a room was created&quot; or &quot;a game finished&quot;,
+            plus error reports with personal details stripped out. These never include nicknames or answers.
           </li>
           <li>
             <strong>Where your visit came from</strong>: a campaign tag on the link (like &quot;invite&quot;) or the
-            name of the website that linked here (just the site, like &quot;facebook.com&quot;, never the page). It
-            sits in a cookie for 30 days so we can tell which links bring people who actually play.
+            name of the website that linked here (just the site, like &quot;facebook.com&quot;, never the page). It sits
+            in a cookie for 30 days so we can tell which links bring people who actually play.
           </li>
           <li>
-            <strong>On your phone only</strong>: the nickname you used last (so you don&apos;t retype it), your language, unsent
-            Mutation Machine drawings, whether you&apos;ve already sent feedback, and whether
-            game sounds are on. These stay in your browser and are never sent to us.
+            <strong>On your phone only</strong>: the nickname you used last (so you don&apos;t retype it), your
+            language, unsent Mutation Machine drawings, whether you&apos;ve already sent feedback, and whether game
+            sounds are on. These stay in your browser and are never sent to us.
           </li>
           <li>
             <strong>Feedback you choose to give</strong> after a game: a rating and, if you write one, a comment. We
@@ -74,7 +72,8 @@ export default function PrivacyPage() {
           Premium packs are paid through PayMongo on their own checkout page. Card and e-wallet details go to them,
           never to us. We keep a record of the purchase (amount, pack, date) for refunds and accounting, and note that
           your phone (its scrambled cookie) owns the pack, so it unlocks in every room you host from that phone.
-          Clearing your browser data or switching phones forgets that.
+          Clearing your browser data or switching phones forgets that, unless you use the restore code from My packs.
+          That code is a random number linked only to the purchase, not to you.
         </p>
       </Section>
 
@@ -89,8 +88,8 @@ export default function PrivacyPage() {
             Anonymous usage events, error reports and feedback: about {Math.round(RETENTION_DAYS.events / 30)} months.
           </li>
           <li>
-            Purchase records and which phone owns a pack: kept, so your packs keep working. The record isn&apos;t
-            linked to your nickname.
+            Purchase records and which phone owns a pack: kept, so your packs keep working. The record isn&apos;t linked
+            to your nickname.
           </li>
         </ul>
       </Section>
@@ -102,7 +101,8 @@ export default function PrivacyPage() {
       <Section title="Cookies">
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <strong>uvu_session</strong>: keeps your seat in a room and your packs. About a year, renewed while you play.
+            <strong>uvu_session</strong>: keeps your seat in a room and your packs. About a year, renewed while you
+            play.
           </li>
           <li>
             <strong>uvu_src</strong>: where your visit came from. 30 days.
@@ -121,8 +121,8 @@ export default function PrivacyPage() {
           <li>PayMongo handles payments, only if you buy a pack.</li>
         </ul>
         <p>
-          So your data may be processed outside your country. They process it to run the service; we don&apos;t sell it or
-          hand it to anyone else unless the law requires it.
+          So your data may be processed outside your country. They process it to run the service; we don&apos;t sell it
+          or hand it to anyone else unless the law requires it.
         </p>
       </Section>
 
@@ -133,8 +133,8 @@ export default function PrivacyPage() {
       <Section title="Your rights and how to reach us">
         <p>
           You can ask to see, correct or delete what we hold about you, or object to how we use it. Email{" "}
-          <ContactEmail />. There are no accounts, so tell us the room code, your nickname and roughly when you played so
-          we can find it. You can also complain to your data protection authority (in the Philippines, the National
+          <ContactEmail />. There are no accounts, so tell us the room code, your nickname and roughly when you played
+          so we can find it. You can also complain to your data protection authority (in the Philippines, the National
           Privacy Commission).
         </p>
         <p>If this notice changes, the date at the top changes too.</p>

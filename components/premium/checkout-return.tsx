@@ -2,6 +2,8 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useT } from "@/components/i18n/language";
 import { Button } from "@/components/ui/button";
 import { apiFetch } from "@/lib/client-api";
 
@@ -28,6 +30,7 @@ export function CheckoutReturn({
   pendingCheckout: boolean;
   onUnlocked: (packSlug: string) => void;
 }) {
+  const t = useT();
   const router = useRouter();
   const params = useSearchParams();
   const [status, setStatus] = useState<Status>("idle");
@@ -80,25 +83,28 @@ export function CheckoutReturn({
   return (
     <div aria-live="polite">
       {status === "confirming" && (
-        <p className="bg-card rounded-2xl p-4 text-center text-lg">⏳ Confirming your payment…</p>
+        <p className="bg-card rounded-2xl p-4 text-center text-lg">⏳ {t("Confirming your payment…")}</p>
       )}
       {status === "unlocked" && (
-        <p className="border-mode-gradient rounded-2xl p-4 text-center text-lg font-semibold">
-          🎉 Unlocked for everyone in this room!
-        </p>
+        <div className="border-mode-gradient flex flex-col items-center gap-1 rounded-2xl p-4 text-center">
+          <p className="text-lg font-semibold">🎉 {t("Unlocked for everyone in this room!")}</p>
+          <Link href="/packs" className="text-primary inline-flex min-h-11 items-center underline underline-offset-4">
+            {t("Save your restore code in My packs")}
+          </Link>
+        </div>
       )}
       {status === "cancelled" && (
-        <p className="bg-card rounded-2xl p-4 text-center text-lg">Payment cancelled — you weren&apos;t charged.</p>
+        <p className="bg-card rounded-2xl p-4 text-center text-lg">{t("Payment cancelled — you weren't charged.")}</p>
       )}
       {(status === "not_confirmed" || (status === "idle" && pendingCheckout)) && (
         <div className="bg-card flex flex-col gap-2 rounded-2xl p-4 text-center">
           <p className="text-lg">
             {status === "not_confirmed"
-              ? "We haven't received the payment yet. If you paid, it can take a minute."
-              : "Already paid in GCash, Maya or your bank app?"}
+              ? t("We haven't received the payment yet. If you paid, it can take a minute.")
+              : t("Already paid in GCash, Maya or your bank app?")}
           </p>
           <Button variant="secondary" onClick={() => void confirm()}>
-            Check payment
+            {t("Check payment")}
           </Button>
         </div>
       )}

@@ -33,7 +33,14 @@ export function isRateLimited(request: Request, bucket: keyof typeof LIMITS, ses
 
 /** Buckets worth counting across every server instance (abuse and cost), not just this one. */
 export type SharedBucket =
-  "createRoom" | "joinRoom" | "checkout" | "adminLogin" | "createDisplay" | "pairDisplay" | "pairDisplayRoom";
+  | "createRoom"
+  | "joinRoom"
+  | "checkout"
+  | "adminLogin"
+  | "createDisplay"
+  | "pairDisplay"
+  | "pairDisplayRoom"
+  | "restorePack";
 
 /**
  * Like `isRateLimited`, but counted in the database so the limit holds when the

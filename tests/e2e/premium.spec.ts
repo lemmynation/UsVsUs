@@ -103,3 +103,37 @@ test("Date Night Deep Dive: bought once, it's still unlocked in the couple's nex
   await host.getByRole("button", { name: "Start Date Night Deep Dive" }).click();
   for (const p of [host, ana]) await expect(p.getByText("Round 1 of 4")).toBeVisible();
 });
+
+test("a bought pack restores on a new phone with its code, and nobody else sees the code", async ({ browser }) => {
+  const { host, guests } = await circleLobby(browser);
+  await host.getByRole("button", { name: "Unlock for ₱99" }).click();
+  await host.getByRole("button", { name: "Pay ₱99 (test)" }).click();
+  await expect(host.getByText("🎉 Unlocked for everyone in this room!")).toBeVisible();
+
+  await host.goto("/packs");
+  await expect(host.getByText("🌪️ Chaos Night")).toBeVisible();
+  const code = (await host.locator("code").textContent())!.trim();
+  expect(code).toMatch(/^[0-9a-f-]{36}$/);
+
+  // A guest in the same room owns nothing and never gets the code.
+  await guests[0].goto("/packs");
+  await expect(guests[0].getByText("No packs on this phone yet.")).toBeVisible();
+  expect(await guests[0].content()).not.toContain(code);
+
+  // New phone: wrong code first, then the real one (pasted in capitals with spaces).
+  const phone = await newPlayer(browser);
+  await phone.goto("/packs");
+  await phone.getByLabel("Restore code").fill("not-a-code");
+  await phone.getByRole("button", { name: "Restore", exact: true }).click();
+  await expect(phone.getByText(/didn.t match a purchase/)).toBeVisible();
+  await phone.getByLabel("Restore code").fill(`  ${code.toUpperCase()} `);
+  await phone.getByRole("button", { name: "Restore", exact: true }).click();
+  await expect(phone.getByText("Restored! It unlocks in every room you host.")).toBeVisible();
+  await expect(phone.getByText("🌪️ Chaos Night")).toBeVisible();
+
+  // It unlocks in a room the new phone hosts.
+  await phone.goto("/create?mode=circle");
+  await phone.getByLabel("Your nickname").fill("Mia");
+  await phone.getByRole("button", { name: "Create Circle room" }).click();
+  await expect(phone.getByRole("radio", { name: /Chaos Night/ })).toBeVisible();
+});

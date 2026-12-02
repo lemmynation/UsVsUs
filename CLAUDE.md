@@ -87,7 +87,9 @@ Do not introduce a new dependency unless it materially simplifies the implementa
   `claimOwnedPacks` copies the host's owned packs (for the room's mode) into the room when a room is created,
   when a new host takes over, and right before a pack game starts. The session cookie lasts ~400 days and is
   renewed on create/join/start/rematch. Every pack must have its own questions for 2 premium games per mode
-  (content test).
+  (content test). **Restore** (`/packs`): the restore code *is* the payment id, shown only to the owning
+  session; `restore_owned_pack` copies ownership to another session, at most `MAX_PHONES_PER_PURCHASE` (3)
+  per payment. Never expose a payment id anywhere else (room views, broadcasts, analytics).
 - **Analytics & errors** (`lib/analytics/`): events go through `track` (server) / `trackClient`; names are
   whitelisted in `events.ts`. Never put nicknames, answers or raw error text in properties — run messages
   and paths through `sanitize.ts`. Server errors arrive via `instrumentation.ts`, phone errors via

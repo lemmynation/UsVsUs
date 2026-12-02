@@ -15,7 +15,7 @@ import type { ChaosWrappedReport } from "@/lib/chaos/wrapped";
 import type { ChaosPosition } from "@/lib/chaos/state-machine";
 import type { ChaosContribution, ChaosMatch, ChaosScoreEntry, ContributionPayload } from "@/types/chaos";
 import type { PartyDisplay } from "@/types/party";
-import type { Payment, PaymentProviderName } from "@/types/premium";
+import type { OwnedPack, Payment, PaymentProviderName, RestoreOutcome } from "@/types/premium";
 import type { Experience, Mode, Player, Room } from "@/types/room";
 
 export interface AnalyticsEvent {
@@ -346,6 +346,15 @@ export interface RoomStore {
    * Buying a pack (`grantEntitlement`) also records the buyer's ownership.
    */
   claimOwnedPacks(roomId: string, sessionTokenHash: string, now: string): Promise<number>;
+
+  /** Packs this session owns, each with the payment that bought it (its restore code). Newest first. */
+  listOwnedPacks(sessionTokenHash: string): Promise<OwnedPack[]>;
+
+  /**
+   * Gives this session the pack a paid payment bought (restore on a new phone). Atomic: one
+   * payment can own its pack on at most `MAX_PHONES_PER_PURCHASE` sessions.
+   */
+  restoreOwnedPack(paymentId: string, sessionTokenHash: string, now: string): Promise<RestoreOutcome>;
 
   /** True the first time a provider event id is seen (webhook dedupe). */
   recordPaymentEvent(provider: PaymentProviderName, eventId: string, now: string): Promise<boolean>;
