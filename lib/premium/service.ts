@@ -60,6 +60,22 @@ export function createPremiumService({ store, provider, now }: PremiumServiceDep
   return {
     verifyAndGrant,
 
+    /** "My packs": what this phone owns, with each restore code. Only ever shown to that phone. */
+    async ownedPacks(sessionHash: string) {
+      const owned = await store.listOwnedPacks(sessionHash);
+      return owned.flatMap((o) => {
+        const pack = findPack(o.packSlug);
+        return pack
+          ? [{ slug: pack.slug, name: pack.name, emoji: pack.emoji, code: o.paymentId, since: o.grantedAt }]
+          : [];
+      });
+    },
+
+    /** Restore on another phone with the code from "My packs". The store enforces the per-purchase phone limit. */
+    restore(code: string, sessionHash: string) {
+      return store.restoreOwnedPack(code, sessionHash, now().toISOString());
+    },
+
     /** Packs for this room's mode, with what's unlocked. */
     async view(room: Room): Promise<PremiumView> {
       const packs = packsForMode(room.mode);

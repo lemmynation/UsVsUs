@@ -304,8 +304,8 @@ export function Lobby({
               />
             </>
           )}
-          {/* Payments off: after a first game, the host can say they'd play a pack (interest only). */}
-          {!chain && me.isHost && !premium.enabled && game?.phase === "FINISHED" && premium.comingSoon?.length ? (
+          {/* Payments off: every host can say they'd play a pack (interest only). Lobby only, never mid-game. */}
+          {!chain && me.isHost && !premium.enabled && premium.comingSoon?.length ? (
             <PackTeaser roomId={room.id} packs={premium.comingSoon} />
           ) : null}
           {!chain && !me.isHost && unlockedPacks.length > 0 && (

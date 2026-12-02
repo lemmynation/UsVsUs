@@ -4,7 +4,7 @@ import { BUNDLED_QUESTIONS } from "@/lib/game/questions";
 import type { GameResponse, GameRound, GameSession, Question, ScoreEntry, WrappedReport } from "@/types/game";
 import { findPack } from "@/lib/premium/catalog";
 import type { PartyDisplay } from "@/types/party";
-import type { Payment } from "@/types/premium";
+import { MAX_PHONES_PER_PURCHASE, type OwnedPack, type Payment, type RestoreOutcome } from "@/types/premium";
 import type { Player, Room } from "@/types/room";
 import { nextHost } from "./rules";
 import type { ChaosWrappedReport } from "@/lib/chaos/wrapped";
@@ -33,7 +33,8 @@ export class MemoryRoomStore implements RoomStore {
   /** "provider:eventId" → received at */
   private paymentEvents = new Map<string, string>();
   /** sessionTokenHash → pack slugs bought from that phone */
-  private ownedPacks = new Map<string, Set<string>>();
+  // session hash → pack slug → ownership
+  private ownedPacks = new Map<string, Map<string, OwnedPack>>();
   /** sessionTokenHash → questionId → history */
   private seen = new Map<string, Map<string, QuestionHistory>>();
   readonly events: AnalyticsEvent[] = [];
@@ -530,12 +531,35 @@ export class MemoryRoomStore implements RoomStore {
     Object.assign(payment, { status: fresh ? "paid" : "duplicate", paidAt: now, providerPaymentId });
     // The buyer's phone owns it too (a duplicate payment still counts).
     const buyer = payment.createdByPlayerId ? this.players.get(payment.createdByPlayerId) : undefined;
-    if (buyer) {
-      const owned = this.ownedPacks.get(buyer.sessionTokenHash) ?? new Set<string>();
-      owned.add(payment.packSlug);
-      this.ownedPacks.set(buyer.sessionTokenHash, owned);
-    }
+    if (buyer) this.own(buyer.sessionTokenHash, payment, now);
     return fresh ? ("granted" as const) : ("duplicate" as const);
+  }
+
+  /** Like `on conflict do nothing`: the first purchase of a pack on a phone stays its record. */
+  private own(sessionTokenHash: string, payment: Payment, now: string) {
+    const owned = this.ownedPacks.get(sessionTokenHash) ?? new Map<string, OwnedPack>();
+    if (!owned.has(payment.packSlug)) {
+      owned.set(payment.packSlug, { packSlug: payment.packSlug, paymentId: payment.id, grantedAt: now });
+    }
+    this.ownedPacks.set(sessionTokenHash, owned);
+  }
+
+  async listOwnedPacks(sessionTokenHash: string) {
+    return [...(this.ownedPacks.get(sessionTokenHash)?.values() ?? [])]
+      .map((o) => ({ ...o }))
+      .sort((a, b) => b.grantedAt.localeCompare(a.grantedAt));
+  }
+
+  async restoreOwnedPack(paymentId: string, sessionTokenHash: string, now: string): Promise<RestoreOutcome> {
+    const payment = this.payments.get(paymentId);
+    if (!payment || (payment.status !== "paid" && payment.status !== "duplicate")) return "not_found";
+    if (this.ownedPacks.get(sessionTokenHash)?.has(payment.packSlug)) return "already";
+    const phones = [...this.ownedPacks.values()].filter((owned) =>
+      [...owned.values()].some((o) => o.paymentId === paymentId),
+    ).length;
+    if (phones >= MAX_PHONES_PER_PURCHASE) return "limit";
+    this.own(sessionTokenHash, payment, now);
+    return "restored";
   }
 
   async claimOwnedPacks(roomId: string, sessionTokenHash: string) {
@@ -543,7 +567,7 @@ export class MemoryRoomStore implements RoomStore {
     if (!room) return 0;
     const unlocked = this.entitlements.get(roomId) ?? new Set<string>();
     let added = 0;
-    for (const slug of this.ownedPacks.get(sessionTokenHash) ?? []) {
+    for (const slug of this.ownedPacks.get(sessionTokenHash)?.keys() ?? []) {
       if (unlocked.has(slug) || !findPack(slug)?.modes.includes(room.mode)) continue;
       unlocked.add(slug);
       added++;

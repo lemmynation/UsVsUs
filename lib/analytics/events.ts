@@ -8,6 +8,7 @@ export const SERVER_EVENTS = [
   "checkout_started",
   "purchase_succeeded",
   "purchase_failed",
+  "pack_restored",
   "rematch_started",
   "reaction_sent",
   // Chain Reactions (UsVsUs 4.2)

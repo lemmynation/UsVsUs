@@ -538,4 +538,49 @@ export const fil: Record<string, string> = {
   "Team game night with Us vs. Us": "Team game night gamit ang Us vs. Us",
   "Group or company:\nHow many people:\nDate and time:\nOn site or online:\n":
     "Grupo o kompanya:\nIlang tao:\nPetsa at oras:\nOn site o online:\n",
+
+  // Premium packs, checkout and My packs
+  "Premium packs": "Premium packs",
+  "Coming soon — no payment required": "Malapit na — walang babayaran",
+  "Proposed price: {price}": "Planong presyo: {price}",
+  "I'd play this": "Lalaruin ko 'to",
+  "I'd pay {price}": "Magbabayad ako ng {price}",
+  "Noted 💌": "Noted 💌",
+  "Choose your game": "Piliin ang laro",
+  "Free game": "Libreng laro",
+  "3 rounds · about 10 minutes": "3 round · mga 10 minuto",
+  Unlocked: "Bukas na",
+  Locked: "Naka-lock",
+  "Opening checkout…": "Binubuksan ang bayaran…",
+  "Unlock for {price}": "Buksan sa halagang {price}",
+  "One payment unlocks it for everyone in this room, and in every room you host from this phone. GCash, Maya, card or QR Ph. No refunds except where the law requires one.":
+    "Isang bayad lang, bukas na para sa lahat sa room na ito, at sa bawat room na iho-host mo mula sa phone na ito. GCash, Maya, card o QR Ph. Walang refund maliban kung hinihingi ng batas.",
+  "Couldn't open checkout. Please try again.": "Hindi mabuksan ang bayaran. Pakisubukan ulit.",
+  "Bought a pack on another phone? Restore it": "Bumili ng pack sa ibang phone? I-restore ito",
+  "Confirming your payment…": "Kinukumpirma ang bayad mo…",
+  "Unlocked for everyone in this room!": "Bukas na para sa lahat sa room na ito!",
+  "Save your restore code in My packs": "I-save ang restore code mo sa My packs",
+  "Payment cancelled — you weren't charged.": "Kinansela ang bayad — wala kang binayaran.",
+  "We haven't received the payment yet. If you paid, it can take a minute.":
+    "Hindi pa namin natatanggap ang bayad. Kung nagbayad ka na, baka isang minuto pa.",
+  "Already paid in GCash, Maya or your bank app?": "Nakapagbayad na sa GCash, Maya o bank app mo?",
+  "Check payment": "I-check ang bayad",
+  "My packs": "My packs",
+  "On this phone": "Nasa phone na ito",
+  "No packs on this phone yet.": "Wala pang pack sa phone na ito.",
+  "Restore code": "Restore code",
+  "Copy code": "Kopyahin ang code",
+  "Copied ✓": "Nakopya ✓",
+  "Copy your restore code:": "Kopyahin ang restore code mo:",
+  "Keep the code somewhere safe (a screenshot works). It restores the pack on up to 3 phones. Don't share it.":
+    "Itago ang code sa ligtas na lugar (puwede ang screenshot). Maibabalik nito ang pack sa hanggang 3 phone. Huwag itong ibahagi.",
+  "Restore a pack": "Mag-restore ng pack",
+  Restore: "I-restore",
+  "Restoring…": "Nire-restore…",
+  "Restored! It unlocks in every room you host.": "Na-restore na! Bukas ito sa bawat room na iho-host mo.",
+  "This phone already has that pack.": "Nasa phone na ito na ang pack na iyan.",
+  "That restore code didn't match a purchase. Check it and try again.":
+    "Walang bilihin na tugma sa restore code na iyan. I-check at subukan ulit.",
+  "This purchase is already on 3 phones. Email us and we'll sort it out.":
+    "Nasa 3 phone na ang bilihing ito. I-email kami at aayusin namin.",
 };

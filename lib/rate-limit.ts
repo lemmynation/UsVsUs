@@ -21,6 +21,8 @@ export const LIMITS = {
   // Typing a TV's code: per phone, and per room (docs/usvsus-4/07: 5 per 10 minutes).
   pairDisplay: { max: 10, windowMs: 10 * 60_000 },
   pairDisplayRoom: { max: 5, windowMs: 10 * 60_000 },
+  // Restore codes are random UUIDs; this only stops someone hammering the endpoint.
+  restorePack: { max: 10, windowMs: 10 * 60_000 },
 } as const;
 
 /**

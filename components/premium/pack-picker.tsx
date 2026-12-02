@@ -3,8 +3,10 @@
 import { Check, Lock } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useT } from "@/components/i18n/language";
 import { Button } from "@/components/ui/button";
 import { ApiError, apiFetch, trackClient } from "@/lib/client-api";
+import { msg } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { PremiumView } from "@/types/premium";
 
@@ -23,6 +25,7 @@ export function PackPicker({
   selected: string | null;
   onSelect: (packSlug: string | null) => void;
 }) {
+  const t = useT();
   const [opening, setOpening] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const lockedSlugs = premium.packs
@@ -52,7 +55,7 @@ export function PackPicker({
       });
       window.location.assign(checkoutUrl);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Couldn't open checkout. Please try again.");
+      setError(err instanceof ApiError ? err.message : msg("Couldn't open checkout. Please try again."));
       setOpening(null);
     }
   }
@@ -60,12 +63,12 @@ export function PackPicker({
   return (
     <section aria-labelledby="packs-heading" className="flex flex-col gap-3">
       <h2 id="packs-heading" className="text-lg font-semibold">
-        Choose your game
+        {t("Choose your game")}
       </h2>
       <div role="radiogroup" aria-labelledby="packs-heading" className="flex flex-col gap-2">
         <Option checked={selected === null} onSelect={() => onSelect(null)}>
-          <span className="text-lg font-bold">🎲 Free game</span>
-          <span className="text-muted-foreground text-base">3 rounds · about 10 minutes</span>
+          <span className="text-lg font-bold">🎲 {t("Free game")}</span>
+          <span className="text-muted-foreground text-base">{t("3 rounds · about 10 minutes")}</span>
         </Option>
 
         {premium.packs.map((pack) =>
@@ -74,7 +77,7 @@ export function PackPicker({
               <span className="flex items-center gap-2 text-lg font-bold">
                 {pack.emoji} {pack.name}
                 <span className="bg-mode-gradient rounded-full px-2 py-0.5 text-xs font-bold text-[oklch(0.18_0.04_300)]">
-                  Unlocked
+                  {t("Unlocked")}
                 </span>
               </span>
               <span className="text-muted-foreground text-base">{pack.tagline}</span>
@@ -85,7 +88,7 @@ export function PackPicker({
                 <div className="flex min-w-0 flex-col">
                   <span className="flex items-center gap-2 text-lg font-bold">
                     {pack.emoji} {pack.name}
-                    <Lock aria-label="Locked" className="text-muted-foreground size-4" />
+                    <Lock aria-label={t("Locked")} className="text-muted-foreground size-4" />
                   </span>
                   <span className="text-muted-foreground text-base">{pack.tagline}</span>
                 </div>
@@ -100,22 +103,29 @@ export function PackPicker({
               </ul>
               {/* Outlined: "Start game" stays the one main action on the screen. */}
               <Button variant="outline" onClick={() => unlock(pack.slug)} disabled={opening !== null}>
-                {opening === pack.slug ? "Opening checkout…" : `Unlock for ${pack.price}`}
+                {opening === pack.slug ? t("Opening checkout…") : t("Unlock for {price}", { price: pack.price })}
               </Button>
               <p className="text-muted-foreground text-sm">
-                One payment unlocks it for everyone in this room. GCash, Maya, card or QR Ph. No refunds except where the law
-                requires one.{" "}
+                {t(
+                  "One payment unlocks it for everyone in this room, and in every room you host from this phone. GCash, Maya, card or QR Ph. No refunds except where the law requires one.",
+                )}{" "}
                 <Link href="/terms" className="underline underline-offset-4">
-                  Terms
+                  {t("Terms")}
                 </Link>
               </p>
             </div>
           ),
         )}
       </div>
+      <Link
+        href="/packs"
+        className="text-primary inline-flex min-h-11 items-center self-start text-base underline underline-offset-4"
+      >
+        {t("Bought a pack on another phone? Restore it")}
+      </Link>
       {error && (
         <p role="alert" className="text-destructive text-base">
-          {error}
+          {t(error)}
         </p>
       )}
     </section>

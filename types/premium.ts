@@ -23,6 +23,18 @@ export interface Payment {
   paidAt: string | null;
 }
 
+/** A pack this phone owns. `paymentId` doubles as the restore code, so only its owner ever sees it. */
+export interface OwnedPack {
+  packSlug: string;
+  paymentId: string;
+  grantedAt: string;
+}
+
+export type RestoreOutcome = "restored" | "already" | "not_found" | "limit";
+
+/** How many phones one purchase can own its pack on (kept in step with `restore_owned_pack`). */
+export const MAX_PHONES_PER_PURCHASE = 3;
+
 /** Premium packs as a room member sees them. */
 export interface PremiumView {
   /** False when no payment provider is configured: premium stays hidden. */

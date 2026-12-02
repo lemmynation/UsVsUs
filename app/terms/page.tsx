@@ -58,14 +58,21 @@ export default function TermsPage() {
           <li>Payment happens on PayMongo&apos;s checkout page, under their terms too.</li>
           <li>
             A pack unlocks for everyone in the room, and follows the buying phone to other rooms it hosts. There are no
-            accounts, so clearing your browser data or switching phones loses it.
+            accounts:{" "}
+            <Link href="/packs" className="text-primary font-medium underline underline-offset-4">
+              My packs
+            </Link>{" "}
+            shows a restore code that brings the pack back on up to 3 phones. Keep it private. Without the code,
+            clearing your browser data or switching phones loses the pack.
           </li>
           <li>
-            <strong>No refunds</strong>, except where the law requires one.
+            <strong>No refunds</strong>, except where the law requires one, and these cases: if you paid for a pack the
+            room already had, or were charged twice, we refund the extra payment.
           </li>
           <li>
-            Charged twice, or paid and the pack didn&apos;t unlock? Email <ContactEmail /> with the room code and the date
-            you paid. We&apos;ll unlock it, or refund the payment where we can&apos;t.
+            Paid and the pack didn&apos;t unlock, or lost your restore code? Email <ContactEmail /> with the room code
+            and the date and method you paid. We&apos;ll unlock it, or refund the payment where we can&apos;t. Refunds
+            go back through PayMongo to the way you paid.
           </li>
         </ul>
       </Section>

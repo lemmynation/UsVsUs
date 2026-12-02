@@ -32,6 +32,8 @@ export const ROOM_ERRORS: Record<string, { status: number; message: string }> = 
   checkout_failed: { status: 502, message: "We couldn't open the payment page. Please try again." },
   premium_disabled: { status: 404, message: "Premium packs aren't available right now." },
   rate_limited: { status: 429, message: "Slow down a little — try again in a moment." },
+  restore_not_found: { status: 404, message: "That restore code didn't match a purchase. Check it and try again." },
+  restore_limit: { status: 409, message: "This purchase is already on 3 phones. Email us and we'll sort it out." },
   // Chain Reactions
   wrong_experience: { status: 409, message: "This room plays a different game." },
   too_many_players: { status: 409, message: "This game is for up to 10 players." },
