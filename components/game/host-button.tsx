@@ -1,3 +1,4 @@
+import { T, useT } from "@/components/i18n/language";
 import { Button } from "@/components/ui/button";
 import type { GameScreenProps } from "./types";
 
@@ -7,14 +8,15 @@ export function HostAdvance({
   act,
   pending,
   label,
-  waitingFor,
-}: GameScreenProps & { label: string; waitingFor: string }) {
+  waiting,
+}: GameScreenProps & { label: string; /** A sentence with {name} for the host. */ waiting: string }) {
+  const t = useT();
   const { room, game, me, players } = view;
   if (!me.isHost) {
     const host = players.find((p) => p.isHost);
     return (
       <p className="bg-card rounded-2xl p-4 text-center text-lg" aria-live="polite">
-        Waiting for <strong>{host?.nickname ?? "the host"}</strong> {waitingFor}…
+        <T text={waiting} vars={{ name: <strong>{host?.nickname ?? t("the host")}</strong> }} />
       </p>
     );
   }
@@ -24,7 +26,7 @@ export function HostAdvance({
       disabled={pending !== null}
       onClick={() => act("advance", `/api/rooms/${room.id}/advance`, { stateVersion: game.stateVersion })}
     >
-      {pending === "advance" ? "One sec…" : label}
+      {pending === "advance" ? t("One sec…") : label}
     </Button>
   );
 }

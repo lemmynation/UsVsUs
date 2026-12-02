@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/components/i18n/language";
 import { HOME_DEMO } from "@/lib/games";
 import { cn } from "@/lib/utils";
 
@@ -34,22 +37,23 @@ function Stamp({ hit, points }: { hit: boolean; points: number }) {
  */
 export function HeroDemo() {
   const d = HOME_DEMO;
+  const t = useT();
   return (
     <div aria-hidden className="flex w-full flex-col items-center gap-3">
-      <p className="rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold">“{d.question}”</p>
+      <p className="rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold">“{t(d.question)}”</p>
       <div className="flex w-full items-stretch gap-3 px-1">
-        <Bubble who={`${d.subject} answered`} side="pink">
-          <span className="text-sm font-bold min-[380px]:text-base">{d.answer}</span>
-          <span className="text-xs font-semibold">🤫 secret till reveal</span>
+        <Bubble who={t("{name} answered", { name: d.subject })} side="pink">
+          <span className="text-sm font-bold min-[380px]:text-base">{t(d.answer)}</span>
+          <span className="text-xs font-semibold">🤫 {t("secret till reveal")}</span>
         </Bubble>
-        <Bubble who={`${d.guesser} guessed`} side="blue">
+        <Bubble who={t("{name} guessed", { name: d.guesser })} side="blue">
           <div className="grid">
             <div className="demo-miss col-start-1 row-start-1">
-              <span className="text-sm font-bold min-[380px]:text-base">{d.miss}</span>
+              <span className="text-sm font-bold min-[380px]:text-base">{t(d.miss)}</span>
               <Stamp hit={false} points={d.missPoints} />
             </div>
             <div className="demo-match col-start-1 row-start-1">
-              <span className="text-sm font-bold min-[380px]:text-base">{d.answer}</span>
+              <span className="text-sm font-bold min-[380px]:text-base">{t(d.answer)}</span>
               <Stamp hit points={d.matchPoints} />
             </div>
           </div>

@@ -5,6 +5,7 @@
  * (cards, who made which layer, how many spotted each mutation): never drawings, and
  * never who answered what. Pure.
  */
+import { english, type Translate } from "@/lib/i18n";
 import type { ChaosContribution } from "@/types/chaos";
 import type { ChaosContent } from "./content";
 import type { MatchPlan } from "./plan";
@@ -44,10 +45,10 @@ export const TITLE_EMOJI: Record<Title, string> = {
 const percent = (share: number) => Math.round(share * 100);
 
 /** The big line at the top of the recap and the share card. */
-export function chaosHeadline(report: ChaosWrappedReport): string {
-  if (report.isDuo && report.sync !== null) return `${percent(report.sync)}% in sync`;
-  if (report.spotRate !== null) return `${percent(report.spotRate)}% of mutations spotted`;
-  return "That's the chaos!";
+export function chaosHeadline(report: ChaosWrappedReport, t: Translate = english): string {
+  if (report.isDuo && report.sync !== null) return t("{percent}% in sync", { percent: percent(report.sync) });
+  if (report.spotRate !== null) return t("{percent}% of mutations spotted", { percent: percent(report.spotRate) });
+  return t("That's the chaos!");
 }
 
 export interface MutationMoment {

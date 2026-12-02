@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useT } from "@/components/i18n/language";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/brand/wordmark";
@@ -37,6 +38,7 @@ export function Lobby({
   partyScreen?: boolean;
 }) {
   const router = useRouter();
+  const t = useT();
   const { view, error, refresh, reconnecting, floating, sendReaction } = useRoom(initialView, realtime);
   const [actionError, setActionError] = useState<string | null>(null);
   const [pending, setPending] = useState<string | null>(null);
@@ -55,7 +57,7 @@ export function Lobby({
   );
 
   const { room, players, me } = view;
-  const nicknameOf = (id: string) => players.find((p) => p.id === id)?.nickname ?? "Someone who left";
+  const nicknameOf = (id: string) => players.find((p) => p.id === id)?.nickname ?? t("Someone who left");
   const meta = MODE_META[room.mode];
   const host = players.find((p) => p.isHost);
   const missing = Math.max(0, room.minPlayers - players.length);
@@ -69,9 +71,9 @@ export function Lobby({
     room.status === "IN_GAME"
       ? gameForExperience(room.experience).name
       : room.status === "WRAPPED"
-        ? "Results"
+        ? t("Results")
         : room.status === "LOBBY"
-          ? "Lobby"
+          ? t("Lobby")
           : null;
   useEffect(() => {
     if (tabTitle) document.title = `${tabTitle} — Us vs. Us`;
@@ -129,14 +131,16 @@ export function Lobby({
 
   async function leave() {
     const question =
-      room.status === "IN_GAME" ? "Leave the game? You won't be able to rejoin until it ends." : "Leave this room?";
+      room.status === "IN_GAME"
+        ? t("Leave the game? You won't be able to rejoin until it ends.")
+        : t("Leave this room?");
     if (!window.confirm(question)) return;
     // No refresh: we're no longer a member, so it would flash "Room unavailable".
     if (await act("leave", `/api/rooms/${room.id}/leave`, undefined, { refreshAfter: false })) router.push("/");
   }
 
   async function kick(playerId: string, nickname: string) {
-    if (!window.confirm(`Remove ${nickname} from the room?`)) return;
+    if (!window.confirm(t("Remove {name} from the room?", { name: nickname }))) return;
     await act(`kick:${playerId}`, `/api/rooms/${room.id}/kick`, { playerId });
   }
 
@@ -170,7 +174,7 @@ export function Lobby({
         <div className="flex items-center gap-2">
           {inGame && <SoundToggle />}
           <span className="bg-mode-gradient rounded-full px-3 py-1 text-sm font-semibold text-[oklch(0.18_0.04_300)]">
-            {chain ? "⚡" : meta.emoji} {label}
+            {chain ? "⚡" : meta.emoji} {t(label)}
           </span>
         </div>
       </header>
@@ -183,12 +187,12 @@ export function Lobby({
           <FloatingReactions items={floating} />
           {actionError && (
             <p role="alert" className="text-destructive text-base">
-              {actionError}
+              {t(actionError)}
             </p>
           )}
           {chaos.phase !== "RECAP" && (
             <Button variant="ghost" onClick={leave} disabled={pending !== null}>
-              Leave game
+              {t("Leave game")}
             </Button>
           )}
         </>
@@ -200,12 +204,12 @@ export function Lobby({
           <FloatingReactions items={floating} />
           {actionError && (
             <p role="alert" className="text-destructive text-base">
-              {actionError}
+              {t(actionError)}
             </p>
           )}
           {game.phase !== "FINISHED" && (
             <Button variant="ghost" onClick={leave} disabled={pending !== null}>
-              Leave game
+              {t("Leave game")}
             </Button>
           )}
         </>
@@ -214,26 +218,26 @@ export function Lobby({
       ) : (
         <>
           <div>
-            <h1 className="font-heading text-4xl font-extrabold break-words">{room.name ?? `${label} lobby`}</h1>
+            <h1 className="font-heading text-4xl font-extrabold break-words">{room.name ?? t("{label} lobby", { label: t(label) })}</h1>
             {/* People who came in by link never saw the home page: one line on what this game is. */}
             <p className="text-muted-foreground mt-1 text-base">
               <strong className="text-foreground">
                 {gameMeta.emoji} {gameMeta.name}:
               </strong>{" "}
-              {gameMeta.pitch} About {gameMeta.duration}.
+              {t(gameMeta.pitch)} {t("About {duration}.", { duration: t(gameMeta.duration) })}
             </p>
             {chain && chaos?.phase === "RECAP" && (
               <p role="status" className="mt-2 text-base">
-                🔁 <span className="font-semibold">Rematch!</span> New things to draw, new mutations.
+                🔁 <span className="font-semibold">{t("Rematch!")}</span> {t("New things to draw, new mutations.")}
               </p>
             )}
             {!chain && game?.phase === "FINISHED" && (
               <p role="status" className="mt-2 text-base">
-                🔁 <span className="font-semibold">Rematch!</span> Same crew, fresh questions. Anyone who left can
-                rejoin with the code.
+                🔁 <span className="font-semibold">{t("Rematch!")}</span>{" "}
+                {t("Same crew, fresh questions. Anyone who left can rejoin with the code.")}
                 {game.series && (
                   <span className="mt-1 block font-semibold">
-                    🏆 {seriesHeadline(game.series, (id) => (id === me.playerId ? "You" : nicknameOf(id)))}
+                    🏆 {seriesHeadline(game.series, (id) => (id === me.playerId ? t("You") : nicknameOf(id)), t)}
                   </span>
                 )}
               </p>
@@ -249,7 +253,7 @@ export function Lobby({
 
           <section aria-labelledby="players-heading" className="flex flex-col gap-3">
             <h2 id="players-heading" className="flex items-baseline justify-between text-lg font-semibold">
-              Players
+              {t("Players")}
               <span className="text-muted-foreground text-base font-normal" data-testid="player-count">
                 {players.length}/{room.maxPlayers}
               </span>
@@ -261,15 +265,15 @@ export function Lobby({
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-lg font-semibold">
                       {p.nickname}
-                      {p.id === me.playerId && <span className="text-muted-foreground font-normal"> (you)</span>}
+                      {p.id === me.playerId && <span className="text-muted-foreground font-normal"> {t("(you)")}</span>}
                     </span>
                     <span className="text-muted-foreground flex items-center gap-1.5 text-sm">
-                      {p.isHost && <span>👑 Host ·</span>}
+                      {p.isHost && <span>👑 {t("Host")} ·</span>}
                       <span
                         aria-hidden
                         className={cn("size-2 rounded-full", p.isOnline ? "bg-emerald-400" : "bg-muted-foreground/50")}
                       />
-                      {p.isOnline ? "Here" : "Away"}
+                      {p.isOnline ? t("Here") : t("Away")}
                     </span>
                   </span>
                   {me.isHost && p.id !== me.playerId && (
@@ -277,9 +281,9 @@ export function Lobby({
                       variant="ghost"
                       onClick={() => kick(p.id, p.nickname)}
                       disabled={pending !== null}
-                      aria-label={`Remove ${p.nickname}`}
+                      aria-label={t("Remove {name}", { name: p.nickname })}
                     >
-                      Remove
+                      {t("Remove")}
                     </Button>
                   )}
                 </li>
@@ -306,7 +310,7 @@ export function Lobby({
           ) : null}
           {!chain && !me.isHost && unlockedPacks.length > 0 && (
             <p className="border-mode-gradient rounded-2xl p-4 text-center text-lg">
-              {unlockedPacks.map((p) => `${p.emoji} ${p.name}`).join(" · ")} unlocked for this room
+              {t("{packs} unlocked for this room", { packs: unlockedPacks.map((p) => `${p.emoji} ${p.name}`).join(" · ") })}
             </p>
           )}
 
@@ -315,7 +319,7 @@ export function Lobby({
 
           {actionError && (
             <p role="alert" className="text-destructive text-base">
-              {actionError}
+              {t(actionError)}
             </p>
           )}
 
@@ -334,27 +338,29 @@ export function Lobby({
                   aria-describedby="start-hint"
                 >
                   {pending === "start"
-                    ? "Starting…"
+                    ? t("Starting…")
                     : chain
-                      ? "Start Mutation Machine"
+                      ? t("Start {name}", { name: "Mutation Machine" })
                       : chosenPack
-                        ? `Start ${chosenPack.name}`
-                        : "Start game"}
+                        ? t("Start {name}", { name: chosenPack.name })
+                        : t("Start game")}
                 </Button>
                 <p id="start-hint" className="text-muted-foreground text-center text-base" aria-live="polite">
-                  {missing > 0
-                    ? `Waiting for ${missing} more player${missing === 1 ? "" : "s"} to join.`
-                    : "Everyone ready? Let's go."}
+                  {missing === 0
+                    ? t("Everyone ready? Let's go.")
+                    : missing === 1
+                      ? t("Waiting for 1 more player to join.")
+                      : t("Waiting for {count} more players to join.", { count: missing })}
                 </p>
               </>
             ) : (
               <p className="bg-card rounded-2xl p-4 text-center text-lg" aria-live="polite">
-                Waiting for <strong>{host?.nickname ?? "the host"}</strong> to start…
+                <T text="Waiting for {name} to start…" vars={{ name: <strong>{host?.nickname ?? t("the host")}</strong> }} />
               </p>
             )}
           </div>
           <Button variant="ghost" onClick={leave} disabled={pending !== null}>
-            Leave room
+            {t("Leave room")}
           </Button>
         </>
       )}

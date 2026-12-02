@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Lock } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ApiError, apiFetch, trackClient } from "@/lib/client-api";
@@ -102,7 +103,11 @@ export function PackPicker({
                 {opening === pack.slug ? "Opening checkout…" : `Unlock for ${pack.price}`}
               </Button>
               <p className="text-muted-foreground text-sm">
-                One payment unlocks it for everyone in this room. GCash, Maya, card or QR Ph.
+                One payment unlocks it for everyone in this room. GCash, Maya, card or QR Ph. No refunds except where the law
+                requires one.{" "}
+                <Link href="/terms" className="underline underline-offset-4">
+                  Terms
+                </Link>
               </p>
             </div>
           ),

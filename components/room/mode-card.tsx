@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import Link from "next/link";
 import { trackClient } from "@/lib/client-api";
 import { createHref, GAMES, type Audience, type GameKey } from "@/lib/games";
@@ -8,6 +9,7 @@ import { cn } from "@/lib/utils";
 
 /** "Who's playing?": one audience (Couple, Friends, Circle, Duo Chaos…) for a game. */
 export function ModeCard({ game, audience }: { game: GameKey; audience: Audience }) {
+  const t = useT();
   return (
     <Link
       href={createHref(game, audience.mode)}
@@ -22,18 +24,19 @@ export function ModeCard({ game, audience }: { game: GameKey; audience: Audience
       </span>
       <span className="flex min-w-0 flex-col">
         <span className="flex flex-wrap items-baseline gap-x-2">
-          <span className="font-heading text-2xl font-extrabold">{audience.label}</span>
-          <span className="text-muted-foreground text-sm">{audience.players}</span>
+          <span className="font-heading text-2xl font-extrabold">{t(audience.label)}</span>
+          <span className="text-muted-foreground text-sm">{t(audience.players)}</span>
         </span>
-        <span className="text-muted-foreground text-base">{audience.tagline}</span>
+        <span className="text-muted-foreground text-base">{t(audience.tagline)}</span>
       </span>
     </Link>
   );
 }
 
 export function ModePicker({ game = "quiz" }: { game?: GameKey }) {
+  const t = useT();
   return (
-    <ul className="flex flex-col gap-4" aria-label="Who's playing">
+    <ul className="flex flex-col gap-4" aria-label={t("Who's playing")}>
       {GAMES[game].audiences.map((audience) => (
         <li key={audience.mode}>
           <ModeCard game={game} audience={audience} />

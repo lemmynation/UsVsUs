@@ -114,6 +114,13 @@ Do not introduce a new dependency unless it materially simplifies the implementa
   ping channel without joining presence. Its view comes only from `spectatorView` in `lib/chaos/projections.ts`:
   public data, counts during steps, the current chain in the reveal. Leak tests in `tests/unit/party.test.ts`
   and `tests/e2e/party.spec.ts`. Nothing in a match waits for the TV.
+- **Languages** (`lib/i18n/`): the English sentence is the key; wrap new UI text in `useT()` or `<T text>` and add
+  it to `fil.ts` (a unit test fails otherwise; use `msg()` for text picked now and shown later). Pure helpers take a
+  `Translate` argument that defaults to English. Chosen per phone, rendered client-side; share cards get `?lang=`.
+  Done: home to results, both games, free questions and Mutation Machine cards (`content/i18n/`). Still English: party
+  TV, premium screens, legal pages (on purpose), paid pack questions.
+- **Legal pages** (`/terms`, `/privacy`, `components/legal/`): English only. Bump `LAST_UPDATED` when either changes; keep
+  the storage, cookie and retention claims true.
 - **Preserved pages**: with Cache Components, Next keeps visited pages alive (hidden `<Activity>`), so state
   like "Creating…" survives navigation. Reset in-progress flags in an effect cleanup (see
   `create-room-form.tsx`), and on `pageshow` for pages left via a full redirect (checkout).

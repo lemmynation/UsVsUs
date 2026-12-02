@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
+import { msg } from "@/lib/i18n";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CANVAS_SIZE, INK, MAX_POINTS, MAX_STROKES, type Stroke } from "@/lib/chaos/artifact";
@@ -7,7 +9,7 @@ import type { Layer } from "@/lib/chaos/projections";
 import { cn } from "@/lib/utils";
 import { LayerStrokes, StrokePaths } from "./layers-view";
 
-const COLOR_NAMES = ["Black", "Red", "Blue", "Green"];
+const COLOR_NAMES = [msg("Black ink"), msg("Red ink"), msg("Blue ink"), msg("Green ink")];
 /** Skip points closer than this (canvas units) to keep drawings small. */
 const MIN_STEP = 3;
 
@@ -26,6 +28,7 @@ export function DrawingCanvas({
   onChange: (next: Stroke[]) => void;
   label: string;
 }) {
+  const t = useT();
   const svg = useRef<SVGSVGElement>(null);
   const drawing = useRef<Stroke | null>(null);
   /** Only the first finger draws; a second finger or a palm is ignored until it lifts. */
@@ -92,12 +95,12 @@ export function DrawingCanvas({
         <StrokePaths strokes={strokes} />
       </svg>
       <div className="flex flex-wrap items-center gap-2">
-        <div role="group" aria-label="Pen colour" className="flex gap-1">
+        <div role="group" aria-label={t("Pen colour")} className="flex gap-1">
           {INK.map((ink, i) => (
             <button
               key={ink}
               type="button"
-              aria-label={COLOR_NAMES[i]}
+              aria-label={t(COLOR_NAMES[i])}
               aria-pressed={color === i}
               onClick={() => setColor(i)}
               className={cn(
@@ -114,7 +117,7 @@ export function DrawingCanvas({
           aria-pressed={width === 2}
           onClick={() => setWidth(width === 1 ? 2 : 1)}
         >
-          {width === 1 ? "✏️ Thin" : "🖍️ Thick"}
+          {width === 1 ? t("✏️ Thin") : t("🖍️ Thick")}
         </Button>
         <Button
           type="button"
@@ -122,15 +125,15 @@ export function DrawingCanvas({
           disabled={strokes.length === 0}
           onClick={() => onChange(strokes.slice(0, -1))}
         >
-          ↶ Undo
+          {t("↶ Undo")}
         </Button>
         <Button type="button" variant="ghost" disabled={strokes.length === 0} onClick={() => onChange([])}>
-          🗑 Clear
+          {t("🗑 Clear")}
         </Button>
       </div>
       {full && (
         <p role="status" className="text-muted-foreground text-sm">
-          That&apos;s as much as fits. Undo something to keep drawing.
+          {t("That's as much as fits. Undo something to keep drawing.")}
         </p>
       )}
     </div>

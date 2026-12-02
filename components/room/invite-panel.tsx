@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { Check, Copy, Share2 } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ export function InvitePanel({
   gameName?: string;
   full?: boolean;
 }) {
+  const t = useT();
   const origin = useBrowserValue(() => window.location.origin, "");
   const canShare = useBrowserValue(() => typeof navigator.share === "function", false);
   const [copied, setCopied] = useState(false);
@@ -42,7 +44,7 @@ export function InvitePanel({
       setTimeout(() => setCopied(false), 2000);
       trackClient("invite_shared", { method: "copy" }, roomId);
     } catch {
-      window.prompt("Copy this invite link:", inviteUrl);
+      window.prompt(t("Copy this invite link:"), inviteUrl);
     }
   }
 
@@ -50,7 +52,10 @@ export function InvitePanel({
     try {
       await navigator.share({
         title: "Us vs. Us",
-        text: `Play ${gameName} with me on Us vs. Us! Tap to join, no app needed (code ${joinCode}).`,
+        text: t("Play {game} with me on Us vs. Us! Tap to join, no app needed (code {code}).", {
+          game: gameName,
+          code: joinCode,
+        }),
         url: inviteUrl,
       });
       trackClient("invite_shared", { method: "native" }, roomId);
@@ -63,9 +68,9 @@ export function InvitePanel({
   if (full) {
     return (
       <p className="bg-card flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-base">
-        <span>Everyone&apos;s in 🎉</span>
+        <span>{t("Everyone's in")} 🎉</span>
         <span className="text-muted-foreground">
-          Code{" "}
+          {t("Code")}{" "}
           <span className="text-foreground font-mono font-semibold" data-testid="join-code">
             {joinCode}
           </span>
@@ -78,26 +83,28 @@ export function InvitePanel({
     <section aria-labelledby="invite-heading" className="border-mode-gradient flex flex-col gap-4 rounded-3xl p-5">
       <div className="flex flex-col items-center gap-1 text-center">
         <h2 id="invite-heading" className="text-muted-foreground text-base">
-          Room code
+          {t("Room code")}
         </h2>
         <p className="font-mono text-5xl font-bold tracking-[0.2em]" data-testid="join-code">
           {joinCode}
         </p>
-        <p className="text-muted-foreground text-sm">Send the link: they tap it and they&apos;re in. No app needed.</p>
+        <p className="text-muted-foreground text-sm">
+          {t("Send the link: they tap it and they're in. No app needed.")}
+        </p>
       </div>
       <div className="flex gap-3">
         {canShare && (
           <Button className="flex-1" onClick={share}>
-            <Share2 aria-hidden /> Share invite
+            <Share2 aria-hidden /> {t("Share invite")}
           </Button>
         )}
         <Button className="flex-1" variant={canShare ? "secondary" : "default"} onClick={copy}>
           {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
-          {copied ? "Copied!" : "Copy link"}
+          {copied ? t("Copied!") : t("Copy link")}
         </Button>
       </div>
       <p className="sr-only" aria-live="polite">
-        {copied ? "Invite link copied" : ""}
+        {copied ? t("Invite link copied") : ""}
       </p>
     </section>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { GAME_TYPE_META, roundRules } from "@/lib/game/presentation";
@@ -35,6 +36,7 @@ function useSecondsLeft(ms: number): number {
  * tapped, or another phone got there first) is ignored by the server.
  */
 export function RoundIntro(props: GameScreenProps) {
+  const t = useT();
   const { view, act, pending } = props;
   const { game, room, me } = view;
   const meta = GAME_TYPE_META[game.gameType];
@@ -63,27 +65,31 @@ export function RoundIntro(props: GameScreenProps) {
           </span>
         )}
         <p className="text-muted-foreground text-lg font-semibold">
-          Round {game.roundIndex + 1} of {game.roundCount}
+          {t("Round {round} of {total}", { round: game.roundIndex + 1, total: game.roundCount })}
         </p>
         <VersusClash view={view} />
         <span aria-hidden className="text-7xl">
           {meta.emoji}
         </span>
         <h1 className="font-heading text-mode-gradient text-5xl font-extrabold">{meta.title}</h1>
-        <p className="max-w-xs text-lg">{roundRules(game.gameType, room.mode)}</p>
-        <p className="text-muted-foreground text-base">{game.questionCount} questions</p>
+        <p className="max-w-xs text-lg">{roundRules(game.gameType, room.mode, t)}</p>
+        <p className="text-muted-foreground text-base">{t("{count} questions", { count: game.questionCount })}</p>
       </section>
 
       <div className="flex flex-col items-center gap-3">
-        <div className="flex items-center gap-3" role="timer" aria-label={`Starting in ${left} seconds`}>
+        <div
+          className="flex items-center gap-3"
+          role="timer"
+          aria-label={t("Starting in {count} seconds", { count: left })}
+        >
           <CountdownRing fraction={left / total} />
           <span className="text-lg font-semibold tabular-nums" aria-hidden>
-            {left > 0 ? `Starting in ${left}…` : "Here we go!"}
+            {left > 0 ? t("Starting in {count}…", { count: left }) : t("Here we go!")}
           </span>
         </div>
         {me.isHost && (
           <Button size="lg" className="w-full" disabled={pending !== null} onClick={() => void advance()}>
-            {pending === "advance" ? "One sec…" : "Start round"}
+            {pending === "advance" ? t("One sec…") : t("Start round")}
           </Button>
         )}
       </div>

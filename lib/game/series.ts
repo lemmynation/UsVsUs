@@ -3,6 +3,7 @@
  * room, so a Rematch is "best of 3?" rather than "the same thing again". Built
  * only from frozen Wrapped reports. Pure and tested.
  */
+import { english, type Translate } from "@/lib/i18n";
 import type { Series, WrappedReport } from "@/types/game";
 
 export type { Series };
@@ -40,15 +41,19 @@ export function seriesFor(reports: WrappedReport[], playerIds: string[]): Series
 }
 
 /** One line for the screen, e.g. "Ana leads the series 2–1" or "Series tied 1–1". */
-export function seriesHeadline(series: Series, nameOf: (id: string) => string): string {
+export function seriesHeadline(series: Series, nameOf: (id: string) => string, t: Translate = english): string {
   const [first, second] = series.standings;
   if (series.kind === "badges") {
-    return first.count > 0 ? `${nameOf(first.playerId)} leads tonight with ${first.count} badges` : "No badges yet";
+    return first.count > 0
+      ? t("{name} leads tonight with {count} badges", { name: nameOf(first.playerId), count: first.count })
+      : t("No badges yet");
   }
   const score = `${first.count}–${second?.count ?? 0}`;
   if (!second || first.count > second.count) {
     const who = nameOf(first.playerId);
-    return `${who} ${who === "You" ? "lead" : "leads"} the series ${score}`;
+    return who === t("You")
+      ? t("{name} lead the series {score}", { name: who, score })
+      : t("{name} leads the series {score}", { name: who, score });
   }
-  return `Series tied ${score}`;
+  return t("Series tied {score}", { score });
 }

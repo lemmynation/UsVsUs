@@ -6,14 +6,26 @@
  */
 import { BG, CARD, FG, MODE_COLORS, MUTED, Row } from "@/components/wrapped/share-card";
 import { chaosHeadline, TITLE_EMOJI, type ChaosWrappedReport } from "@/lib/chaos/wrapped";
+import { translate, type Language, type Translate } from "@/lib/i18n";
 import type { Mode } from "@/types/room";
 
 const MAX_PLAYER_ROWS = 6;
 
-export function ChaosShareCard({ report, mode, site }: { report: ChaosWrappedReport; mode: Mode; site: string }) {
+export function ChaosShareCard({
+  report,
+  mode,
+  site,
+  language = "en",
+}: {
+  report: ChaosWrappedReport;
+  mode: Mode;
+  site: string;
+  language?: Language;
+}) {
+  const t: Translate = (text, vars) => translate(language, text, vars);
   const [from, to] = MODE_COLORS[mode];
   const gradient = `linear-gradient(135deg, ${from}, ${to})`;
-  const nameOf = (id: string) => report.players.find((p) => p.id === id)?.nickname ?? "someone who left";
+  const nameOf = (id: string) => report.players.find((p) => p.id === id)?.nickname ?? t("someone who left");
   const moment = report.sneakiest ?? report.clearest;
 
   return (
@@ -36,7 +48,7 @@ export function ChaosShareCard({ report, mode, site }: { report: ChaosWrappedRep
           US VS. US · MUTATION MACHINE
         </div>
         <div style={{ display: "flex", fontSize: 44, color: MUTED, textAlign: "center" }}>
-          {report.roomName ?? `${report.chainCount} chains of chaos`}
+          {report.roomName ?? t("{count} chains of chaos", { count: report.chainCount })}
         </div>
         <div
           style={{
@@ -49,7 +61,7 @@ export function ChaosShareCard({ report, mode, site }: { report: ChaosWrappedRep
             color: "transparent",
           }}
         >
-          {chaosHeadline(report)}
+          {chaosHeadline(report, t)}
         </div>
       </div>
 
@@ -66,7 +78,7 @@ export function ChaosShareCard({ report, mode, site }: { report: ChaosWrappedRep
               color: BG,
             }}
           >
-            <div style={{ display: "flex", fontSize: 40 }}>Team score</div>
+            <div style={{ display: "flex", fontSize: 40 }}>{t("Team score")}</div>
             <div style={{ display: "flex", fontSize: 200, lineHeight: 1 }}>{report.teamScore}</div>
           </div>
         </div>
@@ -76,8 +88,8 @@ export function ChaosShareCard({ report, mode, site }: { report: ChaosWrappedRep
         {report.players.slice(0, MAX_PLAYER_ROWS).map((p) => (
           <Row
             key={p.id}
-            left={p.nickname ?? "Someone who left"}
-            right={report.isDuo ? `${TITLE_EMOJI[p.title]} ${p.title}` : `${TITLE_EMOJI[p.title]} ${p.points} pts`}
+            left={p.nickname ?? t("Someone who left")}
+            right={`${TITLE_EMOJI[p.title]} ${report.isDuo ? t(p.title) : t("{points} pts", { points: p.points })}`}
           />
         ))}
       </div>
@@ -107,18 +119,20 @@ export function ChaosShareCard({ report, mode, site }: { report: ChaosWrappedRep
             }}
           >
             <div style={{ display: "flex", fontSize: 34, color: MUTED }}>
-              {moment === report.sneakiest ? "🌪️ Sneakiest mutation" : "🔎 Clearest mutation"}
+              {moment === report.sneakiest ? t("🌪️ Sneakiest mutation") : t("🔎 Clearest mutation")}
             </div>
-            <div style={{ display: "flex", fontSize: 54, lineHeight: 1.2 }}>{`${moment.object} + ${moment.label}`}</div>
+            <div
+              style={{ display: "flex", fontSize: 54, lineHeight: 1.2 }}
+            >{`${t(moment.object)} + ${t(moment.label)}`}</div>
             <div style={{ display: "flex", fontSize: 36, color: MUTED }}>
-              {`by ${nameOf(moment.mutatorId)} · ${moment.spotted} of ${moment.guesses} spotted it`}
+              {`${t("by {name}", { name: nameOf(moment.mutatorId) })} · ${t("{count} of {total} spotted it", { count: moment.spotted, total: moment.guesses })}`}
             </div>
           </div>
         )}
       </div>
 
       <div style={{ display: "flex", justifyContent: "center", fontSize: 36, color: MUTED }}>
-        {`Play your own at ${site}`}
+        {t("Play your own at {site}", { site })}
       </div>
     </div>
   );

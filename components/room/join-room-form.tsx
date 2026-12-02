@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { NICKNAME_MAX } from "@/lib/rooms/rules";
 
 export function JoinRoomForm({ code }: { code: string }) {
   const router = useRouter();
+  const t = useT();
   const [nickname, setNickname] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -46,7 +48,7 @@ export function JoinRoomForm({ code }: { code: string }) {
     <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
       <div className="flex flex-col gap-2">
         <Label htmlFor="nickname" className="text-base">
-          Your nickname
+          {t("Your nickname")}
         </Label>
         <Input
           id="nickname"
@@ -55,7 +57,7 @@ export function JoinRoomForm({ code }: { code: string }) {
           autoFocus
           required
           maxLength={NICKNAME_MAX}
-          placeholder="What should everyone call you?"
+          placeholder={t("What should everyone call you?")}
           value={nickname}
           onChange={(e) => setNickname(e.target.value)}
           aria-invalid={error ? true : undefined}
@@ -64,11 +66,11 @@ export function JoinRoomForm({ code }: { code: string }) {
       </div>
       {error && (
         <p id="join-error" role="alert" className="text-destructive text-base">
-          {error}
+          {t(error)}
         </p>
       )}
       <Button type="submit" size="lg" disabled={pending || nickname.trim().length === 0}>
-        {pending ? "Joining…" : "Join room"}
+        {pending ? t("Joining…") : t("Join room")}
       </Button>
     </form>
   );

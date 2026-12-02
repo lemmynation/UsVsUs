@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { GameAction } from "@/components/game/types";
 import { Button } from "@/components/ui/button";
@@ -56,6 +57,7 @@ export function useSecondsLeft(deadline: string | undefined): number | null {
 }
 
 function StepHeader({ chaos, refresh }: { chaos: ChaosPlayerView; refresh?: () => void }) {
+  const t = useT();
   const left = useSecondsLeft(chaos.step?.deadline);
   const overtime = useSecondsLeft(chaos.step?.autoSkipAt);
   // Once overtime is up, ask the server: our refresh is what moves the match on if
@@ -72,19 +74,17 @@ function StepHeader({ chaos, refresh }: { chaos: ChaosPlayerView; refresh?: () =
   return (
     <div className="flex flex-col gap-2">
       <p className="text-muted-foreground flex justify-between text-base font-semibold">
-        <span>
-          Step {chaos.step.index} of {chaos.step.count}
-        </span>
+        <span>{t("Step {step} of {total}", { step: chaos.step.index, total: chaos.step.count })}</span>
         {left === null || left > 0 ? (
           <span
-            aria-label={left === null ? undefined : `${left} seconds left`}
+            aria-label={left === null ? undefined : t("{count} seconds left", { count: left })}
             className={cn("tabular-nums", left !== null && left <= 10 && "text-destructive")}
           >
             ⏱ {mm}
           </span>
         ) : (
           <span className="text-destructive tabular-nums">
-            Time&apos;s up · moving on {overtime ? `in ${overtime}s` : "now"}
+            {overtime ? t("Time's up · moving on in {count}s", { count: overtime }) : t("Time's up · moving on now")}
           </span>
         )}
       </p>
@@ -100,6 +100,7 @@ function StepHeader({ chaos, refresh }: { chaos: ChaosPlayerView; refresh?: () =
 
 function JobScreen({ view, act, pending, refresh, job }: ChaosScreenProps & { job: ChaosJob }) {
   const { chaos, room } = view;
+  const t = useT();
   const detectJobs = chaos.myJobs.filter((j) => j.kind === "detect");
   // A new job opens where the last one was submitted (the bottom of a tall drawing screen),
   // which would hide its instructions, like the secret mutation. Start each one at the top.
@@ -121,7 +122,11 @@ function JobScreen({ view, act, pending, refresh, job }: ChaosScreenProps & { jo
         <DetectJob
           job={job}
           round={chaos.step!.round}
-          position={detectJobs.length > 1 ? `${detectJobs.indexOf(job) + 1} of ${detectJobs.length}` : null}
+          position={
+            detectJobs.length > 1
+              ? t("{n} of {total}", { n: detectJobs.indexOf(job) + 1, total: detectJobs.length })
+              : null
+          }
           duo={chaos.isDuo}
           busy={pending !== null}
           onSubmit={(answer) => submit({ answer })}
@@ -229,6 +234,7 @@ function MakeJobForm({
   initial: Draft | null;
   persist: boolean;
 }) {
+  const t = useT();
   const [mode, setMode] = useState<"draw" | "text">(initial?.mode ?? "draw");
   const [strokes, setStrokes] = useState<Stroke[]>(initial?.strokes ?? []);
   const [text, setText] = useState(initial?.text ?? "");
@@ -244,29 +250,31 @@ function MakeJobForm({
       {job.kind === "create" ? (
         <>
           <h1 id="job-heading" className="font-heading text-3xl font-extrabold">
-            Draw this: <span className="text-mode-gradient">{job.object}</span>
+            {t("Draw this:")} <span className="text-mode-gradient">{t(job.object)}</span>
           </h1>
           <p className="text-muted-foreground -mt-2 text-base">
-            Only you can see it. Next, someone will secretly mutate your drawing.
+            {t("Only you can see it. Next, someone will secretly mutate your drawing.")}
           </p>
         </>
       ) : (
         <>
           <h1 id="job-heading" className="font-heading text-3xl font-extrabold">
-            Secretly mutate this
+            {t("Secretly mutate this")}
           </h1>
           <div className="border-mode-gradient rounded-2xl p-4" role="note">
-            <p className="text-lg font-bold">🔒 Secret: {job.mutation.label}</p>
-            <p className="text-muted-foreground text-base">{job.mutation.drawHint}</p>
+            <p className="text-lg font-bold">
+              🔒 {t("Secret:")} {t(job.mutation.label)}
+            </p>
+            <p className="text-muted-foreground text-base">{t(job.mutation.drawHint)}</p>
             <p className="text-muted-foreground mt-1 text-sm">
-              Add to it — you can&apos;t erase theirs. Don&apos;t write the answer!
+              {t("Add to it — you can't erase theirs. Don't write the answer!")}
             </p>
           </div>
-          {otherBase.length > 0 && <LayersView layers={otherBase} label="The machine so far" />}
+          {otherBase.length > 0 && <LayersView layers={otherBase} label={t("The machine so far")} />}
         </>
       )}
 
-      <div role="group" aria-label="How to answer" className="bg-muted flex gap-1 self-start rounded-xl p-1">
+      <div role="group" aria-label={t("How to answer")} className="bg-muted flex gap-1 self-start rounded-xl p-1">
         {(["draw", "text"] as const).map((m) => (
           <button
             key={m}
@@ -278,7 +286,7 @@ function MakeJobForm({
               mode === m ? "bg-background shadow-sm" : "text-muted-foreground",
             )}
           >
-            {m === "draw" ? "✏️ Draw" : "⌨️ Describe instead"}
+            {m === "draw" ? t("✏️ Draw") : t("⌨️ Describe instead")}
           </button>
         ))}
       </div>
@@ -288,19 +296,19 @@ function MakeJobForm({
           base={drawnBase}
           strokes={strokes}
           onChange={setStrokes}
-          label={job.kind === "create" ? "Your drawing" : "The machine, with your mutation"}
+          label={job.kind === "create" ? t("Your drawing") : t("The machine, with your mutation")}
         />
       ) : (
         <label className="flex flex-col gap-2">
           <span className="text-base font-medium">
-            {job.kind === "create" ? "Describe it in a few words" : "Describe how it changes"}
+            {job.kind === "create" ? t("Describe it in a few words") : t("Describe how it changes")}
           </span>
           <input
             className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-12 w-full rounded-xl border bg-transparent px-4 text-base outline-none focus-visible:ring-3"
             maxLength={80}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder={job.kind === "create" ? "e.g. a fat little duck" : "e.g. now it has a huge frown"}
+            placeholder={job.kind === "create" ? t("e.g. a fat little duck") : t("e.g. now it has a huge frown")}
           />
         </label>
       )}
@@ -310,7 +318,7 @@ function MakeJobForm({
         disabled={!ready || busy}
         onClick={() => onSubmit(mode === "draw" ? { medium: "drawing", strokes } : { medium: "text", text })}
       >
-        {busy ? "Sending…" : "Submit"}
+        {busy ? t("Sending…") : t("Submit")}
       </Button>
     </section>
   );
@@ -331,28 +339,36 @@ function DetectJob({
   busy: boolean;
   onSubmit: (answer: { objectId?: string; mutationId: string }) => void;
 }) {
+  const t = useT();
   const [objectId, setObjectId] = useState<string | null>(null);
   const [mutationId, setMutationId] = useState<string | null>(null);
   const ready = !!mutationId && (!job.objectChoices || !!objectId);
-  const question = round === 2 ? "What changed this time?" : duo ? "What did they do to it?" : "What happened to it?";
+  const question =
+    round === 2 ? t("What changed this time?") : duo ? t("What did they do to it?") : t("What happened to it?");
   const instruction =
     round === 2
-      ? "It's been secretly mutated again. Spot the newest change."
+      ? t("It's been secretly mutated again. Spot the newest change.")
       : job.objectChoices
-        ? "Someone drew a thing, then someone else secretly mutated it. Work out what it was and what changed."
+        ? t("Someone drew a thing, then someone else secretly mutated it. Work out what it was and what changed.")
         : duo
-          ? "Your partner secretly mutated it. Spot what they did."
-          : "Someone secretly mutated it. Spot what they did.";
+          ? t("Your partner secretly mutated it. Spot what they did.")
+          : t("Someone secretly mutated it. Spot what they did.");
 
   return (
     <section aria-labelledby="detect-heading" className="flex flex-col gap-4">
       <h1 id="detect-heading" className="font-heading text-3xl font-extrabold">
-        🔎 Detect{position ? ` · ${position}` : ""}
+        🔎 {t("Detect")}
+        {position ? ` · ${position}` : ""}
       </h1>
       <p className="text-muted-foreground -mt-2 text-base">{instruction}</p>
-      <LayersView layers={job.layers} label="The finished machine" />
+      <LayersView layers={job.layers} label={t("The finished machine")} />
       {job.objectChoices && (
-        <ChoiceGroup label="What was it before?" choices={job.objectChoices} value={objectId} onChange={setObjectId} />
+        <ChoiceGroup
+          label={t("What was it before?")}
+          choices={job.objectChoices}
+          value={objectId}
+          onChange={setObjectId}
+        />
       )}
       <ChoiceGroup label={question} choices={job.mutationChoices} value={mutationId} onChange={setMutationId} />
       <Button
@@ -360,7 +376,7 @@ function DetectJob({
         disabled={!ready || busy}
         onClick={() => onSubmit({ mutationId: mutationId!, ...(objectId ? { objectId } : {}) })}
       >
-        {busy ? "Locking in…" : "Lock in"}
+        {busy ? t("Locking in…") : t("Lock in")}
       </Button>
     </section>
   );
@@ -377,6 +393,7 @@ function ChoiceGroup({
   value: string | null;
   onChange: (id: string) => void;
 }) {
+  const t = useT();
   return (
     <div role="group" aria-label={label} className="flex flex-col gap-2">
       <p className="text-lg font-semibold">{label}</p>
@@ -392,7 +409,7 @@ function ChoiceGroup({
               value === c.id ? "border-primary bg-primary/15" : "border-border bg-card",
             )}
           >
-            {c.label}
+            {t(c.label)}
           </button>
         ))}
       </div>
@@ -403,8 +420,9 @@ function ChoiceGroup({
 /** Done with this step: who we're waiting on, and (host) skip once the timer is up. */
 function Waiting({ view, act, pending, refresh }: ChaosScreenProps) {
   const { chaos, players, me, room } = view;
+  const t = useT();
   const left = useSecondsLeft(chaos.step?.deadline);
-  const names = chaos.waitingOn.map((id) => players.find((p) => p.id === id)?.nickname ?? "someone");
+  const names = chaos.waitingOn.map((id) => players.find((p) => p.id === id)?.nickname ?? t("someone"));
   return (
     <>
       <StepHeader chaos={chaos} refresh={refresh} />
@@ -416,9 +434,9 @@ function Waiting({ view, act, pending, refresh }: ChaosScreenProps) {
         <span aria-hidden className="text-6xl">
           ✅
         </span>
-        <h1 className="font-heading text-3xl font-extrabold">Done!</h1>
+        <h1 className="font-heading text-3xl font-extrabold">{t("Done!")}</h1>
         <p className="text-muted-foreground text-lg">
-          {names.length > 0 ? `Waiting for ${names.join(", ")}…` : "Moving on…"}
+          {names.length > 0 ? t("Waiting for {name}…", { name: names.join(", ") }) : t("Moving on…")}
         </p>
       </section>
       {me.isHost && names.length > 0 && (
@@ -432,7 +450,7 @@ function Waiting({ view, act, pending, refresh }: ChaosScreenProps) {
             })
           }
         >
-          {left === null ? "Skip waiting" : left > 0 ? `Skip waiting in ${left}s` : "Skip waiting"}
+          {left !== null && left > 0 ? t("Skip waiting in {count}s", { count: left }) : t("Skip waiting")}
         </Button>
       )}
     </>

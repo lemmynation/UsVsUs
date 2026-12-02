@@ -1,3 +1,6 @@
+"use client";
+
+import { useT } from "@/components/i18n/language";
 import { CANVAS_SIZE, INK, strokePath, strokeWidth, type Stroke } from "@/lib/chaos/artifact";
 import type { Layer } from "@/lib/chaos/projections";
 
@@ -30,6 +33,7 @@ export function LayerStrokes({ layer }: { layer: Layer }) {
  * it, and a placeholder for work nobody submitted.
  */
 export function LayersView({ layers, label }: { layers: Layer[]; label: string }) {
+  const t = useT();
   const drawn = layers.filter((l) => l.artifact?.medium === "drawing");
   const texts = layers.filter((l) => l.artifact?.medium === "text");
   const skipped = layers.filter((l) => !l.artifact);
@@ -54,7 +58,7 @@ export function LayersView({ layers, label }: { layers: Layer[]; label: string }
       ))}
       {skipped.length > 0 && (
         <figcaption className="text-muted-foreground text-sm">
-          🙈 {skipped.length === layers.length ? "Nobody drew this one." : "Part of this was skipped."}
+          🙈 {skipped.length === layers.length ? t("Nobody drew this one.") : t("Part of this was skipped.")}
         </figcaption>
       )}
     </figure>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useEffect, useRef, useState } from "react";
 import { STREAK_CALLOUT } from "@/lib/game/moments";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
@@ -30,6 +31,7 @@ export function useDrumroll(phaseAgeMs: number): boolean {
 /** The "3 · 2 · 1" shown in place of the answers. */
 export function Drumroll() {
   const [n, setN] = useState(3);
+  const t = useT();
   useEffect(() => {
     play("tick");
     const step = DRUMROLL_MS / 3;
@@ -45,7 +47,7 @@ export function Drumroll() {
   }, []);
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-3 py-10" role="status">
-      <span className="text-muted-foreground text-lg font-semibold">And the answer is…</span>
+      <span className="text-muted-foreground text-lg font-semibold">{t("And the answer is…")}</span>
       <span className="relative grid size-36 place-items-center">
         {/* The ring pulses on each beat; the number pops in. Both stay still with reduced motion. */}
         <span
@@ -66,12 +68,19 @@ export function Drumroll() {
 
 /** Streak and lead-change callouts, announced for screen readers too. */
 export function Callouts({ moments, nameOf }: { moments: GameView["moments"]; nameOf: (id: string) => string }) {
+  const t = useT();
   if (!moments) return null;
   const lines: string[] = [];
-  if (moments.streak >= STREAK_CALLOUT) lines.push(`🔥 ${moments.streak} in a row!`);
+  if (moments.streak >= STREAK_CALLOUT) lines.push(t("🔥 {count} in a row!", { count: moments.streak }));
   if (moments.newLeaderId) {
     const who = nameOf(moments.newLeaderId);
-    lines.push(moments.firstLead ? `👑 ${who} take${who === "You" ? "" : "s"} the lead!` : `👑 New leader: ${who}!`);
+    lines.push(
+      !moments.firstLead
+        ? t("👑 New leader: {name}!", { name: who })
+        : who === t("You")
+          ? t("👑 {name} take the lead!", { name: who })
+          : t("👑 {name} takes the lead!", { name: who }),
+    );
   }
   if (lines.length === 0) return null;
   return (

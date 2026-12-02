@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/i18n/language";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,7 @@ export function CreateRoomForm({
   label?: string;
 }) {
   const router = useRouter();
+  const t = useT();
   const [nickname, setNickname] = useState("");
   const [roomName, setRoomName] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -57,7 +59,7 @@ export function CreateRoomForm({
     <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
       <div className="flex flex-col gap-2">
         <Label htmlFor="nickname" className="text-base">
-          Your nickname
+          {t("Your nickname")}
         </Label>
         <Input
           id="nickname"
@@ -66,7 +68,7 @@ export function CreateRoomForm({
           autoFocus
           required
           maxLength={NICKNAME_MAX}
-          placeholder="e.g. Lem"
+          placeholder={t("e.g. Lem")}
           value={nickname}
           onChange={(e) => setNickname(e.target.value)}
           aria-invalid={error ? true : undefined}
@@ -75,25 +77,25 @@ export function CreateRoomForm({
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="roomName" className="text-base">
-          Room name <span className="text-muted-foreground font-normal">(optional)</span>
+          {t("Room name")} <span className="text-muted-foreground font-normal">{t("(optional)")}</span>
         </Label>
         <Input
           id="roomName"
           name="roomName"
           autoComplete="off"
           maxLength={ROOM_NAME_MAX}
-          placeholder={mode === "circle" ? "e.g. Friday barkada" : "e.g. Date night"}
+          placeholder={mode === "circle" ? t("e.g. Friday barkada") : t("e.g. Date night")}
           value={roomName}
           onChange={(e) => setRoomName(e.target.value)}
         />
       </div>
       {error && (
         <p id="create-error" role="alert" className="text-destructive text-base">
-          {error}
+          {t(error)}
         </p>
       )}
       <Button type="submit" size="lg" disabled={pending || nickname.trim().length === 0}>
-        {pending ? "Creating…" : `Create ${label} room`}
+        {pending ? t("Creating…") : t("Create {label} room", { label: t(label) })}
       </Button>
     </form>
   );
