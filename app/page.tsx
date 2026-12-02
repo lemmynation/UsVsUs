@@ -78,6 +78,9 @@ export default function LandingPage() {
       </section>
 
       <footer className="text-muted-foreground mt-auto flex justify-center gap-6 text-sm">
+        <Link href="/teams" className="inline-flex min-h-11 items-center underline underline-offset-4">
+          <T text="For teams" />
+        </Link>
         <Link href="/terms" className="inline-flex min-h-11 items-center underline underline-offset-4">
           <T text="Terms" />
         </Link>

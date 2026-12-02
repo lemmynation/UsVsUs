@@ -43,6 +43,9 @@ export const CLIENT_EVENTS = [
   "premium_price_interest",
   // Sent when a phone gets its connection back (it can't report while offline).
   "connection_restored",
+  // Phase 1 B2B demand test: someone opened /teams, and tapped "Email us" there.
+  "teams_view",
+  "teams_inquiry",
 ] as const;
 
 export type ServerEventName = (typeof SERVER_EVENTS)[number];

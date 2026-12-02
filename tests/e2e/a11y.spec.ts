@@ -13,6 +13,7 @@ for (const path of [
   "/join",
   "/join/QQQQQQ",
   "/privacy",
+  "/teams",
 ]) {
   test(`${path} has no serious accessibility problems`, async ({ page }) => {
     await page.goto(path);
