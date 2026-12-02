@@ -20,6 +20,9 @@ The rehearsal passes when both smoke runs pass and new pushes to `main` auto-dep
 
 ## 2. Repair the migration record (Supabase SQL editor, production)
 
+> **Superseded:** use the updated SQL in `docs/launch-readiness/01-production-safety.md` §4. The version
+> below predates migrations 14–15 and expects 13 rows.
+
 Production's `supabase_migrations.schema_migrations` doesn't match `supabase/migrations/`:
 
 - Migrations 1–9 were run by hand, so they aren't recorded.

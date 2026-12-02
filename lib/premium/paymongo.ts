@@ -65,7 +65,8 @@ export function createPayMongoProvider(opts: { secretKey: string; webhookSecret:
               description: `${pack.name} pack`,
               reference_number: paymentId,
               metadata: { payment_id: paymentId, room_id: roomId, pack: pack.slug },
-              send_email_receipt: false,
+              // PayMongo's receipt (reply-to = our support email) is the buyer's proof; its reference = restore code.
+              send_email_receipt: true,
               show_line_items: true,
             },
           },

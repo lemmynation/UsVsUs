@@ -31,6 +31,12 @@ describe("resolvePaymentEnv", () => {
     ).toMatchObject({ live: true, appUrl: "https://usvsus.app" });
   });
 
+  it("refuses a test key on the live site, so test payments can't unlock real packs", () => {
+    const vars = { PAYMONGO_SECRET_KEY: "sk_test_abc", APP_URL: "https://usvsus.app" };
+    expect(() => resolvePaymentEnv({ ...vars, VERCEL_ENV: "production" }, prod)).toThrow(/not allowed on the live site/);
+    expect(resolvePaymentEnv({ ...vars, VERCEL_ENV: "preview" }, prod)).toMatchObject({ live: false });
+  });
+
   it("rejects something that isn't a PayMongo secret key", () => {
     expect(() => resolvePaymentEnv({ PAYMONGO_SECRET_KEY: "pk_test_public" }, dev)).toThrow(/secret key/);
   });
