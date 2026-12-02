@@ -583,4 +583,30 @@ export const fil: Record<string, string> = {
     "Walang bilihin na tugma sa restore code na iyan. I-check at subukan ulit.",
   "This purchase is already on 3 phones. Email us and we'll sort it out.":
     "Nasa 3 phone na ang bilihing ito. I-email kami at aayusin namin.",
+
+  // Occasion landing pages (lib/occasions.ts)
+  "How well do you really know each other?": "Gaano n'yo ba talaga kakilala ang isa't isa?",
+  "A quiz about the two of you. Answer secretly, guess what your partner said, and see who wins.":
+    "Quiz tungkol sa inyong dalawa. Sumagot nang palihim, hulaan ang sagot ng partner mo, at alamin kung sino ang panalo.",
+  "Works on date night or on a long-distance video call": "Swak sa date night o sa long-distance video call",
+  "About 10 minutes, free, no app": "Mga 10 minuto, libre, walang app",
+  "Ends with a recap you can share": "May recap sa dulo na puwede mong i-share",
+  "Who in the GC is most likely to…?": "Sino sa GC ang pinaka-malamang na…?",
+  "Vote on each other, guess each other's answers, and find out who really knows the group.":
+    "Bumoto sa isa't isa, hulaan ang sagot ng bawat isa, at alamin kung sino ang tunay na nakakakilala sa grupo.",
+  "3–10 players, each on their own phone": "3–10 manlalaro, kanya-kanyang phone",
+  "Votes stay anonymous: only the totals show": "Lihim ang boto: kabuuan lang ang lumalabas",
+  "Perfect for hangouts, sleepovers and group calls": "Swak sa tambayan, sleepover at group call",
+  "Family game night, no board needed": "Family game night, walang board na kailangan",
+  "Titas, cousins, lolos: everyone joins with a link and plays on their own phone.":
+    "Mga tita, pinsan, lolo: sasali ang lahat gamit ang link at maglalaro sa sariling phone.",
+  "Easy to learn: tap an answer, then laugh at the reveal":
+    "Madaling matutunan: pumindot ng sagot, tapos tawanan sa reveal",
+  "About 10 minutes a game, rematch for new questions": "Mga 10 minuto bawat laro, rematch para sa bagong tanong",
+  "A Christmas party game everyone can play": "Christmas party game na kayang laruin ng lahat",
+  "No props, no app. Open a room, share the code on the TV or the group chat, and play.":
+    "Walang props, walang app. Magbukas ng room, i-share ang code sa TV o sa GC, at maglaro.",
+  "3–10 players per room; bigger party, more rooms": "3–10 manlalaro bawat room; mas malaking party, mas maraming room",
+  "Ready in a minute, about 10 minutes a game": "Handa sa isang minuto, mga 10 minuto bawat laro",
+  "Winners and highlights in a shareable recap": "Mga panalo at highlights sa recap na puwedeng i-share",
 };

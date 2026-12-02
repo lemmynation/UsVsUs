@@ -17,6 +17,7 @@ test("landing, create, join and privacy fit the phone @layout", async ({ page })
     "/join/QQQQQQ",
     "/privacy",
     "/teams",
+    "/play/barkada",
   ]) {
     await page.goto(path);
     await expect(page.locator("main")).toBeVisible();

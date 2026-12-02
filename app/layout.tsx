@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { ErrorReporter } from "@/components/analytics/error-reporter";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,18 +19,6 @@ const display = Bricolage_Grotesque({
   subsets: ["latin"],
   weight: ["700", "800"],
 });
-
-/** Absolute URLs for link previews: the configured site address, else Vercel's production domain. */
-function siteUrl(): URL | undefined {
-  const raw =
-    process.env.APP_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined);
-  try {
-    return raw ? new URL(raw) : undefined;
-  } catch {
-    return undefined;
-  }
-}
 
 const description =
   "A quick party game for couples, best friends and whole friend groups. Share a link, play from your phones.";

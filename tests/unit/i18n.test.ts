@@ -6,6 +6,7 @@ import { CATEGORY_META } from "@/lib/game/presentation";
 import { ROASTS, translateRoast } from "@/lib/game/wrapped";
 import { GAMES, HOME_DEMO } from "@/lib/games";
 import { DICTIONARIES, translate, translatePrompt } from "@/lib/i18n";
+import { OCCASIONS } from "@/lib/occasions";
 import { ROOM_ERRORS, errorMessage } from "@/lib/rooms/errors";
 
 const sources = ["app", "components", "lib/game", "lib/chaos"].flatMap((root) =>
@@ -37,7 +38,17 @@ function usedKeys(): string[] {
     "guessed",
     "picked",
   ];
-  return [...results, ...inSource, ...games, ...errors, HOME_DEMO.question, HOME_DEMO.answer, HOME_DEMO.miss];
+  const occasions = OCCASIONS.flatMap((o) => [o.headline, o.pitch, ...o.points]);
+  return [
+    ...results,
+    ...inSource,
+    ...games,
+    ...errors,
+    ...occasions,
+    HOME_DEMO.question,
+    HOME_DEMO.answer,
+    HOME_DEMO.miss,
+  ];
 }
 
 type Question = { prompt: string; options: { label: string }[]; award?: string; pack?: string };
@@ -65,12 +76,15 @@ describe("translations", () => {
     },
   );
 
-  it.each(Object.entries(DICTIONARIES))("%s: UI wording only overrides content where the meaning matches", (code, merged) => {
-    const content = JSON.parse(readFileSync(`content/i18n/${code}.json`, "utf8")) as Record<string, string>;
-    // Checked by hand: same meaning either way.
-    const fine = ["Travel", "Romance", "Host"];
-    expect(Object.keys(content).filter((key) => merged[key] !== content[key] && !fine.includes(key))).toEqual([]);
-  });
+  it.each(Object.entries(DICTIONARIES))(
+    "%s: UI wording only overrides content where the meaning matches",
+    (code, merged) => {
+      const content = JSON.parse(readFileSync(`content/i18n/${code}.json`, "utf8")) as Record<string, string>;
+      // Checked by hand: same meaning either way.
+      const fine = ["Travel", "Romance", "Host"];
+      expect(Object.keys(content).filter((key) => merged[key] !== content[key] && !fine.includes(key))).toEqual([]);
+    },
+  );
 
   it("finds a question again after the server filled in the name", () => {
     const t = (text: string) => translate("fil", text);
