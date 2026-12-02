@@ -74,6 +74,100 @@ export function MetricsView({ metrics }: { metrics: Metrics }) {
         </div>
       </Section>
 
+      <Section title="Growth and retention">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <Stat
+            label="Visit → room"
+            hint="Room creators per home-page visitor"
+            value={pct(metrics.growth.visitToRoom)}
+            detail={ofTotal(metrics.growth.visitToRoom)}
+          />
+          <Stat
+            label="Invite conversion"
+            hint="Rooms that shared an invite and got someone in"
+            value={pct(metrics.growth.inviteConversion)}
+            detail={ofTotal(metrics.growth.inviteConversion)}
+          />
+          <Stat
+            label="Invite link → join"
+            hint="Joins from invite links, per invite-link visit"
+            value={pct(metrics.growth.inviteOpenToJoin)}
+            detail={ofTotal(metrics.growth.inviteOpenToJoin)}
+          />
+          <Stat
+            label="Day 1"
+            hint="New players who came back the next day"
+            value={pct(metrics.growth.retention.d1)}
+            detail={ofTotal(metrics.growth.retention.d1)}
+          />
+          <Stat
+            label="Day 7"
+            hint="New players who played again on day 7"
+            value={pct(metrics.growth.retention.d7)}
+            detail={ofTotal(metrics.growth.retention.d7)}
+          />
+          <Stat
+            label="Day 30"
+            hint="New players who played again on day 30"
+            value={pct(metrics.growth.retention.d30)}
+            detail={ofTotal(metrics.growth.retention.d30)}
+          />
+          <Stat
+            label="Returning"
+            hint="New players active on 2+ different days"
+            value={pct(metrics.growth.retention.returning)}
+            detail={`${metrics.growth.retention.cohort} new players`}
+          />
+          <Stat
+            label="Pack interest"
+            hint="Rooms shown a pack that tapped it"
+            value={pct(metrics.growth.premiumInterest)}
+            detail={ofTotal(metrics.growth.premiumInterest)}
+          />
+          <Stat
+            label="Price interest"
+            hint="Hosts shown a price who'd pay it"
+            value={pct(metrics.growth.priceInterest)}
+            detail={ofTotal(metrics.growth.priceInterest)}
+          />
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm tabular-nums">
+            <caption className="text-muted-foreground pb-2 text-left">
+              Where players came from (first visit; &quot;direct&quot; = no link tag or outside site)
+            </caption>
+            <thead className="text-muted-foreground">
+              <tr>
+                <th className="py-1 pr-3 font-medium">Source</th>
+                <th className="py-1 pr-3 font-medium">Visits</th>
+                <th className="py-1 pr-3 font-medium">Rooms</th>
+                <th className="py-1 pr-3 font-medium">Joins</th>
+                <th className="py-1 font-medium">Finished</th>
+              </tr>
+            </thead>
+            <tbody>
+              {metrics.growth.sources.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="text-muted-foreground py-2">
+                    No visits yet
+                  </td>
+                </tr>
+              ) : (
+                metrics.growth.sources.map((s) => (
+                  <tr key={s.source} className="border-t border-white/10">
+                    <td className="py-1.5 pr-3 font-medium break-all">{s.source}</td>
+                    <td className="py-1.5 pr-3">{s.visits}</td>
+                    <td className="py-1.5 pr-3">{s.roomsCreated}</td>
+                    <td className="py-1.5 pr-3">{s.playersJoined}</td>
+                    <td className="py-1.5">{s.gamesFinished}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
       <Section title="Mutation Machine">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <Stat

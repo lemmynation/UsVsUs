@@ -1,16 +1,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/brand/wordmark";
 import { ConnectionBanner } from "@/components/game/connection-banner";
 import { ChaosScreen } from "@/components/chaos/chaos-screen";
 import { HowToPlay } from "@/components/home/game-card";
 import { ConnectTv } from "@/components/party/connect-tv";
 import { GameScreen } from "@/components/game/game-screen";
+import { SoundToggle, useAudioUnlock } from "@/components/game/sound-toggle";
 import { FloatingReactions, ReactionsContext } from "@/components/game/reactions";
 import { CheckoutReturn } from "@/components/premium/checkout-return";
 import { PackPicker } from "@/components/premium/pack-picker";
+import { PackTeaser } from "@/components/premium/pack-teaser";
 import { Button } from "@/components/ui/button";
 import { useRoom, type RealtimeConfig } from "@/hooks/use-room";
 import { ApiError, apiFetch } from "@/lib/client-api";
@@ -42,6 +44,7 @@ export function Lobby({
   // This ref locks host actions synchronously, on the first tap.
   const busy = useRef(false);
   const [packChoice, setPackChoice] = useState<string | null>(null);
+  useAudioUnlock();
   // After a payment is confirmed, pick the new pack and pull the fresh room view.
   const onUnlocked = useCallback(
     (packSlug: string) => {
@@ -60,6 +63,19 @@ export function Lobby({
   const unlockedPacks = premium.packs.filter((p) => p.unlocked);
   // Only an unlocked pack can be chosen; the server checks again when the game starts.
   const chosenPack = unlockedPacks.find((p) => p.slug === packChoice) ?? null;
+
+  // The page's metadata title is fixed ("Lobby"); keep the tab in step with where the room is.
+  const tabTitle =
+    room.status === "IN_GAME"
+      ? gameForExperience(room.experience).name
+      : room.status === "WRAPPED"
+        ? "Results"
+        : room.status === "LOBBY"
+          ? "Lobby"
+          : null;
+  useEffect(() => {
+    if (tabTitle) document.title = `${tabTitle} — Us vs. Us`;
+  }, [tabTitle]);
 
   async function act(key: string, path: string, body?: unknown, { refreshAfter = true } = {}) {
     // Answers guard against double taps themselves, so they never wait on (or block) host actions.
@@ -151,9 +167,12 @@ export function Lobby({
       <ConnectionBanner reconnecting={reconnecting} />
       <header className="flex items-center justify-between gap-3">
         <Wordmark />
-        <span className="bg-mode-gradient rounded-full px-3 py-1 text-sm font-semibold text-[oklch(0.18_0.04_300)]">
-          {chain ? "⚡" : meta.emoji} {label}
-        </span>
+        <div className="flex items-center gap-2">
+          {inGame && <SoundToggle />}
+          <span className="bg-mode-gradient rounded-full px-3 py-1 text-sm font-semibold text-[oklch(0.18_0.04_300)]">
+            {chain ? "⚡" : meta.emoji} {label}
+          </span>
+        </div>
       </header>
 
       {inChaos ? (
@@ -195,10 +214,10 @@ export function Lobby({
       ) : (
         <>
           <div>
-            <p className="text-muted-foreground text-base">{room.name ? "Lobby" : `${label} lobby`}</p>
-            <h1 className="font-heading text-4xl font-extrabold break-words">{room.name ?? "Waiting room"}</h1>
-            <p className="mt-2 text-lg">
-              <strong>
+            <h1 className="font-heading text-4xl font-extrabold break-words">{room.name ?? `${label} lobby`}</h1>
+            {/* People who came in by link never saw the home page: one line on what this game is. */}
+            <p className="text-muted-foreground mt-1 text-base">
+              <strong className="text-foreground">
                 {gameMeta.emoji} {gameMeta.name}:
               </strong>{" "}
               {gameMeta.pitch} About {gameMeta.duration}.
@@ -221,7 +240,12 @@ export function Lobby({
             )}
           </div>
 
-          <InvitePanel roomId={room.id} joinCode={room.joinCode} />
+          <InvitePanel
+            roomId={room.id}
+            joinCode={room.joinCode}
+            gameName={gameMeta.name}
+            full={players.length >= room.maxPlayers}
+          />
 
           <section aria-labelledby="players-heading" className="flex flex-col gap-3">
             <h2 id="players-heading" className="flex items-baseline justify-between text-lg font-semibold">
@@ -276,6 +300,10 @@ export function Lobby({
               />
             </>
           )}
+          {/* Payments off: after a first game, the host can say they'd play a pack (interest only). */}
+          {!chain && me.isHost && !premium.enabled && game?.phase === "FINISHED" && premium.comingSoon?.length ? (
+            <PackTeaser roomId={room.id} packs={premium.comingSoon} />
+          ) : null}
           {!chain && !me.isHost && unlockedPacks.length > 0 && (
             <p className="border-mode-gradient rounded-2xl p-4 text-center text-lg">
               {unlockedPacks.map((p) => `${p.emoji} ${p.name}`).join(" · ")} unlocked for this room
@@ -291,7 +319,8 @@ export function Lobby({
             </p>
           )}
 
-          <div className="mt-auto flex flex-col gap-3">
+          {/* Pinned to the bottom of the screen: the host never has to scroll to start. */}
+          <div className="bg-background/90 sticky bottom-0 z-10 -mx-1 mt-auto flex flex-col gap-3 px-1 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
             {me.isHost ? (
               <>
                 <Button
@@ -323,10 +352,10 @@ export function Lobby({
                 Waiting for <strong>{host?.nickname ?? "the host"}</strong> to start…
               </p>
             )}
-            <Button variant="ghost" onClick={leave} disabled={pending !== null}>
-              Leave room
-            </Button>
           </div>
+          <Button variant="ghost" onClick={leave} disabled={pending !== null}>
+            Leave room
+          </Button>
         </>
       )}
     </div>

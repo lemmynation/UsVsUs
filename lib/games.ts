@@ -138,12 +138,3 @@ export const HOME_DEMO = {
   missPoints: 0,
   matchPoints: POINTS.mindReaderCorrect,
 };
-
-/** "Perfect for" chips on the home page. */
-export const OCCASIONS = [
-  { label: "Date night", emoji: "💕" },
-  { label: "Group chat", emoji: "💬" },
-  { label: "Family dinner", emoji: "🍝" },
-  { label: "Road trip", emoji: "🚗" },
-  { label: "Barkada night", emoji: "🎉" },
-];

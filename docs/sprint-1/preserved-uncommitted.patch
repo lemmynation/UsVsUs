@@ -1,0 +1,56 @@
+diff --git a/components/party/connect-tv.tsx b/components/party/connect-tv.tsx
+index 81b6303..e3d8a21 100644
+--- a/components/party/connect-tv.tsx
++++ b/components/party/connect-tv.tsx
+@@ -48,13 +48,15 @@ export function ConnectTv({ roomId }: { roomId: string }) {
+     void load();
+   }, [load]);
+ 
+-  // A freshly paired TV takes a moment to load: keep its status current while it matters.
++  // A freshly paired TV takes a moment to load: keep its status current while it matters,
++  // and check quickly until it shows up (it reports in within a couple of seconds).
+   const watching = open || displays.length > 0;
++  const awaitingTv = displays.some((d) => d.status === "connecting");
+   useEffect(() => {
+     if (!watching) return;
+-    const timer = setInterval(() => void load(), 5_000);
++    const timer = setInterval(() => void load(), awaitingTv ? 1_500 : 5_000);
+     return () => clearInterval(timer);
+-  }, [watching, load]);
++  }, [watching, awaitingTv, load]);
+ 
+   async function connect(event: React.FormEvent) {
+     event.preventDefault();
+diff --git a/components/room/lobby.tsx b/components/room/lobby.tsx
+index eb086ec..e2d38e0 100644
+--- a/components/room/lobby.tsx
++++ b/components/room/lobby.tsx
+@@ -1,7 +1,7 @@
+ "use client";
+ 
+ import { useRouter } from "next/navigation";
+-import { useCallback, useRef, useState } from "react";
++import { useCallback, useEffect, useRef, useState } from "react";
+ import { Wordmark } from "@/components/brand/wordmark";
+ import { ConnectionBanner } from "@/components/game/connection-banner";
+ import { ChaosScreen } from "@/components/chaos/chaos-screen";
+@@ -61,6 +61,19 @@ export function Lobby({
+   // Only an unlocked pack can be chosen; the server checks again when the game starts.
+   const chosenPack = unlockedPacks.find((p) => p.slug === packChoice) ?? null;
+ 
++  // The page's metadata title is fixed ("Lobby"); keep the tab in step with where the room is.
++  const tabTitle =
++    room.status === "IN_GAME"
++      ? gameForExperience(room.experience).name
++      : room.status === "WRAPPED"
++        ? "Results"
++        : room.status === "LOBBY"
++          ? "Lobby"
++          : null;
++  useEffect(() => {
++    if (tabTitle) document.title = `${tabTitle} — Us vs. Us`;
++  }, [tabTitle]);
++
+   async function act(key: string, path: string, body?: unknown, { refreshAfter = true } = {}) {
+     // Answers guard against double taps themselves, so they never wait on (or block) host actions.
+     const exclusive = key !== "answer";

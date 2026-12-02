@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { timed } from "@/lib/timing";
 import { z } from "zod";
-import { track } from "@/lib/analytics/server";
+import { sourceProperties, track } from "@/lib/analytics/server";
 import { apiError, isRateLimitedShared, parseBody } from "@/lib/api";
 import { chainReactionsEnabled } from "@/lib/env";
 import { getRoomService } from "@/lib/rooms/server";
@@ -30,7 +30,7 @@ async function handlePOST(request: Request) {
   await track("room_created", {
     sessionHash,
     roomId: room.id,
-    properties: { mode: room.mode, experience: room.experience },
+    properties: { mode: room.mode, experience: room.experience, ...(await sourceProperties()) },
   });
   return NextResponse.json({ roomId: room.id, joinCode: room.joinCode }, { status: 201 });
 }

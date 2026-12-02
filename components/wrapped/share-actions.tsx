@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { withTags } from "@/lib/analytics/attribution";
 import { trackClient } from "@/lib/client-api";
 import { createHref, type GameKey } from "@/lib/games";
 import { cn } from "@/lib/utils";
@@ -19,18 +20,45 @@ function browserCanShareFiles(): boolean {
   return shareSupport;
 }
 
+/** The line that goes with a shared result: a dare, so whoever sees it wants to try. */
+export function dareText(mode: Mode, usScore: number | null | undefined): string {
+  if (mode === "circle") return "Our barkada just played Us vs. Us 😂 Think your group knows each other better?";
+  if (usScore !== null && usScore !== undefined) {
+    return `We scored ${usScore}/100 on Us vs. Us. Think you two know each other better? 👀`;
+  }
+  return "We just played Us vs. Us. How well do you really know your people? 👀";
+}
+
 /**
- * Share the 1080×1920 card through the phone's share sheet when it can take
- * files; otherwise (most desktops) save it. "New room" starts over elsewhere (Rematch keeps the group).
+ * Sharing, in order of how much it brings people back: the 1080×1920 card through the share
+ * sheet (with a link), a "dare" with just the link (works everywhere, copies on desktop), and
+ * saving the image. Every link is tagged so arrivals show up on the dashboard.
+ * "New room" starts over elsewhere (Rematch keeps the group).
  */
-export function ShareActions({ roomId, mode, game = "quiz" }: { roomId: string; mode: Mode; game?: GameKey }) {
+export function ShareActions({
+  roomId,
+  mode,
+  game = "quiz",
+  usScore,
+}: {
+  roomId: string;
+  mode: Mode;
+  game?: GameKey;
+  usScore?: number | null;
+}) {
   const imageUrl = `/api/rooms/${roomId}/wrapped/image`;
   // The server render can't know what the browser supports, so it starts as "save only".
   const canShareFiles = useSyncExternalStore(noSubscribe, browserCanShareFiles, () => false);
+  const canShareLinks = useSyncExternalStore(
+    noSubscribe,
+    () => typeof navigator.share === "function",
+    () => false,
+  );
   // The card is fetched ahead of time: Safari only opens the share sheet straight
   // from a tap, and waiting on a download first uses up that permission.
   const [card, setCard] = useState<File | "failed" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!canShareFiles) return;
@@ -44,11 +72,18 @@ export function ShareActions({ roomId, mode, game = "quiz" }: { roomId: string; 
     };
   }, [canShareFiles, imageUrl]);
 
-  async function share() {
+  const link = (medium: string) => withTags(`${window.location.origin}/`, "wrapped", medium);
+
+  async function shareCard() {
     if (!(card instanceof File)) return;
     setError(null);
     try {
-      await navigator.share({ files: [card], title: "Our Us vs. Us Wrapped" });
+      // Some apps drop `url` when there's a file, so the link also rides in the text.
+      await navigator.share({
+        files: [card],
+        title: "Our Us vs. Us Wrapped",
+        text: `${dareText(mode, usScore)} ${link("card")}`,
+      });
       trackClient("wrapped_shared", { method: "share" }, roomId);
     } catch (e) {
       // Closing the share sheet isn't an error.
@@ -58,24 +93,52 @@ export function ShareActions({ roomId, mode, game = "quiz" }: { roomId: string; 
     }
   }
 
+  async function dare() {
+    setError(null);
+    const text = dareText(mode, usScore);
+    const url = link("dare");
+    try {
+      if (canShareLinks) {
+        await navigator.share({ title: "Us vs. Us", text, url });
+      } else {
+        try {
+          await navigator.clipboard.writeText(`${text} ${url}`);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        } catch {
+          window.prompt("Copy this and send it to your friends:", `${text} ${url}`); // clipboard blocked
+        }
+      }
+      trackClient("wrapped_shared", { method: "dare" }, roomId);
+    } catch (e) {
+      if (!(e instanceof DOMException && e.name === "AbortError")) setError("Couldn't share the link.");
+    }
+  }
+
+  const cardShareable = canShareFiles && card !== "failed";
   return (
-    <div className="mt-auto flex flex-col gap-3">
-      {canShareFiles && card !== "failed" && (
-        <Button size="lg" className="w-full" onClick={share} disabled={card === null}>
-          {card === null ? "Preparing your card…" : "Share results"}
+    <div className="flex flex-col gap-3">
+      <div className="flex gap-3">
+        {cardShareable && (
+          <Button size="lg" className="flex-1" onClick={shareCard} disabled={card === null}>
+            {card === null ? "Preparing…" : "Share results"}
+          </Button>
+        )}
+        <Button size="lg" variant={cardShareable ? "secondary" : "default"} className="flex-1" onClick={dare}>
+          {copied ? "Link copied!" : "Dare your friends"}
         </Button>
-      )}
+      </div>
       <a
         href={imageUrl}
         download={FILE_NAME}
         onClick={() => trackClient("wrapped_shared", { method: "download" }, roomId)}
-        className={cn(
-          buttonVariants({ size: "lg", variant: canShareFiles && card !== "failed" ? "secondary" : "default" }),
-          "w-full",
-        )}
+        className={cn(buttonVariants({ variant: "ghost" }), "w-full")}
       >
         Save image
       </a>
+      <p className="sr-only" aria-live="polite">
+        {copied ? "Link copied" : ""}
+      </p>
       {error && (
         <p role="alert" className="text-destructive text-base">
           {error}

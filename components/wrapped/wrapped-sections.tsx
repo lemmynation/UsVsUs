@@ -19,25 +19,26 @@ export function WrappedHero({ report, meId }: { report: WrappedReport; meId: str
   return (
     <section className="animate-in fade-in zoom-in-95 flex flex-col items-center gap-3 text-center duration-500">
       <p className="text-muted-foreground text-base font-semibold tracking-widest uppercase">{subtitle} · Wrapped</p>
-      <h1 className="font-heading text-5xl font-extrabold break-words">
+      <h1 className="font-heading text-4xl font-extrabold text-balance break-words">
         <GradientText>{wrappedHeadline(report, meId)}</GradientText>
       </h1>
+      {/* The roast is the personal, quotable line: it leads, big. */}
+      <p className="font-heading text-2xl leading-snug font-extrabold text-balance">“{report.roast}”</p>
       {report.usScore !== null && (
-        <div className="border-mode-gradient mt-2 flex flex-col items-center rounded-3xl px-8 py-4">
-          <span className="text-muted-foreground text-base font-semibold">Us Score</span>
-          <span className="font-heading text-6xl font-extrabold tabular-nums">
+        <div className="border-mode-gradient flex items-center gap-4 rounded-3xl px-5 py-3">
+          <span className="font-heading text-5xl font-extrabold tabular-nums">
             {report.usScore}
-            <span className="text-muted-foreground text-2xl">/100</span>
+            <span className="text-muted-foreground text-xl">/100</span>
           </span>
-          <span className="text-muted-foreground max-w-56 text-sm text-balance">
-            Your team score: how well you two know each other, out of 100.
+          <span className="flex flex-col text-left">
+            <span className="text-base font-bold">Us Score</span>
+            <span className="text-muted-foreground text-sm">Your team score: how well you two know each other</span>
           </span>
         </div>
       )}
       {report.endedEarly && (
         <p className="text-muted-foreground text-lg">Everyone else left, so the game ended early.</p>
       )}
-      <p className="text-xl font-semibold text-balance">“{report.roast}”</p>
     </section>
   );
 }
@@ -154,7 +155,7 @@ function Bar({ label, earned, possible }: { label: string; earned: number; possi
 
 /** The most surprising disagreement (2-player) or the biggest split (Circle). */
 export function WrappedHighlightCard({ highlight, names }: { highlight: WrappedHighlight; names: Names }) {
-  const title = highlight.kind === "disagreement" ? "Most surprising disagreement" : "Most divided moment";
+  const title = highlight.kind === "disagreement" ? "😬 Your biggest plot twist" : "🍿 The great divide";
   return (
     <Section title={title}>
       <div className="border-mode-gradient flex flex-col gap-3 rounded-3xl p-4">

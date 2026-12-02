@@ -15,6 +15,31 @@ import type {
 import type { Mode } from "@/types/room";
 import { isTwoPlayer } from "./engines";
 
+/**
+ * Which sound a phone plays when the answers flip (lib/sound.ts cues), or none.
+ * You scored → "hit" ("streak" when you're on a run); 2-player and you didn't → a comic
+ * "miss" (a Mind Reader subject hears it when their partner guessed wrong). In Circle only
+ * the badge winners hear anything — nine "womps" at once would be noise.
+ */
+export function revealCue(input: {
+  mode: Mode;
+  meId: string;
+  myRole: "subject" | "predictor" | "player" | null;
+  reveal: QuestionReveal;
+  streak: number;
+  streakCallout: number;
+}): "hit" | "streak" | "miss" | null {
+  const { mode, meId, myRole, reveal } = input;
+  const scored = (reveal.points[meId] ?? 0) > 0 || (reveal.award?.playerIds.includes(meId) ?? false);
+  if (scored) return input.streak >= input.streakCallout ? "streak" : "hit";
+  if (!isTwoPlayer(mode)) return null;
+  if (myRole === "subject") {
+    // You can't score on your own question: it's about whether they read you.
+    return Object.values(reveal.points).some((p) => p > 0) ? "hit" : "miss";
+  }
+  return "miss";
+}
+
 export const GAME_TYPE_META: Record<GameType, { title: string; emoji: string }> = {
   mind_reader: { title: "Mind Reader", emoji: "🔮" },
   this_or_that: { title: "This or That", emoji: "⚖️" },
@@ -41,9 +66,18 @@ export function wrappedHeadline(report: WrappedReport, meId: string | null): str
   const winners = report.winnerIds;
   if (!winners || winners.length === 0) return "That's a wrap!";
   if (winners.length > 1) return "It's a tie! 🤝";
-  if (winners[0] === meId) return "You win! 🏆";
-  const name = report.players.find((p) => p.id === winners[0])?.nickname ?? "Someone";
-  return `${name} wins! 🏆`;
+  const nick = (id: string) => report.players.find((p) => p.id === id)?.nickname;
+  const winner = winners[0];
+  // 2-player points measure who read the other better, so say that — "You win!" sat oddly
+  // next to a low team Us Score ("strangers who share a Wi-Fi password").
+  const other = report.mode !== "circle" ? report.players.find((p) => p.id !== winner) : undefined;
+  if (other) {
+    if (winner === meId) return `You know ${other.nickname} better 👑`;
+    if (other.id === meId) return `${nick(winner) ?? "They"} knows you better 👑`;
+    return `${nick(winner) ?? "Someone"} knows ${other.nickname} better 👑`;
+  }
+  if (winner === meId) return "You win! 🏆";
+  return `${nick(winner) ?? "Someone"} wins! 🏆`;
 }
 
 /**

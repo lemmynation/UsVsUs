@@ -63,7 +63,17 @@ export function createPremiumService({ store, provider, now }: PremiumServiceDep
     /** Packs for this room's mode, with what's unlocked. */
     async view(room: Room): Promise<PremiumView> {
       const packs = packsForMode(room.mode);
-      if (!provider || packs.length === 0) return { enabled: false, packs: [], pendingCheckout: false };
+      if (packs.length === 0) return { enabled: false, packs: [], pendingCheckout: false };
+      if (!provider) {
+        const comingSoon = packs.map(({ slug, name, emoji, tagline, priceMinor }) => ({
+          slug,
+          name,
+          emoji,
+          tagline,
+          price: formatPrice(priceMinor),
+        }));
+        return { enabled: false, packs: [], pendingCheckout: false, comingSoon };
+      }
       const [unlocked, pending] = await Promise.all([
         store.listEntitlements(room.id),
         store.listPendingPayments(room.id),

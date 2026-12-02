@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { timed } from "@/lib/timing";
 import { z } from "zod";
-import { track } from "@/lib/analytics/server";
+import { sourceProperties, track } from "@/lib/analytics/server";
 import { apiError, isRateLimitedShared, parseBody } from "@/lib/api";
 import { notifyRoomChanged } from "@/lib/realtime/server";
 import { getRoomService } from "@/lib/rooms/server";
@@ -26,7 +26,8 @@ async function handlePOST(request: Request) {
 
   const { roomId, alreadyMember } = result.value;
   if (!alreadyMember) {
-    await Promise.all([notifyRoomChanged(roomId), track("player_joined", { sessionHash, roomId })]);
+    const properties = await sourceProperties();
+    await Promise.all([notifyRoomChanged(roomId), track("player_joined", { sessionHash, roomId, properties })]);
   }
   return NextResponse.json({ roomId });
 }

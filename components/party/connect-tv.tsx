@@ -48,13 +48,15 @@ export function ConnectTv({ roomId }: { roomId: string }) {
     void load();
   }, [load]);
 
-  // A freshly paired TV takes a moment to load: keep its status current while it matters.
+  // A freshly paired TV takes a moment to load: keep its status current while it matters,
+  // and check quickly until it shows up (it reports in within a couple of seconds).
   const watching = open || displays.length > 0;
+  const awaitingTv = displays.some((d) => d.status === "connecting");
   useEffect(() => {
     if (!watching) return;
-    const timer = setInterval(() => void load(), 5_000);
+    const timer = setInterval(() => void load(), awaitingTv ? 1_500 : 5_000);
     return () => clearInterval(timer);
-  }, [watching, load]);
+  }, [watching, awaitingTv, load]);
 
   async function connect(event: React.FormEvent) {
     event.preventDefault();

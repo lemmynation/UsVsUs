@@ -7,14 +7,14 @@ import { HeroDemo } from "@/components/home/hero-demo";
 import { VersusBackdrop } from "@/components/home/versus-backdrop";
 import { JoinCodeForm } from "@/components/room/join-code-form";
 import { chainReactionsEnabled } from "@/lib/env";
-import { GAMES, OCCASIONS } from "@/lib/games";
+import { createHref, GAMES } from "@/lib/games";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export default function LandingPage() {
   return (
     <PageShell className="gap-10">
-      <TrackOnMount event="landing_view" />
+      <TrackOnMount event="landing_view" withSource />
       <VersusBackdrop />
 
       <section className="flex flex-col items-center gap-5 pt-4 text-center">
@@ -25,15 +25,17 @@ export default function LandingPage() {
           How well do you <span className="text-(--us-yellow)">really</span> know your people?
         </p>
         <HeroDemo />
-        <p className="text-muted-foreground max-w-xs text-base">
-          Share a link, play on your phones. No app, no sign-up.
-        </p>
-        <Link
-          href="#games"
-          className={cn(buttonVariants({ size: "lg" }), "press-3d w-full text-xl")}
-        >
+        {/* Straight into Mind Match's "Who's playing?": one tap from the home page to choosing a room. */}
+        <Link href={createHref("quiz")} className={cn(buttonVariants({ size: "lg" }), "press-3d w-full text-xl")}>
           Start a game 🎲
         </Link>
+        <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-base font-semibold">
+          <span>📲 Friends join with a link</span>
+          <span aria-hidden className="text-muted-foreground">
+            ·
+          </span>
+          <span>No app to install</span>
+        </p>
       </section>
 
       <section aria-labelledby="join-heading" className="flex flex-col gap-3">
@@ -41,22 +43,6 @@ export default function LandingPage() {
           Got a code from a friend?
         </h2>
         <JoinCodeForm compact />
-      </section>
-
-      <section aria-labelledby="occasions-heading" className="flex flex-col gap-3">
-        <h2 id="occasions-heading" className="text-muted-foreground text-sm font-semibold tracking-wide uppercase">
-          Perfect for
-        </h2>
-        <ul className="flex flex-wrap gap-2">
-          {OCCASIONS.map((o) => (
-            <li
-              key={o.label}
-              className="rounded-full border-2 border-white/15 bg-white/5 px-3.5 py-1.5 text-base font-semibold"
-            >
-              <span aria-hidden>{o.emoji}</span> {o.label}
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section id="games" aria-labelledby="games-heading" className="flex scroll-mt-6 flex-col gap-6">

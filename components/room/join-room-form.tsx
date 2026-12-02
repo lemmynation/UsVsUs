@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ApiError, apiFetch } from "@/lib/client-api";
-import { takeTypedValue } from "@/lib/typed-before-hydration";
+import { prefillNickname, rememberNickname } from "@/lib/typed-before-hydration";
 import { NICKNAME_MAX } from "@/lib/rooms/rules";
 
 export function JoinRoomForm({ code }: { code: string }) {
@@ -18,7 +18,7 @@ export function JoinRoomForm({ code }: { code: string }) {
   // "in progress" state when it hides, or coming back shows a stuck button.
   useEffect(() => () => setPending(false), []);
   // Keep anything typed before the page's code loaded (slow phones).
-  useEffect(() => takeTypedValue("nickname", setNickname), []);
+  useEffect(() => prefillNickname(setNickname), []);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -30,6 +30,7 @@ export function JoinRoomForm({ code }: { code: string }) {
         method: "POST",
         body: { code, nickname },
       });
+      rememberNickname(nickname);
       router.push(`/room/${roomId}`);
     } catch (err) {
       if (err instanceof ApiError && err.code !== "nickname_taken" && err.code !== "network") {

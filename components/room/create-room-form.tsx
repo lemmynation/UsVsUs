@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { ApiError, apiFetch } from "@/lib/client-api";
 import { MODE_META } from "@/lib/modes";
 import { NICKNAME_MAX, ROOM_NAME_MAX } from "@/lib/rooms/rules";
-import { takeTypedValue } from "@/lib/typed-before-hydration";
+import { prefillNickname, rememberNickname, takeTypedValue } from "@/lib/typed-before-hydration";
 import type { Experience, Mode } from "@/types/room";
 
 export function CreateRoomForm({
@@ -31,7 +31,7 @@ export function CreateRoomForm({
   useEffect(() => () => setPending(false), []);
   // Keep anything typed before the page's code loaded (slow phones).
   useEffect(() => {
-    takeTypedValue("nickname", setNickname);
+    prefillNickname(setNickname);
     takeTypedValue("roomName", setRoomName);
   }, []);
 
@@ -45,6 +45,7 @@ export function CreateRoomForm({
         method: "POST",
         body: { mode, nickname, roomName: roomName || null, experience },
       });
+      rememberNickname(nickname);
       router.push(`/room/${roomId}`);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Something went wrong. Please try again.");

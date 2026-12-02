@@ -47,10 +47,11 @@ async function MetricsContent({ searchParams }: { searchParams: PageProps<"/admi
   const days = param("days") === "30" ? 30 : 7;
   const now = new Date();
   const from = new Date(now.getTime() - days * DAY_MS);
-  // A day of lead-in so games that finished inside the window still find their players.
+  // 31 days of lead-in: games that finished inside the window still find their players, and
+  // retention can tell a new player from one who was already playing before the window.
   const store = getRoomStore();
   const [events, feedback] = await Promise.all([
-    store.listEvents(new Date(from.getTime() - DAY_MS).toISOString(), MAX_EVENTS),
+    store.listEvents(new Date(from.getTime() - 31 * DAY_MS).toISOString(), MAX_EVENTS),
     store.listFeedback(from.toISOString(), 1000),
   ]);
   const metrics = computeMetrics(events, { from, now });

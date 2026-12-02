@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { Wordmark } from "@/components/brand/wordmark";
 import { LoadingCard } from "@/components/layout/loading-card";
 import { PageShell } from "@/components/layout/page-shell";
+import { TrackOnMount } from "@/components/analytics/track-on-mount";
 import { HowToPlay } from "@/components/home/game-card";
 import { JoinRoomForm } from "@/components/room/join-room-form";
 import { StatusCard } from "@/components/room/status-card";
@@ -74,6 +75,7 @@ async function JoinContent({ params }: { params: PageProps<"/join/[code]">["para
   const audience = audienceFor(game.key, preview.mode);
   return (
     <div className={cn(meta.className, "flex flex-col gap-6")}>
+      <TrackOnMount event="invite_opened" withSource />
       <section className="border-mode-gradient flex flex-col gap-1 rounded-3xl p-5">
         <p className="text-muted-foreground text-base">
           {preview.hostNickname ? (

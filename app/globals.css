@@ -262,6 +262,22 @@
   animation: stamp-in 320ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 
+/* Streak / lead callouts: the same thud, tilted just a little so the text stays easy to read. */
+@keyframes stamp-in-soft {
+  from {
+    transform: scale(2) rotate(-3deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(-3deg);
+    opacity: 1;
+  }
+}
+.stamp-in-soft {
+  transform: rotate(-3deg);
+  animation: stamp-in-soft 360ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
 /* Round intro: the two sides crash together and the screen shakes on impact. */
 @keyframes clash-shake {
   0%,

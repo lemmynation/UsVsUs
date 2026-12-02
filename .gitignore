@@ -39,3 +39,6 @@ npm-debug.log*
 *.pem
 .vercel
 .supabase/
+
+# Audit screenshots are kept outside the repository
+docs/**/screenshots/
