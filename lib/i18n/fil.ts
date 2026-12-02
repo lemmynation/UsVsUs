@@ -520,4 +520,22 @@ export const fil: Record<string, string> = {
   "Chaos Agent": "Ahente ng Gulo",
   "Mind Meld": "Iisang Isip",
   Wildcard: "Wildcard",
+
+  // For teams
+  "For teams": "Para sa team",
+  "Game night for your team": "Game night para sa team ninyo",
+  "Team-building, Christmas parties, org events: find out how well your people really know each other.":
+    "Team-building, Christmas party, org event: alamin kung gaano talaga kakilala ng mga kasama mo ang isa't isa.",
+  "Everyone plays on their own phone. No app, no sign-up.":
+    "Kanya-kanyang phone ang lahat. Walang app, walang sign-up.",
+  "Up to 10 people per room. Bigger group? Run a few rooms side by side.":
+    "Hanggang 10 tao bawat room. Mas malaki ang grupo? Magbukas ng ilang room nang sabay.",
+  "We help you set it up and unlock the extra packs for your event.":
+    "Tutulungan namin kayong i-set up ito at bubuksan namin ang extra packs para sa event ninyo.",
+  "Email us": "I-email kami",
+  "Or write to {email}": "O sumulat sa {email}",
+  "Back to the game": "Bumalik sa laro",
+  "Team game night with Us vs. Us": "Team game night gamit ang Us vs. Us",
+  "Group or company:\nHow many people:\nDate and time:\nOn site or online:\n":
+    "Grupo o kompanya:\nIlang tao:\nPetsa at oras:\nOn site o online:\n",
 };

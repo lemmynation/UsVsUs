@@ -9,7 +9,7 @@ test.afterEach(closeExtraPhones);
  */
 
 test("landing, create, join and privacy fit the phone @layout", async ({ page }) => {
-  for (const path of ["/", "/create?game=chaos", "/create?mode=circle", "/join", "/join/QQQQQQ", "/privacy"]) {
+  for (const path of ["/", "/create?game=chaos", "/create?mode=circle", "/join", "/join/QQQQQQ", "/privacy", "/teams"]) {
     await page.goto(path);
     await expect(page.locator("main")).toBeVisible();
     await expectPhoneFriendly(page);
