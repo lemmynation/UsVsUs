@@ -9,7 +9,7 @@ import { ChaosScreen } from "@/components/chaos/chaos-screen";
 import { HowToPlay } from "@/components/home/game-card";
 import { ConnectTv } from "@/components/party/connect-tv";
 import { GameScreen } from "@/components/game/game-screen";
-import { SoundToggle, useAudioUnlock } from "@/components/game/sound-toggle";
+import { SoundPrompt, SoundToggle, useAudioUnlock } from "@/components/game/sound-toggle";
 import { FloatingReactions, ReactionsContext } from "@/components/game/reactions";
 import { CheckoutReturn } from "@/components/premium/checkout-return";
 import { PackPicker } from "@/components/premium/pack-picker";
@@ -259,6 +259,7 @@ export function Lobby({
             gameName={gameMeta.name}
             full={players.length >= room.maxPlayers}
           />
+          <SoundPrompt />
 
           <section aria-labelledby="players-heading" className="flex flex-col gap-3">
             <h2 id="players-heading" className="flex items-baseline justify-between text-lg font-semibold">

@@ -392,14 +392,21 @@ export function createGameService({ store, now, random, onRoomChanged }: GameSer
     },
 
     /** Live reactions are for the moments everyone looks at together: reveals and Wrapped. */
-    async canReact(roomId: string, sessionHash: string): Promise<Result<null, MembershipError | "not_open">> {
+    async canReact(
+      roomId: string,
+      sessionHash: string,
+      kind: "reaction" | "nudge" = "reaction",
+    ): Promise<Result<null, MembershipError | "not_open">> {
       const membership = await loadMembership(store, roomId, sessionHash);
       if (!membership.ok) return membership;
       const { room } = membership.value;
       const game = await store.getLatestGame(roomId);
+      // Reactions go with something to react to; a nudge only makes sense while people are answering.
       const live =
-        (room.status === "IN_GAME" && game?.session.phase === "REVEAL") ||
-        (room.status === "WRAPPED" && game?.session.phase === "FINISHED");
+        kind === "nudge"
+          ? room.status === "IN_GAME" && game?.session.phase === "QUESTION_OPEN"
+          : (room.status === "IN_GAME" && game?.session.phase === "REVEAL") ||
+            (room.status === "WRAPPED" && game?.session.phase === "FINISHED");
       return live ? ok(null) : fail("not_open");
     },
 
