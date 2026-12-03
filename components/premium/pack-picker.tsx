@@ -103,7 +103,7 @@ export function PackPicker({
               </ul>
               {/* Outlined: "Start game" stays the one main action on the screen. */}
               <Button variant="outline" onClick={() => unlock(pack.slug)} disabled={opening !== null}>
-                {opening === pack.slug ? t("Opening checkout…") : t("Unlock for {price}", { price: pack.price })}
+                {opening === pack.slug ? t("Opening checkout…") : t("Unlock {name} for {price}", { name: pack.name, price: pack.price })}
               </Button>
               <p className="text-muted-foreground text-sm">
                 {t(

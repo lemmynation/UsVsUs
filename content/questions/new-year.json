@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "ny-mr-what-s-name-s-real-new-year-s-resolution",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "What's {name}'s real New Year's resolution?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Save more money"
+      },
+      {
+        "id": "b",
+        "label": "Get fit"
+      },
+      {
+        "id": "c",
+        "label": "Travel more"
+      },
+      {
+        "id": "d",
+        "label": "Glow up"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-how-long-will-name-s-resolution-actually-last",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "How long will {name}'s resolution actually last?",
+    "options": [
+      {
+        "id": "a",
+        "label": "One week"
+      },
+      {
+        "id": "b",
+        "label": "Until payday"
+      },
+      {
+        "id": "c",
+        "label": "Until February"
+      },
+      {
+        "id": "d",
+        "label": "All year, for real"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-where-does-name-want-to-spend-next-new-year-s",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "travel",
+    "intensity": "playful",
+    "prompt": "Where does {name} want to spend next New Year's Eve?",
+    "options": [
+      {
+        "id": "a",
+        "label": "At home with family"
+      },
+      {
+        "id": "b",
+        "label": "On a beach"
+      },
+      {
+        "id": "c",
+        "label": "Abroad"
+      },
+      {
+        "id": "d",
+        "label": "At a big party"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-name-s-usual-job-on-new-year-s-eve",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "{name}'s usual job on New Year's Eve?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Cooking"
+      },
+      {
+        "id": "b",
+        "label": "Fireworks and noise"
+      },
+      {
+        "id": "c",
+        "label": "Taking photos"
+      },
+      {
+        "id": "d",
+        "label": "Asleep before midnight"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-what-would-name-pick-to-get-fit-this-year",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "What would {name} pick to get fit this year?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Pickleball"
+      },
+      {
+        "id": "b",
+        "label": "Gym"
+      },
+      {
+        "id": "c",
+        "label": "Running"
+      },
+      {
+        "id": "d",
+        "label": "Dance class"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-name-s-biggest-money-goal-this-year",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "money",
+    "intensity": "playful",
+    "prompt": "{name}'s biggest money goal this year?",
+    "options": [
+      {
+        "id": "a",
+        "label": "An emergency fund"
+      },
+      {
+        "id": "b",
+        "label": "Save for a trip"
+      },
+      {
+        "id": "c",
+        "label": "Pay off debt"
+      },
+      {
+        "id": "d",
+        "label": "Buy something big"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-at-the-stroke-of-midnight-name-is",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "memories",
+    "intensity": "playful",
+    "prompt": "At the stroke of midnight, {name} is…",
+    "options": [
+      {
+        "id": "a",
+        "label": "Jumping to grow taller"
+      },
+      {
+        "id": "b",
+        "label": "Making the most noise"
+      },
+      {
+        "id": "c",
+        "label": "Counting coins for luck"
+      },
+      {
+        "id": "d",
+        "label": "Hugging everyone"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-which-new-year-s-luck-charm-does-name-trust-mo",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Which New Year's luck charm does {name} trust most?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Polka dots"
+      },
+      {
+        "id": "b",
+        "label": "12 round fruits"
+      },
+      {
+        "id": "c",
+        "label": "Coins in pockets"
+      },
+      {
+        "id": "d",
+        "label": "None, just vibes"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-what-will-name-try-to-cut-back-on-first",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "What will {name} try to cut back on first?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Milk tea"
+      },
+      {
+        "id": "b",
+        "label": "Online shopping"
+      },
+      {
+        "id": "c",
+        "label": "Staying up late"
+      },
+      {
+        "id": "d",
+        "label": "Nothing, no regrets"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-name-s-dream-trip-this-year",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "travel",
+    "intensity": "playful",
+    "prompt": "{name}'s dream trip this year?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Japan"
+      },
+      {
+        "id": "b",
+        "label": "Korea"
+      },
+      {
+        "id": "c",
+        "label": "Palawan or Siargao"
+      },
+      {
+        "id": "d",
+        "label": "Europe"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-if-name-picks-up-a-new-hobby-this-year-it-s",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "If {name} picks up a new hobby this year, it's…",
+    "options": [
+      {
+        "id": "a",
+        "label": "Pickleball"
+      },
+      {
+        "id": "b",
+        "label": "Baking"
+      },
+      {
+        "id": "c",
+        "label": "A new language"
+      },
+      {
+        "id": "d",
+        "label": "Painting"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-what-does-name-most-want-to-learn-this-year",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "What does {name} most want to learn this year?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Cooking"
+      },
+      {
+        "id": "b",
+        "label": "Driving"
+      },
+      {
+        "id": "c",
+        "label": "Investing"
+      },
+      {
+        "id": "d",
+        "label": "An instrument"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-name-s-january-1st-usually-looks-like",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "{name}'s January 1st usually looks like…",
+    "options": [
+      {
+        "id": "a",
+        "label": "Sleeping till noon"
+      },
+      {
+        "id": "b",
+        "label": "Eating leftovers"
+      },
+      {
+        "id": "c",
+        "label": "Cleaning up"
+      },
+      {
+        "id": "d",
+        "label": "Already at the gym"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-how-does-name-recover-from-all-the-holiday-foo",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "food",
+    "intensity": "playful",
+    "prompt": "How does {name} recover from all the holiday food?",
+    "options": [
+      {
+        "id": "a",
+        "label": "A strict diet"
+      },
+      {
+        "id": "b",
+        "label": "Extra workouts"
+      },
+      {
+        "id": "c",
+        "label": "More leftovers"
+      },
+      {
+        "id": "d",
+        "label": "Pretends it didn't happen"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-name-s-word-for-this-year",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "{name}'s word for this year?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Peace"
+      },
+      {
+        "id": "b",
+        "label": "Money"
+      },
+      {
+        "id": "c",
+        "label": "Love"
+      },
+      {
+        "id": "d",
+        "label": "Adventure"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-mr-this-year-name-wants-more",
+    "gameType": "mind_reader",
+    "modes": ["couple", "friends"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "This year, {name} wants more…",
+    "options": [
+      {
+        "id": "a",
+        "label": "Sleep"
+      },
+      {
+        "id": "b",
+        "label": "Money"
+      },
+      {
+        "id": "c",
+        "label": "Travel"
+      },
+      {
+        "id": "d",
+        "label": "Time with friends"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-5am-pickleball-or-5pm-happy-hour",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "5am pickleball or 5pm happy hour?",
+    "options": [
+      {
+        "id": "a",
+        "label": "5am pickleball"
+      },
+      {
+        "id": "b",
+        "label": "5pm happy hour"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-new-year-s-eve-at-home-or-out-with-friends",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "memories",
+    "intensity": "playful",
+    "prompt": "New Year's Eve at home or out with friends?",
+    "options": [
+      {
+        "id": "a",
+        "label": "At home"
+      },
+      {
+        "id": "b",
+        "label": "Out with friends"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-fireworks-or-a-good-view-of-everyone-else-s",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "memories",
+    "intensity": "playful",
+    "prompt": "Fireworks or a good view of everyone else's?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Our own fireworks"
+      },
+      {
+        "id": "b",
+        "label": "Watch the neighbors'"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-gym-membership-or-free-workouts-on-youtube",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Gym membership or free workouts on YouTube?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Gym membership"
+      },
+      {
+        "id": "b",
+        "label": "YouTube workouts"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-pickleball-or-badminton",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Pickleball or badminton?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Pickleball"
+      },
+      {
+        "id": "b",
+        "label": "Badminton"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-run-a-5k-or-bike-20k",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Run a 5K or bike 20K?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Run a 5K"
+      },
+      {
+        "id": "b",
+        "label": "Bike 20K"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-save-money-or-spend-on-experiences",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "money",
+    "intensity": "playful",
+    "prompt": "Save money or spend on experiences?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Save it"
+      },
+      {
+        "id": "b",
+        "label": "Spend on experiences"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-big-resolutions-or-small-daily-habits",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Big resolutions or small daily habits?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Big resolutions"
+      },
+      {
+        "id": "b",
+        "label": "Small daily habits"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-plan-the-whole-year-or-wing-it",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Plan the whole year or wing it?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Plan the whole year"
+      },
+      {
+        "id": "b",
+        "label": "Wing it"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-countdown-with-family-or-with-barkada",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "memories",
+    "intensity": "playful",
+    "prompt": "Countdown with family or with barkada?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Family"
+      },
+      {
+        "id": "b",
+        "label": "Barkada"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-media-noche-ham-or-fruit-salad",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "food",
+    "intensity": "playful",
+    "prompt": "Media noche ham or fruit salad?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Ham"
+      },
+      {
+        "id": "b",
+        "label": "Fruit salad"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-leftover-lechon-or-leftover-spaghetti",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "food",
+    "intensity": "playful",
+    "prompt": "Leftover lechon or leftover spaghetti?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Lechon"
+      },
+      {
+        "id": "b",
+        "label": "Spaghetti"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-diet-starts-january-1-or-january-2",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "food",
+    "intensity": "playful",
+    "prompt": "Diet starts January 1 or January 2?",
+    "options": [
+      {
+        "id": "a",
+        "label": "January 1"
+      },
+      {
+        "id": "b",
+        "label": "January 2, obviously"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-new-year-haircut-or-new-year-wardrobe",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "New year haircut or new year wardrobe?",
+    "options": [
+      {
+        "id": "a",
+        "label": "New haircut"
+      },
+      {
+        "id": "b",
+        "label": "New wardrobe"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-journal-every-day-or-a-vision-board",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Journal every day or a vision board?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Daily journal"
+      },
+      {
+        "id": "b",
+        "label": "Vision board"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-beach-trip-or-mountain-trip-this-year",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "travel",
+    "intensity": "playful",
+    "prompt": "Beach trip or mountain trip this year?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Beach"
+      },
+      {
+        "id": "b",
+        "label": "Mountains"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-local-trips-all-year-or-one-big-trip-abroad",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "travel",
+    "intensity": "playful",
+    "prompt": "Local trips all year or one big trip abroad?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Local trips"
+      },
+      {
+        "id": "b",
+        "label": "One big trip abroad"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-wake-up-early-or-stay-up-late-this-year",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Wake up early or stay up late this year?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Early bird"
+      },
+      {
+        "id": "b",
+        "label": "Night owl"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-learn-to-cook-or-learn-to-invest",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "money",
+    "intensity": "playful",
+    "prompt": "Learn to cook or learn to invest?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Cook"
+      },
+      {
+        "id": "b",
+        "label": "Invest"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-less-screen-time-or-more-sleep",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Less screen time or more sleep?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Less screen time"
+      },
+      {
+        "id": "b",
+        "label": "More sleep"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-workout-partner-or-solo-workouts",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Workout partner or solo workouts?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Workout partner"
+      },
+      {
+        "id": "b",
+        "label": "Solo"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-watch-the-sports-or-play-the-sports",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Watch the sports or play the sports?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Watch"
+      },
+      {
+        "id": "b",
+        "label": "Play"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-fun-run-medal-or-pickleball-tournament-trophy",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Fun run medal or pickleball tournament trophy?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Fun run medal"
+      },
+      {
+        "id": "b",
+        "label": "Pickleball trophy"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-keep-the-tree-up-or-take-it-down-on-january-1",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "memories",
+    "intensity": "playful",
+    "prompt": "Keep the tree up or take it down on January 1?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Keep it up"
+      },
+      {
+        "id": "b",
+        "label": "Down on January 1"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-polka-dots-or-all-white-on-new-year-s-eve",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Polka dots or all white on New Year's Eve?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Polka dots"
+      },
+      {
+        "id": "b",
+        "label": "All white"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-tt-make-a-resolution-or-skip-resolutions",
+    "gameType": "this_or_that",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Make a resolution or skip resolutions?",
+    "options": [
+      {
+        "id": "a",
+        "label": "Make one"
+      },
+      {
+        "id": "b",
+        "label": "Skip them"
+      }
+    ],
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-quit-their-resolution-by",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Who's most likely to quit their resolution by January 15?",
+    "options": [],
+    "award": "Resolution Dropout 📉",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-buy-all-the-gym-gear-and",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Who's most likely to buy all the gym gear and go twice?",
+    "options": [],
+    "award": "All Gear, No Gym 🏋️",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-get-hooked-on-pickleball",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Who's most likely to get hooked on pickleball?",
+    "options": [],
+    "award": "Pickleball Addict 🏓",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-actually-keep-their-resol",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Who's most likely to actually keep their resolution all year?",
+    "options": [],
+    "award": "Resolution Legend 🏆",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-be-asleep-before-the-coun",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "memories",
+    "intensity": "playful",
+    "prompt": "Who's most likely to be asleep before the countdown?",
+    "options": [],
+    "award": "Countdown Snoozer 😴",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-make-the-most-noise-at-mi",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "memories",
+    "intensity": "playful",
+    "prompt": "Who's most likely to make the most noise at midnight?",
+    "options": [],
+    "award": "Human Torotot 📯",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-jump-the-highest-at-midni",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "memories",
+    "intensity": "playful",
+    "prompt": "Who's most likely to jump the highest at midnight to grow taller?",
+    "options": [],
+    "award": "Height Hopeful 🦘",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-eat-all-the-leftovers-by",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "food",
+    "intensity": "playful",
+    "prompt": "Who's most likely to eat all the leftovers by January 2?",
+    "options": [],
+    "award": "Leftover Hero 🍗",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-start-a-diet-and-break-it",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "food",
+    "intensity": "playful",
+    "prompt": "Who's most likely to start a diet and break it the same day?",
+    "options": [],
+    "award": "Diet Speedrun 🍰",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-sign-up-for-a-marathon-on",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Who's most likely to sign up for a marathon on impulse?",
+    "options": [],
+    "award": "Marathon on a Whim 🏃",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-blame-the-paddle-after-lo",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Who's most likely to blame the paddle after losing?",
+    "options": [],
+    "award": "Paddle Blamer 🏓",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-travel-the-most-this-year",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "travel",
+    "intensity": "playful",
+    "prompt": "Who's most likely to travel the most this year?",
+    "options": [],
+    "award": "Frequent Flyer ✈️",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-save-the-most-money-this",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "money",
+    "intensity": "playful",
+    "prompt": "Who's most likely to save the most money this year?",
+    "options": [],
+    "award": "Savings Champ 💰",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-spend-their-13th-month-pa",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "money",
+    "intensity": "playful",
+    "prompt": "Who's most likely to spend their 13th month pay by January 5?",
+    "options": [],
+    "award": "Pay Day Vanisher 💸",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-make-a-vision-board-and-n",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Who's most likely to make a vision board and never look at it again?",
+    "options": [],
+    "award": "Vision Board Ghost 🖼️",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-wear-polka-dots-head-to-t",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Who's most likely to wear polka dots head to toe for luck?",
+    "options": [],
+    "award": "Lucky Polka Dot 🔴",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-still-be-saying-happy-new",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Who's most likely to still be saying \"Happy New Year\" in March?",
+    "options": [],
+    "award": "Still Celebrating 🎉",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-take-the-first-group-phot",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "memories",
+    "intensity": "playful",
+    "prompt": "Who's most likely to take the first group photo of the year?",
+    "options": [],
+    "award": "Official Photographer 📸",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-start-a-new-business-this",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "money",
+    "intensity": "playful",
+    "prompt": "Who's most likely to start a new business this year?",
+    "options": [],
+    "award": "Future Boss 💼",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-move-to-a-new-city-this-y",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "travel",
+    "intensity": "playful",
+    "prompt": "Who's most likely to move to a new city this year?",
+    "options": [],
+    "award": "Fresh Start 🧳",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-learn-a-new-skill-and-act",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Who's most likely to learn a new skill and actually stick with it?",
+    "options": [],
+    "award": "Skill Unlocked 🎓",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-wake-up-at-5am-to-work-ou",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Who's most likely to wake up at 5am to work out?",
+    "options": [],
+    "award": "Early Riser 🌅",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-cry-during-the-countdown",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "memories",
+    "intensity": "playful",
+    "prompt": "Who's most likely to cry during the countdown?",
+    "options": [],
+    "award": "Sentimental Soul 😢",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-forget-it-s-a-new-year-wh",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Who's most likely to forget it's a new year when writing the date?",
+    "options": [],
+    "award": "Still in Last Year 📅",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-be-the-loudest-fan-at-a-g",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Who's most likely to be the loudest fan at a game?",
+    "options": [],
+    "award": "Loudest Fan 📣",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-organize-the-next-barkada",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "travel",
+    "intensity": "playful",
+    "prompt": "Who's most likely to organize the next barkada trip?",
+    "options": [],
+    "award": "Trip Planner 🗺️",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-go-viral-this-year",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Who's most likely to go viral this year?",
+    "options": [],
+    "award": "Main Character 🌟",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-finally-clean-out-their-c",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Who's most likely to finally clean out their closet?",
+    "options": [],
+    "award": "Closet Cleaner 🧹",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-have-the-best-glow-up-thi",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Who's most likely to have the best glow up this year?",
+    "options": [],
+    "award": "Glow Up of the Year ✨",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-win-a-sports-tournament-t",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Who's most likely to win a sports tournament this year?",
+    "options": [],
+    "award": "Champion 🥇",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-get-a-new-pet-this-year",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Who's most likely to get a new pet this year?",
+    "options": [],
+    "award": "New Pet Parent 🐶",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-read-the-most-books-this",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Who's most likely to read the most books this year?",
+    "options": [],
+    "award": "Bookworm 📚",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-cook-media-noche-next-yea",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "food",
+    "intensity": "playful",
+    "prompt": "Who's most likely to cook media noche next year?",
+    "options": [],
+    "award": "Media Noche Chef 👩‍🍳",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-forget-their-own-resoluti",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Who's most likely to forget their own resolution?",
+    "options": [],
+    "award": "What Resolution? 🤔",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-be-the-one-we-toast-next",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "memories",
+    "intensity": "playful",
+    "prompt": "Who's most likely to be the one we toast next New Year?",
+    "options": [],
+    "award": "Toast of the Year 🥂",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-stay-up-the-latest-on-new",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "memories",
+    "intensity": "playful",
+    "prompt": "Who's most likely to stay up the latest on New Year's Eve?",
+    "options": [],
+    "award": "Last One Standing 🌙",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-say-new-year-new-me-and-m",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "personality",
+    "intensity": "playful",
+    "prompt": "Who's most likely to say \"new year, new me\" and mean it?",
+    "options": [],
+    "award": "New Year, New Me 🆕",
+    "pack": "new-year"
+  },
+  {
+    "id": "ny-ml-who-s-most-likely-to-run-the-group-chat-s-fitn",
+    "gameType": "most_likely",
+    "modes": ["couple", "friends", "circle"],
+    "category": "habits",
+    "intensity": "playful",
+    "prompt": "Who's most likely to run the group chat's fitness challenge?",
+    "options": [],
+    "award": "Challenge Captain 💪",
+    "pack": "new-year"
+  }
+]

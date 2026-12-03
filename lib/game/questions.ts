@@ -5,6 +5,7 @@ import chaosNight from "@/content/questions/chaos-night.json";
 import dateNight from "@/content/questions/date-night.json";
 import mindReader from "@/content/questions/mind-reader.json";
 import mostLikely from "@/content/questions/most-likely.json";
+import newYear from "@/content/questions/new-year.json";
 import thisOrThat from "@/content/questions/this-or-that.json";
 
 const option = z.object({ id: z.string().regex(/^[a-z]$/), label: z.string().min(1).max(40) });
@@ -51,4 +52,4 @@ export const questionSchema = z
  */
 export const BUNDLED_QUESTIONS: Question[] = z
   .array(questionSchema)
-  .parse([...mindReader, ...mostLikely, ...thisOrThat, ...chaosNight, ...dateNight]);
+  .parse([...mindReader, ...mostLikely, ...thisOrThat, ...chaosNight, ...dateNight, ...newYear]);
