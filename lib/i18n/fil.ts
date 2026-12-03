@@ -541,6 +541,28 @@ export const fil: Record<string, string> = {
 
   // Premium packs, checkout and My packs
   "Premium packs": "Premium packs",
+  // Pack copy from content/packs.json (pack names stay as they are).
+  "Spicier call-outs, more badges, longer night.": "Mas maanghang na call-outs, mas maraming badge, mas mahabang gabi.",
+  "4 rounds instead of 3": "4 na round imbes na 3",
+  "40+ new chaotic questions": "40+ bagong magulong tanong",
+  "More badges to hand out": "Mas maraming badge na ipamimigay",
+  "Flirty, heartfelt and a little revealing. Just for you two.":
+    "Kilig, taos-puso at medyo nakakabuking. Para lang sa inyong dalawa.",
+  "50+ questions just for couples": "50+ tanong para lang sa magkasintahan",
+  "Yours on this phone for every date night": "Sa iyo na sa phone na ito, sa bawat date night",
+
+  // Browser tab titles (page metadata), shown translated on the phone.
+  "Us vs. Us — How well do you really know your people?": "Us vs. Us — Gaano mo talaga kakilala ang mga kasama mo?",
+  "Start a game — Us vs. Us": "Magsimula ng laro — Us vs. Us",
+  "Join a game — Us vs. Us": "Sumali sa laro — Us vs. Us",
+  "You're invited — Us vs. Us": "Imbitado ka — Us vs. Us",
+  "For teams — Us vs. Us": "Para sa mga team — Us vs. Us",
+  "Couples quiz game: how well do you know each other? — Us vs. Us":
+    "Quiz game para sa magkasintahan: gaano ninyo kakilala ang isa't isa? — Us vs. Us",
+  "Barkada party game on your phones — Us vs. Us": "Party game ng barkada sa mga phone ninyo — Us vs. Us",
+  "Family game night on your phones — Us vs. Us": "Family game night sa mga phone ninyo — Us vs. Us",
+  "Christmas party game for friends, family and the office — Us vs. Us":
+    "Christmas party game para sa barkada, pamilya at opisina — Us vs. Us",
   "Coming soon — no payment required": "Malapit na — walang babayaran",
   "Proposed price: {price}": "Planong presyo: {price}",
   "I'd play this": "Lalaruin ko 'to",

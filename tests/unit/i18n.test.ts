@@ -7,6 +7,7 @@ import { ROASTS, translateRoast } from "@/lib/game/wrapped";
 import { GAMES, HOME_DEMO } from "@/lib/games";
 import { DICTIONARIES, translate, translatePrompt } from "@/lib/i18n";
 import { OCCASIONS } from "@/lib/occasions";
+import { PACKS } from "@/lib/premium/catalog";
 import { ROOM_ERRORS, errorMessage } from "@/lib/rooms/errors";
 
 const sources = ["app", "components", "lib/game", "lib/chaos"].flatMap((root) =>
@@ -38,13 +39,24 @@ function usedKeys(): string[] {
     "guessed",
     "picked",
   ];
-  const occasions = OCCASIONS.flatMap((o) => [o.headline, o.pitch, ...o.points]);
+  const occasions = OCCASIONS.flatMap((o) => [o.title, o.headline, o.pitch, ...o.points]);
+  const packs = PACKS.flatMap((p) => [p.tagline, ...p.perks]);
+  // Tab titles the phone translates. "Lobby", "My packs" read the same; legal, TV and admin stay English.
+  const titles = [
+    "Us vs. Us — How well do you really know your people?",
+    "Start a game — Us vs. Us",
+    "Join a game — Us vs. Us",
+    "You're invited — Us vs. Us",
+    "For teams — Us vs. Us",
+  ];
   return [
     ...results,
     ...inSource,
     ...games,
     ...errors,
     ...occasions,
+    ...packs,
+    ...titles,
     HOME_DEMO.question,
     HOME_DEMO.answer,
     HOME_DEMO.miss,

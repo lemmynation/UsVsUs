@@ -86,6 +86,23 @@ export function LanguageMenu() {
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+  // The tab title comes from server metadata (English); follow it as pages change and show it translated.
+  useEffect(() => {
+    let english = document.title;
+    let shown = "";
+    const apply = () => {
+      if (document.title !== shown) english = document.title;
+      shown = translate(language, english);
+      if (document.title !== shown) document.title = shown;
+    };
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(document.head, { subtree: true, childList: true, characterData: true });
+    return () => {
+      observer.disconnect();
+      document.title = english;
+    };
+  }, [language]);
 
   return (
     <details className="relative">

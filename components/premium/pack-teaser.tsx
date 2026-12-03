@@ -33,7 +33,7 @@ export function PackTeaser({ roomId, packs }: { roomId: string; packs: NonNullab
             <span className="text-base font-bold">
               {pack.emoji} {pack.name}
             </span>
-            <span className="text-muted-foreground text-sm">{pack.tagline}</span>
+            <span className="text-muted-foreground text-sm">{t(pack.tagline)}</span>
             <span className="text-sm font-semibold">{t("Proposed price: {price}", { price: pack.price })}</span>
           </div>
           <div className="flex flex-wrap gap-2">
