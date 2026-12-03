@@ -7,6 +7,7 @@ import { useState } from "react";
 import { PlayerAvatar } from "@/components/room/player-avatar";
 import { Button } from "@/components/ui/button";
 import { isTwoPlayer } from "@/lib/game/engines";
+import { play } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 import type { PlayerAnswer, QuestionOption } from "@/types/game";
 import { playerNames } from "./names";
@@ -42,6 +43,7 @@ export function QuestionScreen({ view, act, pending }: GameScreenProps) {
   }
 
   function choose(optionId: string) {
+    play("tap");
     try {
       navigator.vibrate?.(12); // a tiny tap of feedback on phones that support it
     } catch {}

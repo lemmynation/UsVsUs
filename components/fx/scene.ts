@@ -3,7 +3,8 @@
  * get the full effects, so three.js never weighs on the first page load.
  *
  * - "ambient": brand-coloured shapes drifting behind the landing page, leaning towards the
- *   finger/mouse. With `intro`, they burst out from the centre first (first open only).
+ *   finger/mouse, plus butterflies fluttering around the edges (tap one and it darts off).
+ *   With `intro`, the shapes burst out from the centre first (first open only).
  * - "trophy": a gold trophy spins in while stars burst out behind it (end of a game).
  */
 import {
@@ -22,12 +23,15 @@ import {
   MeshStandardMaterial,
   OctahedronGeometry,
   PerspectiveCamera,
+  Raycaster,
   Scene,
   Shape,
+  ShapeGeometry,
   TorusGeometry,
   Vector2,
   WebGLRenderer,
 } from "three";
+import { play } from "@/lib/sound";
 
 export type SceneKind = "ambient" | "trophy";
 
@@ -51,6 +55,34 @@ function starGeometry(): BufferGeometry {
   });
   geometry.center();
   return geometry;
+}
+
+/** One wing (upper and lower lobe), drawn to the right of the body; mirrored for the left. */
+function wingGeometry(): BufferGeometry {
+  const shape = new Shape();
+  shape.moveTo(0, 0);
+  shape.bezierCurveTo(0.25, 0.65, 0.95, 0.75, 0.85, 0.2);
+  shape.bezierCurveTo(0.8, 0, 0.45, -0.02, 0.05, -0.02);
+  shape.bezierCurveTo(0.5, -0.1, 0.62, -0.5, 0.32, -0.58);
+  shape.bezierCurveTo(0.12, -0.55, 0.04, -0.25, 0, 0);
+  return new ShapeGeometry(shape, 12);
+}
+
+/** Text column half-width in world units: shapes and butterflies keep out of it on wide screens. */
+const INNER = 2.6;
+
+interface Butterfly {
+  root: Group;
+  tilt: Group;
+  left: Group;
+  right: Group;
+  pos: Vector2;
+  vel: Vector2;
+  target: Vector2;
+  side: number;
+  phase: number;
+  /** Seconds left of darting away after a tap. */
+  startled: number;
 }
 
 const easeOutBack = (x: number) => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
@@ -105,10 +137,11 @@ export function startScene(canvas: HTMLCanvasElement, opts: { kind: SceneKind; i
 
   let trophy: Group | null = null;
   if (opts.kind === "ambient") {
-    // Kept to the sides so they never sit behind the text people are reading.
+    // Kept to the sides so they never sit behind the text people are reading. x is a share of
+    // the space beside the text (-1..1), so wide screens get shapes right out to the corners.
     for (let i = 0; i < 18; i++) {
       const side = i % 2 === 0 ? -1 : 1;
-      add(i, { x: side * (2.6 + Math.random() * 4), y: -10 + Math.random() * 20, z: -6 + Math.random() * 6 });
+      add(i, { x: side * Math.random(), y: -10 + Math.random() * 20, z: -6 + Math.random() * 6 });
     }
   } else {
     const gold = new MeshStandardMaterial({
@@ -157,10 +190,89 @@ export function startScene(canvas: HTMLCanvasElement, opts: { kind: SceneKind; i
     }
   }
 
+  const butterflies: Butterfly[] = [];
+  if (opts.kind === "ambient") {
+    const wing = wingGeometry();
+    const body = new CylinderGeometry(0.035, 0.025, 0.55, 6);
+    const bodyMaterial = new MeshStandardMaterial({ color: 0x2a1f3d, roughness: 0.8 });
+    geometries.push(wing, body);
+    materials.push(bodyMaterial);
+    for (let i = 0; i < 6; i++) {
+      const color = COLORS[(i * 2) % COLORS.length];
+      const wingMaterial = new MeshStandardMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: 0.3,
+        roughness: 0.5,
+        side: DoubleSide,
+      });
+      materials.push(wingMaterial);
+      const makeWing = (mirror: number) => {
+        const pivot = new Group();
+        const mesh = new Mesh(wing, wingMaterial);
+        mesh.scale.x = mirror;
+        mesh.userData.butterfly = i;
+        pivot.add(mesh);
+        return pivot;
+      };
+      const tilt = new Group();
+      tilt.rotation.x = -0.55; // seen a little from above, like one landing on the screen
+      const left = makeWing(-1);
+      const right = makeWing(1);
+      tilt.add(left, right, new Mesh(body, bodyMaterial));
+      const root = new Group();
+      root.add(tilt);
+      root.scale.setScalar(0.75);
+      scene.add(root);
+      const side = i % 2 === 0 ? -1 : 1;
+      butterflies.push({
+        root,
+        tilt,
+        left,
+        right,
+        pos: new Vector2(side * (INNER + 1 + Math.random() * 3), -4 + Math.random() * 8),
+        vel: new Vector2(),
+        target: new Vector2(),
+        side,
+        phase: Math.random() * 10,
+        startled: 0,
+      });
+    }
+  }
+
+  // Visible half-size of the scene at depth 0; updated on resize.
+  const view = { w: 6, h: 5.6 };
+  const spanAt = (z: number) => Math.max(3, view.w * ((camera.position.z - z) / camera.position.z) - INNER - 0.4);
+  const pickTarget = (b: Butterfly) => {
+    // Wide screens: the open space beside the text. Phones: the edges, crossing over now and then.
+    if (view.w < INNER + 2 && Math.random() < 0.3) b.side = -b.side;
+    const inner = Math.min(INNER + 0.6, view.w * 0.5);
+    const outer = Math.max(inner + 0.4, view.w - 0.5);
+    b.target.set(b.side * (inner + Math.random() * (outer - inner)), (Math.random() * 2 - 1) * (view.h - 0.8));
+  };
+  butterflies.forEach(pickTarget);
+
+  const raycaster = new Raycaster();
   const pointer = { x: 0, y: 0 };
   const onPointer = (e: PointerEvent) => {
     pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+    if (e.type !== "pointerdown" || !butterflies.length) return;
+    // Taps meant for the page (buttons, links, fields) never catch a butterfly.
+    if ((e.target as Element | null)?.closest?.("a,button,input,select,textarea,summary,label,[role=button]")) return;
+    raycaster.setFromCamera(new Vector2(pointer.x, -pointer.y), camera);
+    const hit = raycaster.intersectObjects(
+      butterflies.map((b) => b.root),
+      true,
+    )[0];
+    const index = hit?.object.userData.butterfly;
+    if (typeof index !== "number") return;
+    const b = butterflies[index];
+    b.startled = 1.2;
+    b.side = -b.side; // off to the other side of the screen
+    pickTarget(b);
+    b.vel.set(b.target.x - b.pos.x, b.target.y - b.pos.y).setLength(6);
+    play("flutter");
   };
   window.addEventListener("pointermove", onPointer, { passive: true });
   window.addEventListener("pointerdown", onPointer, { passive: true });
@@ -171,6 +283,10 @@ export function startScene(canvas: HTMLCanvasElement, opts: { kind: SceneKind; i
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    view.h = camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
+    view.w = view.h * camera.aspect;
+    // Phones have little room beside the text: just a few butterflies there.
+    butterflies.forEach((b, i) => (b.root.visible = view.w > INNER + 2 || i < 3));
   };
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
@@ -191,9 +307,32 @@ export function startScene(canvas: HTMLCanvasElement, opts: { kind: SceneKind; i
       for (const p of pieces) {
         p.home.y += p.speed * dt;
         if (p.home.y > 11) p.home.y = -11;
-        p.mesh.position.set(p.home.x * grow, (p.home.y + window.scrollY * 0.004) * grow, p.home.z);
+        const x = Math.sign(p.home.x) * (INNER + Math.abs(p.home.x) * spanAt(p.home.z));
+        p.mesh.position.set(x * grow, (p.home.y + window.scrollY * 0.004) * grow, p.home.z);
         p.mesh.rotation.x += p.spin.x * dt;
         p.mesh.rotation.y += p.spin.y * dt;
+      }
+      for (const b of butterflies) {
+        if (!b.root.visible) continue;
+        b.startled = Math.max(0, b.startled - dt);
+        const toTarget = new Vector2(b.target.x - b.pos.x, b.target.y - b.pos.y);
+        if (toTarget.length() < 0.4) pickTarget(b);
+        // Steer gently towards the target, with a little wobble, and keep a lazy pace.
+        b.vel.add(toTarget.setLength(2.2 * dt));
+        b.vel.x += Math.sin(age / 400 + b.phase) * 0.6 * dt;
+        const max = b.startled > 0 ? 6 : 1.1;
+        if (b.vel.length() > max) b.vel.setLength(Math.max(max, b.vel.length() - 8 * dt));
+        b.pos.addScaledVector(b.vel, dt);
+        const flapSpeed = b.startled > 0 ? 0.045 : 0.018;
+        const flap = 0.25 + (Math.sin(age * flapSpeed + b.phase) + 1) * 0.55;
+        b.right.rotation.y = -flap;
+        b.left.rotation.y = flap;
+        b.root.position.set(b.pos.x, b.pos.y + Math.sin(age / 300 + b.phase) * 0.15, 1);
+        // Face where it's going (the body points up along y).
+        const heading = Math.atan2(b.vel.y, b.vel.x) - Math.PI / 2;
+        let turn = heading - b.root.rotation.z;
+        turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+        b.root.rotation.z += turn * Math.min(1, 4 * dt);
       }
       camera.position.x += (pointer.x * 1.4 - camera.position.x) * 0.05;
       camera.position.y += (-pointer.y * 1.0 - camera.position.y) * 0.05;

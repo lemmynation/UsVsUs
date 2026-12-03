@@ -6,6 +6,12 @@ import { useFxLevel } from "@/hooks/use-fx-level";
 
 const SEEN_KEY = "uvu:intro-seen";
 
+const BUTTERFLIES: React.CSSProperties[] = [
+  { left: "4%", top: "18%", animationDelay: "0s" },
+  { right: "5%", top: "55%", animationDelay: "-4s", animationDuration: "14s" },
+  { left: "7%", bottom: "12%", animationDelay: "-8s", animationDuration: "16s" },
+];
+
 /** True once per browser session: the first time a landing page opens. */
 function useFirstOpen(): boolean {
   const [first, setFirst] = useState(false);
@@ -42,6 +48,16 @@ export function LandingFx() {
   return (
     <>
       <Fx3D kind="ambient" intro={first} className="fixed inset-0 -z-10 h-full w-full opacity-60" />
+      {level === "lite" && (
+        // Phones without 3D still get a few butterflies drifting in the corners.
+        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+          {BUTTERFLIES.map((b, i) => (
+            <span key={i} className="butterfly-drift absolute text-2xl opacity-70" style={b}>
+              <span className="butterfly-flap inline-block">🦋</span>
+            </span>
+          ))}
+        </div>
+      )}
       {first && !introDone && (
         <div aria-hidden className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
           <div className="intro-panel-left absolute inset-y-0 left-0 w-1/2 bg-(--us-pink)" />
