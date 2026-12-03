@@ -261,7 +261,7 @@ export function Lobby({
             <ul className="flex flex-col gap-2" aria-live="polite">
               {players.map((p) => (
                 <li key={p.id} className="bg-card flex items-center gap-3 rounded-2xl p-3">
-                  <PlayerAvatar nickname={p.nickname} />
+                  <PlayerAvatar nickname={p.nickname} className="pop-in" />
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-lg font-semibold">
                       {p.nickname}

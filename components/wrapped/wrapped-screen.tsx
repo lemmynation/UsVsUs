@@ -2,6 +2,7 @@
 
 import { useT } from "@/components/i18n/language";
 import { useEffect } from "react";
+import { WinnerMoment } from "@/components/fx/winner-moment";
 import type { GameScreenProps } from "@/components/game/types";
 import { trackClient } from "@/lib/client-api";
 import { play } from "@/lib/sound";
@@ -43,6 +44,8 @@ export function WrappedScreen(props: GameScreenProps) {
 
   return (
     <>
+      {/* Only for phones that were there when the game ended, not for a later refresh. */}
+      {fresh && <WinnerMoment />}
       <WrappedHero report={report} meId={view.me.playerId} />
       {report.highlight && <WrappedHighlightCard highlight={report.highlight} names={names} />}
       <div className="flex flex-col gap-3">

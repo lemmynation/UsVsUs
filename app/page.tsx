@@ -5,6 +5,7 @@ import { PageShell } from "@/components/layout/page-shell";
 import { TrackOnMount } from "@/components/analytics/track-on-mount";
 import { GameCard } from "@/components/home/game-card";
 import { HeroDemo } from "@/components/home/hero-demo";
+import { LandingFx } from "@/components/home/landing-fx";
 import { VersusBackdrop } from "@/components/home/versus-backdrop";
 import { JoinCodeForm } from "@/components/room/join-code-form";
 import { chainReactionsEnabled } from "@/lib/env";
@@ -17,6 +18,7 @@ export default function LandingPage() {
     <PageShell className="gap-10">
       <TrackOnMount event="landing_view" withSource />
       <VersusBackdrop />
+      <LandingFx />
 
       <section className="flex flex-col items-center gap-5 pt-4 text-center">
         <h1>
