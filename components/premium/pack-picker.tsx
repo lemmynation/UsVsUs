@@ -80,7 +80,7 @@ export function PackPicker({
                   {t("Unlocked")}
                 </span>
               </span>
-              <span className="text-muted-foreground text-base">{pack.tagline}</span>
+              <span className="text-muted-foreground text-base">{t(pack.tagline)}</span>
             </Option>
           ) : (
             <div key={pack.slug} className="border-mode-gradient flex flex-col gap-3 rounded-2xl p-4">
@@ -90,14 +90,14 @@ export function PackPicker({
                     {pack.emoji} {pack.name}
                     <Lock aria-label={t("Locked")} className="text-muted-foreground size-4" />
                   </span>
-                  <span className="text-muted-foreground text-base">{pack.tagline}</span>
+                  <span className="text-muted-foreground text-base">{t(pack.tagline)}</span>
                 </div>
                 <span className="shrink-0 text-xl font-extrabold">{pack.price}</span>
               </div>
               <ul className="flex flex-col gap-1 text-base">
                 {pack.perks.map((perk) => (
                   <li key={perk} className="flex items-center gap-2">
-                    <Check aria-hidden className="size-4 shrink-0 text-emerald-400" /> {perk}
+                    <Check aria-hidden className="size-4 shrink-0 text-emerald-400" /> {t(perk)}
                   </li>
                 ))}
               </ul>
