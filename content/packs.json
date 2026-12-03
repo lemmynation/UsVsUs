@@ -18,5 +18,19 @@
     "currency": "PHP",
     "tagline": "Flirty, heartfelt and a little revealing. Just for you two.",
     "perks": ["4 rounds instead of 3", "50+ questions just for couples", "Yours on this phone for every date night"]
+  },
+  {
+    "slug": "new-year",
+    "name": "New Year, New Us",
+    "emoji": "🎆",
+    "modes": ["couple", "friends", "circle"],
+    "priceMinor": 9900,
+    "currency": "PHP",
+    "tagline": "Resolutions, fit checks and bold predictions for the year ahead.",
+    "perks": [
+      "4 rounds instead of 3",
+      "80 New Year questions, pickleball included",
+      "Works for couples, barkadas and office kickoffs"
+    ]
   }
 ]

@@ -304,6 +304,10 @@ export const fil: Record<string, string> = {
   "👋 First game? Your answer stays secret until everyone's in, then you all see the results together.":
     "👋 Unang laro? Lihim ang sagot mo hanggang makasagot ang lahat, tapos sabay-sabay ninyong makikita ang resulta.",
   "Got it": "Sige, gets",
+  "Resolutions, fit checks and bold predictions for the year ahead.":
+    "Mga resolution, fit check at matatapang na hula para sa bagong taon.",
+  "80 New Year questions, pickleball included": "80 tanong pang-Bagong Taon, kasama ang pickleball",
+  "Works for couples, barkadas and office kickoffs": "Pwede sa magkasintahan, barkada at office kickoff",
   "And the answer is…": "At ang sagot ay…",
   "🔥 {count} in a row!": "🔥 {count} sunod-sunod!",
   "👑 New leader: {name}!": "👑 Bagong nangunguna: {name}!",
@@ -591,7 +595,7 @@ export const fil: Record<string, string> = {
   Unlocked: "Bukas na",
   Locked: "Naka-lock",
   "Opening checkout…": "Binubuksan ang bayaran…",
-  "Unlock for {price}": "Buksan sa halagang {price}",
+  "Unlock {name} for {price}": "Buksan ang {name} sa halagang {price}",
   "One payment unlocks it for everyone in this room, and in every room you host from this phone. GCash, Maya, card or QR Ph. No refunds except where the law requires one.":
     "Isang bayad lang, bukas na para sa lahat sa room na ito, at sa bawat room na iho-host mo mula sa phone na ito. GCash, Maya, card o QR Ph. Walang refund maliban kung hinihingi ng batas.",
   "Couldn't open checkout. Please try again.": "Hindi mabuksan ang bayaran. Pakisubukan ulit.",

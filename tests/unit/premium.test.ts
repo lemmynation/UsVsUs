@@ -75,7 +75,10 @@ describe("premium view", () => {
     expect(await premiumView(room.id)).toEqual({
       enabled: true,
       pendingCheckout: false,
-      packs: [expect.objectContaining({ slug: "chaos-night", price: "₱99", unlocked: false })],
+      packs: [
+        expect.objectContaining({ slug: "chaos-night", price: "₱99", unlocked: false }),
+        expect.objectContaining({ slug: "new-year", price: "₱99", unlocked: false }),
+      ],
     });
   });
 
@@ -94,9 +97,10 @@ describe("premium view", () => {
     for (const pack of view.comingSoon ?? []) expect(pack.price).toBe("₱99");
   });
 
-  it("is hidden for modes with no packs", async () => {
+  it("offers the New Year pack to Friends rooms too (it's sold for every mode)", async () => {
     const room = await setup("friends", ["Ana"]);
-    expect(await premiumView(room.id)).toMatchObject({ enabled: false, packs: [] });
+    const view = await premiumView(room.id);
+    expect(view.packs.map((p) => p.slug)).toEqual(["new-year"]);
   });
 });
 
