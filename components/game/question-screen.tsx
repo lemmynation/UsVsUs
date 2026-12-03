@@ -3,11 +3,14 @@
 import { useT } from "@/components/i18n/language";
 import { translatePrompt } from "@/lib/i18n";
 import { Check } from "lucide-react";
-import { useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { PlayerAvatar } from "@/components/room/player-avatar";
 import { Button } from "@/components/ui/button";
 import { isTwoPlayer } from "@/lib/game/engines";
 import { play } from "@/lib/sound";
+import { NUDGE } from "@/lib/realtime/channel";
+import { ReactionsContext } from "./reactions";
+import { FirstGameTip } from "./first-game-tip";
 import { cn } from "@/lib/utils";
 import type { PlayerAnswer, QuestionOption } from "@/types/game";
 import { playerNames } from "./names";
@@ -117,6 +120,8 @@ export function QuestionScreen({ view, act, pending }: GameScreenProps) {
         ))}
       </div>
 
+      {game.roundIndex === 0 && game.questionIndex === 0 && !lockedIn && <FirstGameTip />}
+
       {!lockedIn && (
         <div className="flex gap-3">
           {predicting && ownPick && (
@@ -157,6 +162,8 @@ export function QuestionScreen({ view, act, pending }: GameScreenProps) {
         </ul>
       </section>
 
+      {lockedIn && waitingOn.length > 0 && <NudgeButton />}
+
       {/* Only for a big group waiting on a straggler: in 2-player games, revealing early just
           throws away the question (and a partner who's really gone is handled by host hand-off). */}
       {me.isHost && room.mode === "circle" && waitingOn.length > 0 && answered.size * 2 >= players.length && (
@@ -170,6 +177,33 @@ export function QuestionScreen({ view, act, pending }: GameScreenProps) {
         </Button>
       )}
     </>
+  );
+}
+
+const NUDGE_COOLDOWN_MS = 8000;
+
+/** Locked in and waiting? Give the others a (friendly, anonymous) buzz. */
+function NudgeButton() {
+  const t = useT();
+  const send = useContext(ReactionsContext);
+  const [cooling, setCooling] = useState(false);
+  useEffect(() => {
+    if (!cooling) return;
+    const timer = setTimeout(() => setCooling(false), NUDGE_COOLDOWN_MS);
+    return () => clearTimeout(timer);
+  }, [cooling]);
+  if (!send) return null;
+  return (
+    <Button
+      variant="secondary"
+      disabled={cooling}
+      onClick={() => {
+        send(NUDGE);
+        setCooling(true);
+      }}
+    >
+      {cooling ? t("Nudged! 👋") : t("⏰ Nudge them")}
+    </Button>
   );
 }
 

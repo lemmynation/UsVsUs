@@ -142,8 +142,13 @@ Do not introduce a new dependency unless it materially simplifies the implementa
 - **Realtime**: the server broadcasts a payload-free `room_changed` ping on `room:<id>`; clients refetch
   `/api/rooms/<id>`. Never put room data or answers in a broadcast. The one exception is `reaction`: an
   emoji from the fixed `REACTIONS` list plus the sender's random nonce, sent by the server after
-  `/api/rooms/<id>/react` checks membership and phase. Never who sent it. `hooks/use-room.ts` also polls as a
+  `/api/rooms/<id>/react` checks membership and phase. Never who sent it. The nudge (`NUDGE` ⏰) rides the same
+  event, only while a question is open; phones that haven't answered buzz. `hooks/use-room.ts` also polls as a
   fallback and refetches on reconnect/visibility.
+- **Player settings** (`components/settings/settings-menu.tsx`, gear on every page): Sound On/Off and Effects
+  Full/Simple/Off (`lib/fx-pref.ts`), per phone. Effects Off = reduced motion (`useReducedMotion` and the CSS rule
+  both honour `html[data-fx=off]`, set before paint by a script in `app/layout.tsx`). Speed Insights runs only on
+  Vercel and masks room ids/join codes (`components/analytics/speed-insights.tsx`).
 - **Touch targets**: buttons default to 44px (`h-11`), large to 56px. Inputs are 48px with 16px text (no
   iOS zoom). Don't shrink these.
 

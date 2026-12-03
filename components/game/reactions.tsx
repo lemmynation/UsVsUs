@@ -4,11 +4,11 @@ import { msg } from "@/lib/i18n";
 import { useT } from "@/components/i18n/language";
 import { createContext, useContext } from "react";
 import type { FloatingReaction } from "@/hooks/use-room";
-import { REACTIONS, type Reaction } from "@/lib/realtime/channel";
+import { REACTIONS, type LiveEmoji, type Reaction } from "@/lib/realtime/channel";
 import { cn } from "@/lib/utils";
 
 /** Lets any game screen show the reaction bar without threading props through every step. */
-export const ReactionsContext = createContext<((emoji: Reaction) => void) | null>(null);
+export const ReactionsContext = createContext<((emoji: LiveEmoji) => void) | null>(null);
 
 const LABELS: Record<Reaction, string> = {
   "😂": msg("Laugh"),

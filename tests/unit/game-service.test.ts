@@ -770,3 +770,19 @@ describe("Engagement: rematch", () => {
     expect(repeats).toEqual([]);
   });
 });
+
+describe("canReact", () => {
+  it("allows a nudge only while a question is open, and reactions only once there's a reveal", async () => {
+    const room = await setup("couple", ["Ana"]);
+    await startAndOpenFirstQuestion(room.id);
+    expect((await game.canReact(room.id, "host", "nudge")).ok).toBe(true);
+    expect((await game.canReact(room.id, "host", "reaction")).ok).toBe(false);
+    expect((await game.canReact(room.id, "stranger", "nudge")).ok).toBe(false);
+
+    await answer(room.id, "host");
+    await answer(room.id, "g1"); // everyone in: reveal
+    expect((await view(room.id, "host")).phase).toBe("REVEAL");
+    expect((await game.canReact(room.id, "host", "nudge")).ok).toBe(false);
+    expect((await game.canReact(room.id, "host", "reaction")).ok).toBe(true);
+  });
+});

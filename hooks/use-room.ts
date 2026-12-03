@@ -3,7 +3,15 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, apiFetch, trackClient } from "@/lib/client-api";
-import { isReaction, REACTION_EVENT, ROOM_CHANGED_EVENT, roomChannelName, type Reaction } from "@/lib/realtime/channel";
+import {
+  isLiveEmoji,
+  NUDGE,
+  REACTION_EVENT,
+  ROOM_CHANGED_EVENT,
+  roomChannelName,
+  type LiveEmoji,
+} from "@/lib/realtime/channel";
+import { play } from "@/lib/sound";
 import type { RoomView } from "@/types/room";
 
 export interface RealtimeConfig {
@@ -14,7 +22,7 @@ export interface RealtimeConfig {
 /** A reaction floating up the screen. */
 export interface FloatingReaction {
   id: number;
-  emoji: Reaction;
+  emoji: LiveEmoji;
   /** Horizontal start, 0–100 (% of the screen). */
   left: number;
 }
@@ -46,6 +54,10 @@ export function getBrowserClient(config: RealtimeConfig) {
  */
 export function useRoom(initial: RoomView, realtime: RealtimeConfig | null) {
   const [view, setView] = useState(initial);
+  const latest = useRef(view); // for realtime handlers, which outlive a single render
+  useEffect(() => {
+    latest.current = view;
+  }, [view]);
   const [error, setError] = useState<string | null>(null);
   const [connected, setConnected] = useState(false);
   const [networkDown, setNetworkDown] = useState(false);
@@ -58,14 +70,14 @@ export function useRoom(initial: RoomView, realtime: RealtimeConfig | null) {
   const [floating, setFloating] = useState<FloatingReaction[]>([]);
   const floatSeq = useRef(0);
   const sentNonces = useRef(new Set<string>());
-  const showReaction = useCallback((emoji: Reaction) => {
+  const showReaction = useCallback((emoji: LiveEmoji) => {
     const id = ++floatSeq.current;
     const left = 8 + ((id * 37) % 84); // spread out, no two in a row on top of each other
     setFloating((f) => [...f.slice(-(MAX_FLOATING - 1)), { id, emoji, left }]);
     setTimeout(() => setFloating((f) => f.filter((x) => x.id !== id)), REACTION_MS);
   }, []);
   const sendReaction = useCallback(
-    (emoji: Reaction) => {
+    (emoji: LiveEmoji) => {
       const nonce = crypto.randomUUID().replaceAll("-", "").slice(0, 16);
       // Echoes that never arrive (no realtime, dropped message) must not pile up.
       if (sentNonces.current.size > 100) sentNonces.current.clear();
@@ -112,9 +124,17 @@ export function useRoom(initial: RoomView, realtime: RealtimeConfig | null) {
       .on("broadcast", { event: ROOM_CHANGED_EVENT }, () => void refresh())
       .on("broadcast", { event: REACTION_EVENT }, ({ payload }) => {
         const { e, n } = (payload ?? {}) as { e?: unknown; n?: unknown };
-        if (!isReaction(e)) return;
+        if (!isLiveEmoji(e)) return;
         if (typeof n === "string" && sentNonces.current.delete(n)) return; // our own, already shown
         showReaction(e);
+        // A nudge buzzes only the phones still thinking about the question.
+        const game = latest.current.game;
+        if (e === NUDGE && game?.phase === "QUESTION_OPEN" && !game.myAnswer) {
+          play("tick");
+          try {
+            navigator.vibrate?.([80, 60, 80]);
+          } catch {}
+        }
       })
       .on("presence", { event: "sync" }, () => setPresentIds(new Set(Object.keys(channel.presenceState()))))
       .subscribe((status) => {
