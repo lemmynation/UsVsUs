@@ -1,12 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { fxPref, subscribeFxPref } from "@/lib/fx-pref";
 import { useReducedMotion } from "./use-reduced-motion";
 
 /**
  * How much eye candy this phone gets:
- * - "off": the player asked for less motion. Nothing moves.
- * - "lite": CSS effects only (cheap phones, Data Saver, no WebGL, automated tests).
+ * - "off": the player asked for less motion (phone setting or our Effects: Off). Nothing moves.
+ * - "lite": CSS effects only (Effects: Simple, cheap phones, Data Saver, no WebGL, automated tests).
  * - "full": CSS plus the 3D scenes, which download three.js after the page is up.
  */
 export type FxLevel = "off" | "lite" | "full";
@@ -31,6 +32,7 @@ const noop = () => () => {};
 export function useFxLevel(): FxLevel {
   const reduced = useReducedMotion();
   const capable = useSyncExternalStore(noop, canDo3d, () => false);
+  const simple = useSyncExternalStore(subscribeFxPref, () => fxPref() === "simple", () => false);
   if (reduced) return "off";
-  return capable ? "full" : "lite";
+  return capable && !simple ? "full" : "lite";
 }

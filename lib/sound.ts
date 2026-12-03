@@ -58,6 +58,29 @@ export const CUES = {
       [311.13, 0.24, 0.42],
     ],
   },
+  /** You picked an answer: a soft wooden tap. */
+  tap: { wave: "sine", gain: 0.08, notes: [[660, 0, 0.07]] },
+  /** Someone joined the lobby: a bubbly pop up. */
+  join: {
+    wave: "sine",
+    gain: 0.08,
+    notes: [
+      [587.33, 0, 0.08],
+      [880, 0.06, 0.14],
+    ],
+  },
+  /** You caught a butterfly: a quick fluttery trill. */
+  flutter: {
+    wave: "triangle",
+    gain: 0.05,
+    notes: [
+      [1174.66, 0, 0.05],
+      [1318.51, 0.04, 0.05],
+      [1567.98, 0.08, 0.05],
+      [1318.51, 0.12, 0.05],
+      [1760, 0.16, 0.12],
+    ],
+  },
   /** Results are in. */
   fanfare: {
     wave: "triangle",

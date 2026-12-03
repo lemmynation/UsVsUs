@@ -21,6 +21,7 @@ import { MODE_META } from "@/lib/modes";
 import { seriesHeadline } from "@/lib/game/series";
 import { errorMessage } from "@/lib/rooms/errors";
 import { audienceFor, gameForExperience } from "@/lib/games";
+import { play } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 import type { RoomView } from "@/types/room";
 import { InvitePanel } from "./invite-panel";
@@ -78,6 +79,14 @@ export function Lobby({
   useEffect(() => {
     if (tabTitle) document.title = `${tabTitle} — Us vs. Us`;
   }, [tabTitle]);
+
+  // A little pop whenever someone new walks into the lobby (not for who was already there).
+  const playerCount = players.length;
+  const seenCount = useRef(playerCount);
+  useEffect(() => {
+    if (room.status === "LOBBY" && playerCount > seenCount.current) play("join");
+    seenCount.current = playerCount;
+  }, [playerCount, room.status]);
 
   async function act(key: string, path: string, body?: unknown, { refreshAfter = true } = {}) {
     // Answers guard against double taps themselves, so they never wait on (or block) host actions.
