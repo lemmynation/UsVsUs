@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TrackOnMount } from "@/components/analytics/track-on-mount";
 import { Wordmark } from "@/components/brand/wordmark";
 import { HeroDemo } from "@/components/home/hero-demo";
+import { LandingFx } from "@/components/home/landing-fx";
 import { T } from "@/components/i18n/language";
 import { PageShell } from "@/components/layout/page-shell";
 import { buttonVariants } from "@/components/ui/button";
@@ -38,6 +39,7 @@ export default async function OccasionPage({ params }: PageProps<"/play/[occasio
   return (
     <PageShell className="gap-8">
       <TrackOnMount event="landing_view" withSource />
+      <LandingFx />
       <Wordmark className="self-start" />
 
       <section className="flex flex-col items-center gap-5 text-center">

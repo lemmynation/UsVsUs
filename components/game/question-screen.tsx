@@ -42,6 +42,9 @@ export function QuestionScreen({ view, act, pending }: GameScreenProps) {
   }
 
   function choose(optionId: string) {
+    try {
+      navigator.vibrate?.(12); // a tiny tap of feedback on phones that support it
+    } catch {}
     if (game.gameType === "most_likely") return submit({ targetPlayerId: optionId });
     if (!predicting) return submit({ optionId });
     if (!ownPick) return setOwnPick(optionId);
@@ -194,7 +197,7 @@ function AnswerButton({
         "flex min-h-20 items-center gap-3 rounded-3xl border-2 px-5 py-4 text-left text-2xl font-bold transition-all duration-200",
         "focus-visible:ring-ring/60 focus-visible:ring-3 focus-visible:outline-none",
         selected
-          ? "bg-mode-gradient border-transparent text-[oklch(0.18_0.04_300)]"
+          ? "pop-in bg-mode-gradient border-transparent text-[oklch(0.18_0.04_300)]"
           : "bg-card border-border enabled:hover:border-ring enabled:active:scale-[0.98]",
         dimmed && "opacity-50",
       )}

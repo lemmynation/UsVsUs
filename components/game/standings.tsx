@@ -1,4 +1,5 @@
 import { useT } from "@/components/i18n/language";
+import { CountUp } from "@/components/fx/count-up";
 import { PlayerAvatar } from "@/components/room/player-avatar";
 import { cn } from "@/lib/utils";
 import { playerNames } from "./names";
@@ -25,7 +26,9 @@ export function Standings({ view, showRound }: { view: GameScreenProps["view"]; 
               {names.labelOf(playerId)} {leading && <span aria-label={t("leading")}>👑</span>}
             </span>
             <span className="flex flex-col items-end">
-              <span className="text-2xl font-extrabold tabular-nums">{points}</span>
+              <span className="text-2xl font-extrabold tabular-nums">
+                <CountUp from={showRound ? points - roundPts : points} to={points} />
+              </span>
               {showRound && (
                 <span className="text-muted-foreground text-sm">{t("+{points} this round", { points: roundPts })}</span>
               )}

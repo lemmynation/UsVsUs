@@ -184,7 +184,7 @@ function ResultCard({
   return (
     <li
       className={cn(
-        "animate-in fade-in slide-in-from-bottom-4 fill-mode-both relative flex items-center gap-3 rounded-3xl border-2 p-4 duration-500",
+        "card-flip relative flex items-center gap-3 rounded-3xl border-2 p-4",
         points ? "border-mode-gradient" : "bg-card border-border",
       )}
       style={{ animationDelay: `${150 + delay * 200}ms` }}
@@ -329,7 +329,7 @@ function GroupPicks({
         <li
           key={option.id}
           className={cn(
-            "animate-in fade-in slide-in-from-bottom-4 fill-mode-both flex flex-col gap-3 rounded-3xl border-2 p-5 duration-500",
+            "card-flip flex flex-col gap-3 rounded-3xl border-2 p-5",
             playerIds.length > 0 ? "border-mode-gradient" : "bg-card border-border opacity-60",
           )}
           style={{ animationDelay: `${150 + i * 200}ms` }}

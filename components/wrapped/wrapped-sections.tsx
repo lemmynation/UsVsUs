@@ -1,4 +1,5 @@
 import { useT } from "@/components/i18n/language";
+import { CountUp } from "@/components/fx/count-up";
 import { PlayerAvatar } from "@/components/room/player-avatar";
 import { GradientText } from "@/components/ui/gradient-text";
 import { CATEGORY_META, GAME_TYPE_META, percentOf, wrappedHeadline } from "@/lib/game/presentation";
@@ -32,7 +33,7 @@ export function WrappedHero({ report, meId }: { report: WrappedReport; meId: str
       {report.usScore !== null && (
         <div className="border-mode-gradient flex items-center gap-4 rounded-3xl px-5 py-3">
           <span className="font-heading text-5xl font-extrabold tabular-nums">
-            {report.usScore}
+            <CountUp to={report.usScore} ms={1400} />
             <span className="text-muted-foreground text-xl">/100</span>
           </span>
           <span className="flex flex-col text-left">
