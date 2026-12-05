@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { ErrorReporter } from "@/components/analytics/error-reporter";
 import { SpeedInsights } from "@/components/analytics/speed-insights";
+import { SITE_DESCRIPTION } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -21,18 +22,18 @@ const display = Bricolage_Grotesque({
   weight: ["700", "800"],
 });
 
-const description =
-  "A quick party game for couples, best friends and whole friend groups. Share a link, play from your phones.";
+const title = "Us vs. Us — Free party game you play on your phones";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
-  title: "Us vs. Us — How well do you really know your people?",
-  description,
+  title,
+  description: SITE_DESCRIPTION,
+  applicationName: "Us vs. Us",
   openGraph: {
     type: "website",
     siteName: "Us vs. Us",
-    title: "Us vs. Us — How well do you really know your people?",
-    description,
+    title,
+    description: SITE_DESCRIPTION,
     locale: "en_PH",
   },
   twitter: { card: "summary_large_image" },

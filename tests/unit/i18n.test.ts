@@ -4,6 +4,7 @@ import { TITLE_EMOJI } from "@/lib/chaos/wrapped";
 import { CHAOS_CONTENT } from "@/lib/chaos/content";
 import { CATEGORY_META } from "@/lib/game/presentation";
 import { ROASTS, translateRoast } from "@/lib/game/wrapped";
+import { faqItems } from "@/lib/faq";
 import { GAMES, HOME_DEMO } from "@/lib/games";
 import { LANGUAGES, loadLanguage, translate, translatePrompt } from "@/lib/i18n";
 import { OCCASIONS } from "@/lib/occasions";
@@ -40,10 +41,11 @@ function usedKeys(): string[] {
     "picked",
   ];
   const occasions = OCCASIONS.flatMap((o) => [o.title, o.headline, o.pitch, ...o.points]);
+  const faq = faqItems(true).flatMap((f) => [f.question, f.answer]);
   const packs = PACKS.flatMap((p) => [p.tagline, ...p.perks]);
   // Tab titles the phone translates. "Lobby", "My packs" read the same; legal, TV and admin stay English.
   const titles = [
-    "Us vs. Us — How well do you really know your people?",
+    "Us vs. Us — Free party game you play on your phones",
     "Start a game — Us vs. Us",
     "Join a game — Us vs. Us",
     "You're invited — Us vs. Us",
@@ -55,6 +57,7 @@ function usedKeys(): string[] {
     ...games,
     ...errors,
     ...occasions,
+    ...faq,
     ...packs,
     ...titles,
     HOME_DEMO.question,

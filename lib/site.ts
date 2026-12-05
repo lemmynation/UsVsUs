@@ -9,3 +9,6 @@ export function siteUrl(): URL | undefined {
     return undefined;
   }
 }
+
+/** The site's origin for absolute links (sitemap, robots, structured data); production's when unset. */
+export const siteOrigin = () => siteUrl()?.origin ?? "https://us-vs-us-chi.vercel.app";

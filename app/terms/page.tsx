@@ -5,6 +5,7 @@ import { ContactEmail, LegalPage, Section } from "@/components/legal/legal-page"
 export const metadata: Metadata = {
   title: "Terms of Use — Us vs. Us",
   description: "The rules for playing Us vs. Us and buying packs.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
