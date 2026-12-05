@@ -13,7 +13,7 @@ to play again without being asked**. Do this before accounts, cosmetics or payme
 | 4   | Barkada of 4–6      | Mutation Machine · Circle Chaos      | 4–6, mixed           |
 | 5   | Bigger group (7–10) | Their choice from the home page      | 7–10                 |
 
-Use https://us-vs-us-chi.vercel.app. One person hosts from the home page; everyone else joins by the shared
+Use https://playusvsus.com. One person hosts from the home page; everyone else joins by the shared
 link. Don't explain the game first: the home page, invite page and lobby are supposed to do that.
 
 ## What to watch (write it down, don't help unless they're stuck for a minute)

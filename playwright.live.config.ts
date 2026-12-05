@@ -2,13 +2,13 @@ import { defineConfig, devices } from "@playwright/test";
 
 /**
  * Beta test against a deployed site (no local server):
- *   LIVE_URL=https://us-vs-us-chi.vercel.app npx playwright test --config playwright.live.config.ts
+ *   LIVE_URL=https://playusvsus.com npx playwright test --config playwright.live.config.ts
  * One phone at a time so production's rate limits (10 new rooms a minute per network) aren't hit.
  * Leaves out premium (hidden in production) and admin login (needs the real admin token).
  * Creates real rooms in the production database; they expire on their own.
  */
 const baseURL = process.env.LIVE_URL;
-if (!baseURL) throw new Error("Set LIVE_URL, e.g. LIVE_URL=https://us-vs-us-chi.vercel.app");
+if (!baseURL) throw new Error("Set LIVE_URL, e.g. LIVE_URL=https://playusvsus.com");
 
 export default defineConfig({
   testDir: "tests/e2e",

@@ -9,7 +9,7 @@ import {
   withTags,
 } from "@/lib/analytics/attribution";
 
-const OWN = "us-vs-us-chi.vercel.app";
+const OWN = "playusvsus.com";
 
 describe("attribution", () => {
   it("prefers link tags, cleaned and lower-cased", () => {

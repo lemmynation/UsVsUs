@@ -4,7 +4,7 @@ import { GAMES } from "@/lib/games";
 import { OCCASIONS } from "@/lib/occasions";
 import { homeStructuredData, jsonLd, llmsText } from "@/lib/seo";
 
-const ORIGIN = "https://us-vs-us-chi.vercel.app";
+const ORIGIN = "https://playusvsus.com";
 
 describe("structured data", () => {
   it("describes the site, the games and every FAQ answer", () => {
