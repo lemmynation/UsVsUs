@@ -138,6 +138,8 @@ Do not introduce a new dependency unless it materially simplifies the implementa
   on Windows 10 and older phones. Use `GradientText` for gradient headings so emoji keep their colors.
 - **Anonymous players**: an httpOnly `uvu_session` cookie holds a random token; the DB stores only its
   SHA-256 hash (`lib/session.ts`). All reads/writes go through route handlers in `app/api/`.
+- **Cross-site writes**: `proxy.ts` refuses API writes a browser sends for another website (`lib/same-origin.ts`);
+  server-to-server calls (webhook, cron) carry no Origin and pass. Security notes and the ads CSP plan: `docs/security.md`.
 - **Database access**: server only, via the secret key (`sb_secret_…`, service_role). RLS is on with no
   policies, so the browser's publishable key cannot touch tables.
 - **Realtime**: the server broadcasts a payload-free `room_changed` ping on `room:<id>`; clients refetch

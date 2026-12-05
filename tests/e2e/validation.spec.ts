@@ -151,3 +151,13 @@ test("the lobby explains the game to someone who came in by link", async ({ brow
   await ana.locator("summary:visible", { hasText: "How to play" }).click();
   await expect(ana.locator("li:visible", { hasText: "Answers stay hidden until everyone's in" })).toBeVisible();
 });
+
+test("another website can't make a player's phone write to the API (CSRF)", async ({ request }) => {
+  const body = { mode: "friends", nickname: "Mallory" };
+  const crossSite = await request.post("/api/rooms", { data: body, headers: { origin: "https://evil.example" } });
+  expect(crossSite.status()).toBe(403);
+  expect(crossSite.headers()["set-cookie"]).toBeUndefined();
+  // The same request from our own pages (or with no Origin, like a server) still works.
+  const ok = await request.post("/api/rooms", { data: body, headers: { origin: new URL(crossSite.url()).origin } });
+  expect(ok.status()).toBe(201);
+});

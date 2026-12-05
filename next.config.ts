@@ -1,13 +1,22 @@
 import type { NextConfig } from "next";
 
-// Baseline hardening for every response. The CSP only limits framing for now: a full
-// script policy would need per-request nonces for Next's inline scripts.
+// Baseline hardening for every response. The CSP has no script-src yet: nonces need fully
+// dynamic pages (incompatible with our partial prerendering). Plan for ads: docs/security.md.
+const csp = [
+  // Nobody may frame the game (clickjacking on host controls and checkout buttons).
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  // An injected <base> can't repoint our relative script and API URLs.
+  "base-uri 'self'",
+  // Forms only post to us (admin login, test checkout); checkout opens by navigation, not a form.
+  "form-action 'self'",
+].join("; ");
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // Nobody may frame the game (clickjacking on host controls and checkout buttons).
   { key: "X-Frame-Options", value: "DENY" },
-  { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+  { key: "Content-Security-Policy", value: csp },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
 ];
 
