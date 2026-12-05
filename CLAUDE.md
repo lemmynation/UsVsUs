@@ -126,6 +126,10 @@ Do not introduce a new dependency unless it materially simplifies the implementa
   listed in `app/sitemap.ts`); only promise what the free game does. Invoiced events are unlocked with
   `scripts/grant-pack.mjs` (provider `manual`, same `grant_entitlement`). `scripts/load-test.mjs` measures
   capacity against local or staging only, never production. Plans and triggers: `docs/phase-0` … `docs/phase-5-6`.
+- **SEO & AI search** (`lib/seo.ts`, `lib/faq.ts`): the home page carries schema.org JSON-LD (site, games, FAQ) and a
+  visible FAQ; `/llms.txt` summarises the games, occasion pages and FAQ for AI assistants. All three read the same
+  data, so a rule change (players, price, length) means updating `lib/faq.ts` too. Only state what the free game does.
+  Public pages set a canonical; private ones stay out via `robots.ts` or `noindex`.
 - **Legal pages** (`/terms`, `/privacy`, `components/legal/`): English only. Bump `LAST_UPDATED` when either changes; keep
   the storage, cookie and retention claims true.
 - **Preserved pages**: with Cache Components, Next keeps visited pages alive (hidden `<Activity>`), so state

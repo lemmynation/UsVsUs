@@ -5,6 +5,7 @@ import { RETENTION_DAYS } from "@/lib/retention";
 export const metadata: Metadata = {
   title: "Privacy — Us vs. Us",
   description: "What Us vs. Us keeps, why, and for how long.",
+  alternates: { canonical: "/privacy" },
 };
 
 /** Plain-language privacy notice (design doc §15). Periods come from lib/retention.ts. */

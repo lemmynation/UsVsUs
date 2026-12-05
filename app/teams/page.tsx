@@ -11,6 +11,13 @@ import { msg } from "@/lib/i18n";
 export const metadata: Metadata = {
   title: "For teams — Us vs. Us",
   description: "A party game for team-building, Christmas parties and events. Everyone plays on their own phone.",
+  alternates: { canonical: "/teams" },
+  // Without its own openGraph the page would share the home page's preview text.
+  openGraph: {
+    title: "Us vs. Us for teams",
+    description: "A party game for team-building, Christmas parties and events. Everyone plays on their own phone.",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Us vs. Us" }],
+  },
 };
 
 // Only claim what the product does today: rooms hold up to 10 (MODE_RULES.circle); bigger groups use several rooms.

@@ -573,7 +573,6 @@ export const fil: Record<string, string> = {
   "Yours on this phone for every date night": "Sa iyo na sa phone na ito, sa bawat date night",
 
   // Browser tab titles (page metadata), shown translated on the phone.
-  "Us vs. Us — How well do you really know your people?": "Us vs. Us — Gaano mo talaga kakilala ang mga kasama mo?",
   "Start a game — Us vs. Us": "Magsimula ng laro — Us vs. Us",
   "Join a game — Us vs. Us": "Sumali sa laro — Us vs. Us",
   "You're invited — Us vs. Us": "Imbitado ka — Us vs. Us",
@@ -652,4 +651,22 @@ export const fil: Record<string, string> = {
   "3–10 players per room; bigger party, more rooms": "3–10 manlalaro bawat room; mas malaking party, mas maraming room",
   "Ready in a minute, about 10 minutes a game": "Handa sa isang minuto, mga 10 minuto bawat laro",
   "Winners and highlights in a shareable recap": "Mga panalo at highlights sa recap na puwedeng i-share",
+
+  // Home FAQ and title (lib/faq.ts)
+  "Us vs. Us — Free party game you play on your phones": "Us vs. Us — Libreng party game na nilalaro sa phone",
+  "Questions people ask": "Mga madalas itanong",
+  "What is Us vs. Us?": "Ano ang Us vs. Us?",
+  "A free party game for couples, friends and family. Everyone plays on their own phone in the browser: answer questions about each other and find out who really knows who.": "Libreng party game para sa magkasintahan, magkakaibigan at pamilya. Kanya-kanyang phone sa browser: sagutin ang mga tanong tungkol sa isa't isa at alamin kung sino ang tunay na nakakakilala.",
+  "How many people can play?": "Ilan ang puwedeng maglaro?",
+  "2 to 10 players per room. For a bigger group, open a few rooms side by side.": "2 hanggang 10 manlalaro bawat room. Mas malaking grupo? Magbukas ng ilang room nang sabay.",
+  "Do we need to download an app or sign up?": "Kailangan bang mag-download ng app o mag-sign up?",
+  "No. The host opens a room and shares a link or a 6-character code. Everyone joins from their phone's browser.": "Hindi. Magbubukas ng room ang host at ishe-share ang link o 6-character na code. Sasali ang lahat mula sa browser ng phone nila.",
+  "Is it free?": "Libre ba ito?",
+  "Yes, the games are free to play. Extra question packs are optional.": "Oo, libre ang mga laro. Opsyonal ang mga dagdag na question pack.",
+  "How long does a game take?": "Gaano katagal ang isang laro?",
+  "About 10 minutes. Hit Rematch for fresh questions.": "Mga 10 minuto. Pindutin ang Rematch para sa bagong tanong.",
+  "Can we play over a video call?": "Puwede ba sa video call?",
+  "Yes. Each person plays on their own phone, so it works in the same room or on a long-distance call.": "Oo. Kanya-kanyang phone ang bawat isa, kaya gumagana ito nang magkakasama o sa long-distance call.",
+  "What is Mutation Machine?": "Ano ang Mutation Machine?",
+  "A drawing game: everyone draws something, someone secretly changes it, and the others guess what changed.": "Drawing game: lahat ay gumuguhit, may palihim na nagbabago nito, at huhulaan ng iba kung ano ang nagbago.",
 };

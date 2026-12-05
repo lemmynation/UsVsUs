@@ -9,13 +9,25 @@ import { LandingFx } from "@/components/home/landing-fx";
 import { VersusBackdrop } from "@/components/home/versus-backdrop";
 import { JoinCodeForm } from "@/components/room/join-code-form";
 import { chainReactionsEnabled } from "@/lib/env";
+import { faqItems } from "@/lib/faq";
 import { createHref, GAMES } from "@/lib/games";
+import { homeStructuredData, jsonLd } from "@/lib/seo";
+import { siteOrigin } from "@/lib/site";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function LandingPage() {
+  const chaos = chainReactionsEnabled();
+  const faq = faqItems(chaos);
+  const structuredData = homeStructuredData(siteOrigin(), chaos ? [GAMES.quiz, GAMES.chaos] : [GAMES.quiz], faq);
+
   return (
     <PageShell className="gap-10">
+      {/* What search engines and AI assistants read about the game: the site, both games, the FAQ below. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
       <TrackOnMount event="landing_view" withSource />
       <VersusBackdrop />
       <LandingFx />
@@ -76,7 +88,26 @@ export default function LandingPage() {
         </h2>
         <GameCard game={GAMES.quiz} tilt="left" />
         {/* Mutation Machine only exists where its feature flag is on. */}
-        {chainReactionsEnabled() && <GameCard game={GAMES.chaos} tilt="right" />}
+        {chaos && <GameCard game={GAMES.chaos} tilt="right" />}
+      </section>
+
+      <section aria-labelledby="faq-heading" className="flex flex-col gap-3">
+        <h2 id="faq-heading" className="font-heading text-xl font-extrabold">
+          <T text="Questions people ask" />
+        </h2>
+        {faq.map((item) => (
+          <details key={item.question} className="bg-card group rounded-2xl px-4">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 text-base font-semibold [&::-webkit-details-marker]:hidden">
+              <T text={item.question} />
+              <span aria-hidden className="text-muted-foreground transition-transform group-open:rotate-180">
+                ▾
+              </span>
+            </summary>
+            <p className="text-muted-foreground pb-4 text-base">
+              <T text={item.answer} />
+            </p>
+          </details>
+        ))}
       </section>
 
       <footer className="text-muted-foreground mt-auto flex justify-center gap-6 text-sm">
