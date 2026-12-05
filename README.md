@@ -55,10 +55,10 @@ host returns from checkout (or taps "Check payment").
 
 ## Deploying
 
-The beta is live at **https://us-vs-us-chi.vercel.app** (Vercel + a production Supabase project, both in
+The beta is live at **https://playusvsus.com** (Vercel + a production Supabase project, both in
 Singapore; premium off until PayMongo verification). Merging to `main` deploys it. Setup, settings and the
 checklist for each release are in [`docs/launch.md`](docs/launch.md). After a deploy, run
-`node scripts/smoke.mjs https://us-vs-us-chi.vercel.app`.
+`node scripts/smoke.mjs https://playusvsus.com`.
 
 ## Metrics and data cleanup
 
