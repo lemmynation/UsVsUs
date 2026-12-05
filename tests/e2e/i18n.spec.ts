@@ -4,8 +4,8 @@ import { closeExtraPhones, expectAccessible, expectPhoneFriendly, newPlayer } fr
 
 test.afterEach(closeExtraPhones);
 
-async function pickLanguage(page: Page, name: "English" | "Filipino") {
-  await page.locator("summary", { hasText: /^(Language|Wika): / }).click();
+async function pickLanguage(page: Page, name: string) {
+  await page.locator("summary", { hasText: /^(Language|Wika|言語|भाषा): / }).click();
   await page.getByRole("button", { name }).click();
 }
 
@@ -27,6 +27,21 @@ test("@layout the language menu switches the page, survives a reload and switche
   await pickLanguage(page, "English");
   await expect(page.getByLabel("Your nickname")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("@layout the longer language list fits on a phone, and non-Latin scripts switch the page", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("summary", { hasText: /^Language: / }).click();
+  await expect(page.getByRole("button", { name: "हिन्दी" })).toBeVisible();
+  await expectPhoneFriendly(page);
+  await page.getByRole("button", { name: "हिन्दी" }).click();
+  await expect(page.getByRole("link", { name: /गेम शुरू करें/ })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+
+  await pickLanguage(page, "日本語");
+  await expect(page.getByRole("link", { name: /ゲームをはじめる/ })).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+  await expectAccessible(page);
 });
 
 test("two phones in different languages play the same question and reveal", async ({ browser }) => {
