@@ -5,7 +5,7 @@ import { CHAOS_CONTENT } from "@/lib/chaos/content";
 import { CATEGORY_META } from "@/lib/game/presentation";
 import { ROASTS, translateRoast } from "@/lib/game/wrapped";
 import { GAMES, HOME_DEMO } from "@/lib/games";
-import { DICTIONARIES, translate, translatePrompt } from "@/lib/i18n";
+import { LANGUAGES, loadLanguage, translate, translatePrompt } from "@/lib/i18n";
 import { OCCASIONS } from "@/lib/occasions";
 import { PACKS } from "@/lib/premium/catalog";
 import { ROOM_ERRORS, errorMessage } from "@/lib/rooms/errors";
@@ -62,6 +62,10 @@ function usedKeys(): string[] {
     HOME_DEMO.miss,
   ];
 }
+
+const DICTIONARIES: Record<string, Record<string, string>> = Object.fromEntries(
+  await Promise.all(LANGUAGES.filter((l) => l.code !== "en").map(async (l) => [l.code, await loadLanguage(l.code)])),
+);
 
 type Question = { prompt: string; options: { label: string }[]; award?: string; pack?: string };
 

@@ -4,7 +4,7 @@ import { z } from "zod";
 import { ChaosShareCard } from "@/components/chaos/chaos-share-card";
 import { SHARE_CARD_SIZE, ShareCard } from "@/components/wrapped/share-card";
 import { apiError, isRateLimited } from "@/lib/api";
-import { isLanguage } from "@/lib/i18n";
+import { isLanguage, loadLanguage } from "@/lib/i18n";
 import { getChaosService, getGameService, getRoomStore } from "@/lib/rooms/server";
 import { readSessionHash } from "@/lib/session";
 
@@ -21,6 +21,7 @@ export async function GET(request: NextRequest, ctx: RouteContext<"/api/rooms/[r
 
   const lang = request.nextUrl.searchParams.get("lang");
   const language = isLanguage(lang) ? lang : "en";
+  await loadLanguage(language);
   const room = await getRoomStore().getRoomById(roomId);
   if (room?.experience === "chain_reactions") {
     const chaos = await getChaosService().getWrapped(roomId, sessionHash);

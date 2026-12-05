@@ -119,8 +119,8 @@ your PayMongo dashboard).
 Mixed-language rooms: ✅ language is per phone; questions are shared by id, so an English and a Filipino
 phone play the same question. Unicode: ✅ nicknames are counted in code points (ñ, emoji safe), emoji in
 content limited to Unicode ≤ 12 by a test. Architecture: ✅ English sentence = key, one file per language
-(`lib/i18n/fil.ts`, `content/i18n/fil.json`); adding a language is in `docs/phase-5-6/PLAYBOOK.md`. No new
-languages added.
+(`lib/i18n/fil.ts`, `content/i18n/fil.json`); adding a language is in `docs/phase-5-6/PLAYBOOK.md`. Nine more
+languages added (es, id, vi, ceb, ja, zh, ko, th, hi), machine-translated and not yet reviewed.
 
 **Verdict:** ready for the Philippine launch. Translate `connect-tv.tsx` only when Party Screen goes on.
 

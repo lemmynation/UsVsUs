@@ -117,10 +117,11 @@ Do not introduce a new dependency unless it materially simplifies the implementa
   public data, counts during steps, the current chain in the reveal. Leak tests in `tests/unit/party.test.ts`
   and `tests/e2e/party.spec.ts`. Nothing in a match waits for the TV.
 - **Languages** (`lib/i18n/`): the English sentence is the key; wrap new UI text in `useT()` or `<T text>` and add
-  it to `fil.ts` (a unit test fails otherwise; use `msg()` for text picked now and shown later). Pure helpers take a
+  it to every dictionary (`fil.ts`, `es.ts`, … one per language in `LANGUAGES`; a unit test fails otherwise; use `msg()` for text picked now and shown later). Pure helpers take a
   `Translate` argument that defaults to English. Chosen per phone, rendered client-side; share cards get `?lang=`.
   Done: home to results, both games, free questions and Mutation Machine cards (`content/i18n/`). Still English: party
-  TV, premium screens, legal pages (on purpose), paid pack questions.
+  TV, premium screens, legal pages (on purpose), paid pack questions. Everything but Filipino is machine-translated (marked at the top of each file) and
+  needs a native speaker's review. Share cards in CJK, Thai and Hindi rely on next/og fetching Noto fonts at render time.
 - **Growth & events (Phases 3–4)**: occasion landing pages live in `lib/occasions.ts` (copy only, `/play/<slug>`,
   listed in `app/sitemap.ts`); only promise what the free game does. Invoiced events are unlocked with
   `scripts/grant-pack.mjs` (provider `manual`, same `grant_entitlement`). `scripts/load-test.mjs` measures
