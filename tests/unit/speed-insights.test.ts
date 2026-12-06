@@ -9,4 +9,12 @@ describe("maskSpeedEvent", () => {
     expect(mask("https://x.app/join/ABC234")).toBe("https://x.app/join/[id]");
     expect(mask("https://x.app/play/barkada?utm_source=fb#top")).toBe("https://x.app/play/barkada");
   });
+
+  it("masks Web Analytics page views the same way and drops unlisted pages", () => {
+    expect(maskSpeedEvent({ type: "pageview", url: "https://x.app/join/ABC234?utm_source=invite" })).toEqual({
+      type: "pageview",
+      url: "https://x.app/join/[id]",
+    });
+    expect(maskSpeedEvent({ type: "pageview", url: "https://x.app/admin/metrics" })).toBeNull();
+  });
 });
