@@ -670,6 +670,19 @@ export class SupabaseRoomStore implements RoomStore {
     check(error, "touchPlayer");
   }
 
+  async hasHostedBefore(anonymousId: string, before: string) {
+    const { data, error } = await this.db
+      .from("events")
+      .select("id")
+      .eq("event_name", "room_created")
+      .eq("anonymous_session_id", anonymousId)
+      .lt("created_at", before)
+      .limit(1)
+      .abortSignal(AbortSignal.timeout(1000));
+    check(error, "hasHostedBefore");
+    return Boolean(data?.length);
+  }
+
   async recordEvent(event: AnalyticsEvent) {
     const row = {
       anonymous_session_id: event.anonymousSessionId,

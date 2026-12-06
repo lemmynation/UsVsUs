@@ -1,3 +1,5 @@
+import { measure } from "@/lib/analytics/measurement";
+import { preference } from "@/lib/analytics/preferences";
 import { errorMessage } from "@/lib/rooms/errors";
 import type { ClientEventName } from "@/lib/analytics/events";
 
@@ -38,6 +40,19 @@ export function trackClient(
   properties?: Record<string, string | number | boolean>,
   roomId?: string,
 ) {
+  if (name !== "connection_restored" && preference() !== "allow") return;
+  if (name === "invite_opened") measure("invite_opened", {}, location.pathname);
+  if (name === "premium_pack_viewed")
+    measure("premium_viewed", { premium_pack_type: properties?.comingSoon ? "coming_soon" : "standard" }, roomId);
+  if (name === "premium_interest" || name === "premium_price_interest")
+    measure("premium_interest", { premium_pack_type: "coming_soon" }, roomId + ":" + properties?.pack);
+  if (name === "invite_shared" || name === "wrapped_shared") {
+    const method = properties?.method === "dare" ? properties.share_method : properties?.method;
+    if (method === "copy" || method === "native" || method === "share") {
+      measure("share", { share_method: method === "share" ? "native" : method });
+      if (name === "invite_shared" && method === "copy") measure("invite_link_copied", { share_method: "copy" });
+    }
+  }
   void fetch("/api/events", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

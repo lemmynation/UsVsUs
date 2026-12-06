@@ -29,7 +29,7 @@ async function handlePOST(request: Request) {
     const properties = await sourceProperties();
     await Promise.all([notifyRoomChanged(roomId), track("player_joined", { sessionHash, roomId, properties })]);
   }
-  return NextResponse.json({ roomId });
+  return NextResponse.json({ roomId, alreadyMember });
 }
 
 export const POST = timed("join_room", handlePOST);

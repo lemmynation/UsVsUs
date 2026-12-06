@@ -185,6 +185,7 @@ export interface RoomStore {
 
   touchPlayer(playerId: string, now: string): Promise<void>;
 
+  hasHostedBefore(anonymousId: string, before: string): Promise<boolean>;
   recordEvent(event: AnalyticsEvent): Promise<void>;
 
   /** Events since `sinceIso`, oldest first, at most `limit`. */

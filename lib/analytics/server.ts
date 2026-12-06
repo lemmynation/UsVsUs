@@ -1,14 +1,19 @@
 import "server-only";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { getRoomStore } from "@/lib/rooms/server";
 import { ATTRIBUTION_COOKIE, attributionProperties, decodeAttribution } from "./attribution";
+import { CONSENT_COOKIE } from "./preferences";
 import { analyticsIdFromHash } from "@/lib/session-token";
 import type { ClientEventName, ServerEventName } from "./events";
 
 /** Where this player first came from (source/medium/campaign), as event properties. Route Handlers only. */
 export async function sourceProperties(): Promise<Record<string, string>> {
   try {
-    return attributionProperties(decodeAttribution((await cookies()).get(ATTRIBUTION_COOKIE)?.value));
+    const jar = await cookies();
+    const h = await headers();
+    if (h.get("sec-gpc") === "1" || h.get("dnt") === "1" || jar.get(CONSENT_COOKIE)?.value !== "allow") return {};
+    const touch = decodeAttribution(jar.get(ATTRIBUTION_COOKIE)?.value);
+    return attributionProperties(touch);
   } catch {
     return {};
   }

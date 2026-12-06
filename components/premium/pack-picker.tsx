@@ -3,6 +3,7 @@
 import { Check, Lock } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { preferenceChange } from "@/lib/analytics/preferences";
 import { useT } from "@/components/i18n/language";
 import { Button } from "@/components/ui/button";
 import { ApiError, apiFetch, trackClient } from "@/lib/client-api";
@@ -34,7 +35,12 @@ export function PackPicker({
     .join(",");
 
   useEffect(() => {
-    if (lockedSlugs) trackClient("premium_pack_viewed", { packs: lockedSlugs }, roomId);
+    const report = () => {
+      if (lockedSlugs) trackClient("premium_pack_viewed", { packs: lockedSlugs }, roomId);
+    };
+    report();
+    window.addEventListener(preferenceChange, report);
+    return () => window.removeEventListener(preferenceChange, report);
   }, [lockedSlugs, roomId]);
 
   // Backing out of the provider's checkout can restore this page from the browser's

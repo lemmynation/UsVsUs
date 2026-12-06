@@ -48,9 +48,9 @@ export default function PrivacyPage() {
             plus error reports with personal details stripped out. These never include nicknames or answers.
           </li>
           <li>
-            <strong>Where your visit came from</strong>: a campaign tag on the link (like &quot;invite&quot;) or the
-            name of the website that linked here (just the site, like &quot;facebook.com&quot;, never the page). It sits
-            in a cookie for 30 days so we can tell which links bring people who actually play.
+            <strong>Where your visit came from</strong>: with your permission, public campaign labels and broad referral
+            sources help us count which visits lead to games. We remember the first source for 30 days and the current
+            session source for 30 minutes of inactivity.
           </li>
           <li>
             <strong>On your phone only</strong>: the nickname you used last (so you don&apos;t retype it), your
@@ -112,12 +112,22 @@ export default function PrivacyPage() {
             <strong>uvu_display</strong>: only on a TV or laptop used as a Party Screen.
           </li>
         </ul>
-        <p>No advertising cookies and no cookies from other companies on our pages.</p>
+        <p>
+          Your optional analytics choice lasts 180 days in uvu_measure. If you allow measurement, uvu_session_src
+          remembers the session campaign and Google Analytics may set first-party _ga cookies for up to 180 days,
+          renewed on use. Tab storage prevents repeated event counts. Use the controls below to withdraw. Global Privacy
+          Control and Do Not Track turn optional measurement off. Game membership works with either choice.
+        </p>
       </Section>
 
       <Section title="Companies that help us run it">
         <ul className="list-disc space-y-2 pl-5">
           <li>Vercel hosts the website (server in Singapore) and sees technical details like your network address.</li>
+          <li>
+            With your permission, Google Analytics receives anonymous browser identifiers, public page categories,
+            campaign labels and gameplay milestones. Vercel Speed Insights measures page performance. Providers receive
+            network information when your browser connects. We disable Google advertising features.
+          </li>
           <li>Supabase hosts the database, in Singapore.</li>
           <li>PayMongo handles payments, only if you buy a pack.</li>
         </ul>

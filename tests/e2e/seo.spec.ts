@@ -21,3 +21,22 @@ test("search engines and AI assistants can read what the game is", async ({ page
   expect(llms.headers()["content-type"]).toContain("text/plain");
   expect(await llms.text()).toContain("## FAQ");
 });
+
+test("campaign preview stays within a 320px phone viewport at its widest animation frame", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const path of ["/", "/play/christmas-party"]) {
+    await page.goto(path);
+    await expect(page.getByRole("button", { name: "Allow analytics" })).toBeVisible();
+    await expect(page.locator(".demo-stamp").first()).toBeAttached();
+    const widths = await page.evaluate(() => {
+      for (const animation of document.getAnimations()) {
+        if (animation instanceof CSSAnimation && animation.animationName === "stamp-pop") {
+          animation.pause();
+          animation.currentTime = 10;
+        }
+      }
+      return [document.documentElement.clientWidth, document.documentElement.scrollWidth];
+    });
+    expect(widths).toEqual([320, 320]);
+  }
+});

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { preferenceChange } from "@/lib/analytics/preferences";
 import { useT } from "@/components/i18n/language";
 import { Button } from "@/components/ui/button";
 import { trackClient } from "@/lib/client-api";
@@ -18,7 +19,12 @@ export function PackTeaser({ roomId, packs }: { roomId: string; packs: NonNullab
   const slugs = packs.map((p) => p.slug).join(",");
 
   useEffect(() => {
-    if (slugs) trackClient("premium_pack_viewed", { packs: slugs, comingSoon: true }, roomId);
+    const report = () => {
+      if (slugs) trackClient("premium_pack_viewed", { packs: slugs, comingSoon: true }, roomId);
+    };
+    report();
+    window.addEventListener(preferenceChange, report);
+    return () => window.removeEventListener(preferenceChange, report);
   }, [slugs, roomId]);
 
   return (

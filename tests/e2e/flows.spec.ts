@@ -11,7 +11,7 @@ test("join by typing the code, with a taken nickname caught first", async ({ bro
   await guest.goto("/");
   await guest.getByLabel("Room code").fill(code.toLowerCase()); // case doesn't matter
   await guest.getByRole("button", { name: "Join", exact: true }).click();
-  await expect(guest).toHaveURL(new RegExp(`/join/${code}$`));
+  await expect(guest).toHaveURL(new RegExp(`/join/${code}\\?entry=code$`));
   await expect(guest.getByText("Lem", { exact: true })).toBeVisible(); // "Lem invited you to"
 
   await guest.getByLabel("Your nickname").fill("lem"); // same name, different case

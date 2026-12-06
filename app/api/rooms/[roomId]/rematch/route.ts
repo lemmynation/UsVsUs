@@ -20,7 +20,7 @@ async function handlePOST(request: NextRequest, ctx: RouteContext<"/api/rooms/[r
   if (result.value.reopened) {
     await Promise.all([notifyRoomChanged(roomId), track("rematch_started", { sessionHash, roomId })]);
   }
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, ...(result.value.reopened && { transition: "play_again" }) });
 }
 
 export const POST = timed("rematch", handlePOST);

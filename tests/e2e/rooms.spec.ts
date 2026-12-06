@@ -113,6 +113,6 @@ test("join with code: rejects malformed and unknown codes", async ({ page }) => 
 
   await page.getByLabel("Room code").fill("zzzz zz");
   await page.getByRole("button", { name: "Find room" }).click();
-  await expect(page).toHaveURL(/\/join\/ZZZZZZ$/);
+  await expect(page).toHaveURL(/\/join\/ZZZZZZ\?entry=code$/);
   await expect(page.getByRole("heading", { name: "Room not found" })).toBeVisible();
 });

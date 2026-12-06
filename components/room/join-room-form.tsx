@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { measure } from "@/lib/analytics/measurement";
 import { ApiError, apiFetch } from "@/lib/client-api";
 import { prefillNickname, rememberNickname } from "@/lib/typed-before-hydration";
 import { NICKNAME_MAX } from "@/lib/rooms/rules";
@@ -25,13 +26,15 @@ export function JoinRoomForm({ code }: { code: string }) {
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
+    measure("join_game_click", { player_role: "guest" });
     setPending(true);
     setError(null);
     try {
-      const { roomId } = await apiFetch<{ roomId: string }>("/api/rooms/join", {
+      const { roomId, alreadyMember } = await apiFetch<{ roomId: string; alreadyMember: boolean }>("/api/rooms/join", {
         method: "POST",
         body: { code, nickname },
       });
+      if (!alreadyMember) measure("game_joined", { player_role: "guest" }, roomId);
       rememberNickname(nickname);
       router.push(`/room/${roomId}`);
     } catch (err) {

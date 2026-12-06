@@ -29,7 +29,7 @@ export function JoinCodeForm({ compact = false }: { compact?: boolean }) {
       setError(errorMessage("invalid_code"));
       return;
     }
-    router.push(`/join/${normalized}`);
+    router.push(`/join/${normalized}?entry=code`);
   }
 
   return (

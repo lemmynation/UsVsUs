@@ -1,0 +1,688 @@
+{
+  "collector": "Intercepted local HTTP requests; Google tag replaced by the Playwright fixture.",
+  "scenario": "Christmas campaign, three browser contexts, one complete match, rematch lobby and repeat creation",
+  "counts": {
+    "page_view": 16,
+    "create_game_click": 3,
+    "game_created": 2,
+    "premium_viewed": 2,
+    "share": 1,
+    "invite_link_copied": 1,
+    "premium_interest": 1,
+    "game_started": 1,
+    "game_completed": 1,
+    "play_again": 1,
+    "returning_host": 1,
+    "invite_opened": 2,
+    "join_game_click": 2,
+    "game_joined": 2
+  },
+  "requests": [
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/play/christmas-party",
+        "page_referrer": "",
+        "page_title": "UsVsUs /play/christmas-party",
+        "debug_mode": true,
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/create",
+        "page_referrer": "https://playusvsus.com/play/christmas-party",
+        "page_title": "UsVsUs /create",
+        "debug_mode": true,
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "create_game_click",
+      "params": {
+        "page_location": "https://playusvsus.com/create",
+        "page_referrer": "https://playusvsus.com/play/christmas-party",
+        "page_title": "UsVsUs /create",
+        "debug_mode": true,
+        "game_mode": "circle",
+        "player_role": "host",
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "create_game_click",
+      "params": {
+        "page_location": "https://playusvsus.com/create",
+        "page_referrer": "https://playusvsus.com/play/christmas-party",
+        "page_title": "UsVsUs /create",
+        "debug_mode": true,
+        "game_mode": "circle",
+        "player_role": "host",
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "game_created",
+      "params": {
+        "page_location": "https://playusvsus.com/create",
+        "page_referrer": "https://playusvsus.com/play/christmas-party",
+        "page_title": "UsVsUs /create",
+        "debug_mode": true,
+        "game_mode": "circle",
+        "player_role": "host",
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "premium_viewed",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "https://playusvsus.com/play/christmas-party",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "premium_pack_type": "coming_soon",
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "https://playusvsus.com/create",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "share",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "https://playusvsus.com/create",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "share_method": "copy",
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "invite_link_copied",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "https://playusvsus.com/create",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "share_method": "copy",
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "premium_interest",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "https://playusvsus.com/create",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "premium_pack_type": "coming_soon",
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "game_started",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "https://playusvsus.com/create",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "game_mode": "circle",
+        "player_role": "host",
+        "player_count": 3,
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "game_completed",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "https://playusvsus.com/create",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "game_mode": "circle",
+        "player_role": "host",
+        "player_count": 3,
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "play_again",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "game_mode": "circle",
+        "player_role": "host",
+        "player_count": 3,
+        "first_source": "facebook",
+        "session_source": "facebook",
+        "campaign_source": "facebook",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "session_campaign": "christmas_2026",
+        "campaign_name": "christmas_2026",
+        "first_content": "awards_night_20261206",
+        "session_content": "awards_night_20261206",
+        "campaign_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/create",
+        "page_referrer": "",
+        "page_title": "UsVsUs /create",
+        "debug_mode": true,
+        "first_source": "facebook",
+        "session_source": "tiktok",
+        "campaign_source": "tiktok",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "first_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "create_game_click",
+      "params": {
+        "page_location": "https://playusvsus.com/create",
+        "page_referrer": "",
+        "page_title": "UsVsUs /create",
+        "debug_mode": true,
+        "game_mode": "couple",
+        "player_role": "host",
+        "first_source": "facebook",
+        "session_source": "tiktok",
+        "campaign_source": "tiktok",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "first_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "game_created",
+      "params": {
+        "page_location": "https://playusvsus.com/create",
+        "page_referrer": "",
+        "page_title": "UsVsUs /create",
+        "debug_mode": true,
+        "game_mode": "couple",
+        "player_role": "host",
+        "first_source": "facebook",
+        "session_source": "tiktok",
+        "campaign_source": "tiktok",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "first_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "returning_host",
+      "params": {
+        "page_location": "https://playusvsus.com/create",
+        "page_referrer": "",
+        "page_title": "UsVsUs /create",
+        "debug_mode": true,
+        "game_mode": "couple",
+        "player_role": "host",
+        "first_source": "facebook",
+        "session_source": "tiktok",
+        "campaign_source": "tiktok",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "first_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "premium_viewed",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "premium_pack_type": "coming_soon",
+        "first_source": "facebook",
+        "session_source": "tiktok",
+        "campaign_source": "tiktok",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "first_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "https://playusvsus.com/create",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "first_source": "facebook",
+        "session_source": "tiktok",
+        "campaign_source": "tiktok",
+        "first_medium": "organic_social",
+        "session_medium": "organic_social",
+        "campaign_medium": "organic_social",
+        "first_campaign": "christmas_2026",
+        "first_content": "awards_night_20261206"
+      }
+    },
+    {
+      "name": "invite_opened",
+      "params": {
+        "page_location": "https://playusvsus.com/join/invite",
+        "page_referrer": "",
+        "page_title": "UsVsUs /join/invite",
+        "debug_mode": true,
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/join/invite",
+        "page_referrer": "",
+        "page_title": "UsVsUs /join/invite",
+        "debug_mode": true,
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/join/invite",
+        "page_referrer": "",
+        "page_title": "UsVsUs /join/invite",
+        "debug_mode": true,
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "join_game_click",
+      "params": {
+        "page_location": "https://playusvsus.com/join/invite",
+        "page_referrer": "",
+        "page_title": "UsVsUs /join/invite",
+        "debug_mode": true,
+        "player_role": "guest",
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "game_joined",
+      "params": {
+        "page_location": "https://playusvsus.com/join/invite",
+        "page_referrer": "",
+        "page_title": "UsVsUs /join/invite",
+        "debug_mode": true,
+        "player_role": "guest",
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "https://playusvsus.com/join/invite",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "invite_opened",
+      "params": {
+        "page_location": "https://playusvsus.com/join/invite",
+        "page_referrer": "",
+        "page_title": "UsVsUs /join/invite",
+        "debug_mode": true,
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/join/invite",
+        "page_referrer": "",
+        "page_title": "UsVsUs /join/invite",
+        "debug_mode": true,
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/join/invite",
+        "page_referrer": "",
+        "page_title": "UsVsUs /join/invite",
+        "debug_mode": true,
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "join_game_click",
+      "params": {
+        "page_location": "https://playusvsus.com/join/invite",
+        "page_referrer": "",
+        "page_title": "UsVsUs /join/invite",
+        "debug_mode": true,
+        "player_role": "guest",
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "game_joined",
+      "params": {
+        "page_location": "https://playusvsus.com/join/invite",
+        "page_referrer": "",
+        "page_title": "UsVsUs /join/invite",
+        "debug_mode": true,
+        "player_role": "guest",
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "https://playusvsus.com/join/invite",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    },
+    {
+      "name": "page_view",
+      "params": {
+        "page_location": "https://playusvsus.com/room",
+        "page_referrer": "",
+        "page_title": "UsVsUs /room",
+        "debug_mode": true,
+        "first_source": "invite",
+        "session_source": "invite",
+        "campaign_source": "invite",
+        "first_medium": "invite",
+        "session_medium": "invite",
+        "campaign_medium": "invite"
+      }
+    }
+  ]
+}

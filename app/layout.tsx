@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { ErrorReporter } from "@/components/analytics/error-reporter";
-import { SpeedInsights } from "@/components/analytics/speed-insights";
+import { Suspense } from "react";
+import { MeasurementControls } from "@/components/analytics/measurement-controls";
 import { SITE_DESCRIPTION } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -62,9 +63,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col">
         <ErrorReporter />
-        {/* Only on Vercel: locally and in tests there's no collector to send to. */}
-        {process.env.VERCEL && <SpeedInsights />}
         {children}
+        <Suspense fallback={null}>
+          <MeasurementControls speed={process.env.VERCEL_ENV === "production"} />
+        </Suspense>
       </body>
     </html>
   );

@@ -1,62 +1,63 @@
 import { describe, expect, it } from "vitest";
-import {
-  attributionFor,
-  attributionProperties,
-  cleanTag,
-  decodeAttribution,
-  encodeAttribution,
-  referrerHost,
-  withTags,
-} from "@/lib/analytics/attribution";
+import { attributionProperties, decodeAttribution, encodeAttribution, withTags } from "@/lib/analytics/attribution";
+import { landingTouch } from "@/lib/analytics/campaign";
+import { reportPath } from "@/lib/analytics/measurement";
 
-const OWN = "playusvsus.com";
-
-describe("attribution", () => {
-  it("prefers link tags, cleaned and lower-cased", () => {
-    expect(attributionFor("?utm_source=Facebook&utm_medium=Group Post&utm_campaign=Beta_1", "", OWN)).toEqual({
+const base = "https://playusvsus.com";
+const capture = (path: string, ref = "") => landingTouch(new URL(path, base), ref);
+describe("campaign labels", () => {
+  it("round-trips the six approved fields and recognizes the campaign landing", () => {
+    const touch = capture(
+      "/play/christmas-party?utm_source=Facebook&utm_medium=organic_social&utm_campaign=christmas_2026&utm_content=awards_night_20261206&utm_term=party_game&utm_id=xmas_20261206",
+    );
+    expect(touch).toEqual({
       source: "facebook",
-      medium: "group-post",
-      campaign: "beta_1",
+      medium: "organic_social",
+      campaign: "christmas_2026",
+      content: "awards_night_20261206",
+      term: "party_game",
+      id: "xmas_20261206",
     });
+    expect(decodeAttribution(encodeURIComponent(encodeAttribution(touch)))).toEqual(touch);
   });
-
-  it("falls back to the referring site's host only, never the full address", () => {
-    expect(attributionFor("", "https://www.reddit.com/r/Philippines/comments/abc?ref=me", OWN)).toEqual({
-      source: "reddit.com",
+  it("groups external traffic, recognizes Google search and excludes internal paths", () => {
+    expect(capture("/", "https://www.google.com/search?q=private")).toEqual({ source: "google", medium: "organic" });
+    expect(capture("/", "https://private-tenant.example/private")).toEqual({ source: "referral", medium: "referral" });
+    for (const ref of ["", base + "/room/private", "not a url", "android-app://com.facebook.orca/"])
+      expect(capture("/", ref)).toEqual({ source: "direct" });
+  });
+  it("groups invite destinations independently from typed codes", () => {
+    expect(capture("/join/ABC234?utm_source=invite")).toEqual({ source: "invite", medium: "invite" });
+    expect(capture("/join/ABC234?entry=code")).toEqual({ source: "direct" });
+  });
+  it("drops emails, arbitrary slugs and malformed cookies, including legacy inputs", () => {
+    expect(
+      capture("/?utm_source=ana@private.example&utm_content=private-room&utm_term=1234567890&utm_id=private"),
+    ).toEqual({ source: "direct" });
+    expect(decodeAttribution("facebook|social|xmas_awards_1206")).toEqual({
+      source: "facebook",
+      medium: "social",
+      campaign: "xmas_awards_1206",
     });
-  });
-
-  it("treats our own site, apps and junk as direct", () => {
-    expect(attributionFor("", `https://${OWN}/create`, OWN)).toEqual({ source: "direct" });
-    expect(attributionFor("", "android-app://com.facebook.orca/", OWN)).toEqual({ source: "direct" });
-    expect(attributionFor("", "not a url", OWN)).toEqual({ source: "direct" });
-    expect(attributionFor("", "", OWN)).toEqual({ source: "direct" });
-  });
-
-  it("caps tag length and strips anything that could carry personal data or markup", () => {
-    expect(cleanTag("a".repeat(100))).toHaveLength(40);
-    expect(cleanTag("<script>alert(1)</script>")).toBe("script-alert-1-script");
-    expect(cleanTag("   ")).toBeNull();
-    expect(referrerHost("https://WWW.Example.COM/x", OWN)).toBe("example.com");
-  });
-
-  it("round-trips through the cookie, re-cleaning what comes back", () => {
-    const a = { source: "invite", medium: "share" };
-    expect(decodeAttribution(encodeURIComponent(encodeAttribution(a)))).toEqual(a);
-    expect(decodeAttribution("Evil Source|<b>|x y")).toEqual({ source: "evil-source", medium: "b", campaign: "x-y" });
-    expect(decodeAttribution("")).toBeNull();
-    expect(decodeAttribution("|||")).toBeNull();
-  });
-
-  it("turns an attribution into event properties with only the fields that are set", () => {
-    expect(attributionProperties({ source: "direct" })).toEqual({ source: "direct" });
+    expect(decodeAttribution("Evil Source|private|secret")).toEqual({ source: "direct" });
+    for (const cookie of ["", null, "|||", "%FF"]) expect(decodeAttribution(cookie)).toBeNull();
     expect(attributionProperties(null)).toEqual({});
   });
-
-  it("tags links we hand out", () => {
+  it("keeps existing share links compatible", () => {
     expect(withTags("https://x.app/join/ABC234", "invite")).toBe("https://x.app/join/ABC234?utm_source=invite");
-    expect(withTags("https://x.app/?a=1", "wrapped", "share")).toBe(
-      "https://x.app/?a=1&utm_source=wrapped&utm_medium=share",
-    );
+    expect(withTags("https://x.app/", "wrapped", "dare")).toBe("https://x.app/?utm_source=wrapped&utm_medium=dare");
+  });
+  it("only reports known public routes and generic private categories", () => {
+    expect(reportPath("/room/private")).toBe("/room");
+    expect(reportPath("/join/ABC234")).toBe("/join/invite");
+    for (const path of [
+      "/party",
+      "/admin/metrics",
+      "/dev/fake-checkout/secret",
+      "/play/private",
+      "/api/events",
+      "/room/private/export",
+    ])
+      expect(reportPath(path)).toBeNull();
   });
 });
