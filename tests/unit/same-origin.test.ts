@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isCrossSiteWrite } from "@/lib/same-origin";
 
-const HOST = "us-vs-us-chi.vercel.app";
+const HOST = "playusvsus.com";
 const h = (init: Record<string, string>) => new Headers(init);
 
 describe("isCrossSiteWrite", () => {

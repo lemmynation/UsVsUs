@@ -34,7 +34,7 @@ restore code.
    GCash number's last 4 that PayMongo shows. Never send a code on a name alone.
 3. Copy the payment's **reference number** (a UUID like `3f9c…`). Reply only to the checkout email address
    (not a different one they mention):
-   > Here is your restore code: `<code>`. Open us-vs-us-chi.vercel.app/packs on your phone, tap Restore and
+   > Here is your restore code: `<code>`. Open playusvsus.com/packs on your phone, tap Restore and
    > paste it. It works on up to 3 phones, so keep it private.
 4. If they've already used 3 phones (`restore_limit`), free one slot after confirming identity:
 

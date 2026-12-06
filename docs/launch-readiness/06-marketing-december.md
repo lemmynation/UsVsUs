@@ -220,7 +220,7 @@ videos." Keep a list of who agreed.
 
 ## 9. Tagged URLs (copy these exactly)
 
-Base: `https://us-vs-us-chi.vercel.app` (change once the domain is live).
+Base: `https://playusvsus.com` (live since 2026-12-05).
 
 | Use | URL |
 | --- | --- |

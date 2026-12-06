@@ -8,11 +8,11 @@ account.
 
 | What                 | Where                                                                                       |
 | -------------------- | ------------------------------------------------------------------------------------------- |
-| Live site            | https://us-vs-us-chi.vercel.app                                                             |
-| Metrics dashboard    | https://us-vs-us-chi.vercel.app/admin/metrics (log in with `ADMIN_TOKEN`)                   |
+| Live site            | https://playusvsus.com (www and the old us-vs-us-chi.vercel.app address also work)          |
+| Metrics dashboard    | https://playusvsus.com/admin/metrics (log in with `ADMIN_TOKEN`)                            |
 | Hosting              | Vercel project `us-vs-us` (team lemmynation), server region `sin1`                          |
 | Production database  | Supabase project **UsVsUs Production** (`cporfhqqcsxovjebzmiv`), Southeast Asia (Singapore) |
-| Development database | None: Supabase project **UsVsUs** is paused; `npm run dev` and E2E use in-memory rooms    |
+| Development database | None: Supabase project **UsVsUs** is paused; `npm run dev` and E2E use in-memory rooms      |
 | Production settings  | `.env.vercel-production` on your computer (git-ignored; never commit or share it)           |
 
 `.env.vercel-production` is deliberately **not** called `.env.production.local`: Next.js loads that name
@@ -36,7 +36,7 @@ node --env-file=.env.vercel-production scripts/check-db.mjs
 4. Check the live site:
 
 ```bash
-node scripts/smoke.mjs https://us-vs-us-chi.vercel.app
+node scripts/smoke.mjs https://playusvsus.com
 ```
 
 It checks pages, security headers and link previews, then plays the start of a game with two simulated
@@ -47,7 +47,7 @@ For bigger releases, run the **full beta test**: the browser test suite against 
 admin login are left out), one phone at a time, about 5 minutes:
 
 ```bash
-LIVE_URL=https://us-vs-us-chi.vercel.app npx playwright test --config playwright.live.config.ts
+LIVE_URL=https://playusvsus.com npx playwright test --config playwright.live.config.ts
 ```
 
 It creates about 30 real rooms (players named Lem, Ana, Ben…) that count in the dashboard until cleaned
@@ -99,7 +99,8 @@ The first loads the question bank through the API (the SQL Editor can choke on t
    data cleanup (3 AM Manila time).
 5. Run the smoke test against the new address.
 
-If you add your own domain later, set `APP_URL` to it in Vercel and **redeploy**: link previews bake the
+The domain is playusvsus.com (DNS at Cloudflare, DNS only; `www` redirects). `APP_URL` is set to it; if it ever
+changes, set `APP_URL` and **redeploy**: link previews bake the
 site address in when the site is built.
 
 ### `.env.vercel-production` template
@@ -143,7 +144,7 @@ The Party Screen (a TV or laptop showing a Mutation Machine game, UsVsUs 4.2 Spr
 1. Get the PayMongo account verified for live payments.
 2. Upgrade Vercel to **Pro** (Hobby is for non-commercial use only).
 3. In Vercel, add `PAYMONGO_SECRET_KEY` (`sk_live_…`, Sensitive, Production only) and `APP_URL`
-   (`https://us-vs-us-chi.vercel.app` or your domain).
+   (`https://playusvsus.com`, already set).
 4. In PayMongo → Developers → Webhooks, add `<site>/api/payments/webhook` for
    `checkout_session.payment.paid`, then add its secret as `PAYMONGO_WEBHOOK_SECRET`.
 5. Redeploy. The pack picker appears in Circle (Chaos Night) and Couple (Date Night Deep Dive) lobbies on its own.
