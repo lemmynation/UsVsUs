@@ -125,8 +125,9 @@ export default function PrivacyPage() {
           <li>Vercel hosts the website (server in Singapore) and sees technical details like your network address.</li>
           <li>
             With your permission, Google Analytics receives anonymous browser identifiers, public page categories,
-            campaign labels and gameplay milestones. Vercel Speed Insights measures page performance. Providers receive
-            network information when your browser connects. We disable Google advertising features.
+            campaign labels and gameplay milestones. Vercel Web Analytics counts page visits and Vercel Speed Insights
+            measures page performance, both without cookies. Providers receive network information when your browser
+            connects. We disable Google advertising features.
           </li>
           <li>Supabase hosts the database, in Singapore.</li>
           <li>PayMongo handles payments, only if you buy a pack.</li>

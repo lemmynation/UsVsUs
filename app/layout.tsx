@@ -65,7 +65,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ErrorReporter />
         {children}
         <Suspense fallback={null}>
-          <MeasurementControls speed={process.env.VERCEL_ENV === "production"} />
+          {/* Web Analytics also runs on Preview: Vercel files those visits under the Preview environment, apart from production. */}
+          <MeasurementControls
+            speed={process.env.VERCEL_ENV === "production"}
+            vercel={process.env.VERCEL_ENV === "production" || process.env.VERCEL_ENV === "preview"}
+          />
         </Suspense>
       </body>
     </html>

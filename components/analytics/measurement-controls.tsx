@@ -6,7 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { preference, preferenceChange, chooseMeasurement, clearMeasurement } from "@/lib/analytics/preferences";
 import { visit, stopMeasurement, reportPath } from "@/lib/analytics/measurement";
-import { SpeedInsights } from "./speed-insights";
+import { SpeedInsights, WebAnalytics } from "./speed-insights";
 
 function subscribe(update: () => void) {
   const events = [preferenceChange, "storage", "focus", "pageshow"];
@@ -16,7 +16,7 @@ function subscribe(update: () => void) {
   };
 }
 
-export function MeasurementControls({ speed }: { speed: boolean }) {
+export function MeasurementControls({ speed, vercel }: { speed: boolean; vercel: boolean }) {
   const path = usePathname();
   const query = useSearchParams();
   const routeKey =
@@ -40,6 +40,7 @@ export function MeasurementControls({ speed }: { speed: boolean }) {
   return (
     <>
       {speed && choice === "allow" && <SpeedInsights />}
+      {vercel && choice === "allow" && <WebAnalytics />}
       {(choice === "unset" || privacy) && (
         <aside
           aria-label="Optional analytics"
