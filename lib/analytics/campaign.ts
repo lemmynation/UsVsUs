@@ -2,9 +2,11 @@ import type { Attribution } from "./attribution";
 
 // Public campaign vocabulary. Adding a tracker campaign means reviewing its public labels here.
 export const campaignValues = {
-  source: ["facebook", "tiktok", "youtube", "google", "influencer", "invite", "wrapped", "direct", "referral"],
+  source: [
+    "facebook", "tiktok", "youtube", "google", "influencer", "invite", "wrapped", "direct", "referral", "internal_qa",
+  ],
   medium: ["organic_social", "organic", "referral", "invite", "social", "share", "card", "dare"],
-  campaign: ["christmas_2026", "xmas_awards_1206", "sunday-fam", "beta1"],
+  campaign: ["christmas_2026", "xmas_awards_1206", "sunday-fam", "beta1", "internal_qa"],
   content: ["awards_night_20261206"],
   term: ["party_game", "christmas_party"],
   id: ["xmas_20261206"],

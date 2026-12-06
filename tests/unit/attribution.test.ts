@@ -6,6 +6,12 @@ import { reportPath } from "@/lib/analytics/measurement";
 const base = "https://playusvsus.com";
 const capture = (path: string, ref = "") => landingTouch(new URL(path, base), ref);
 describe("campaign labels", () => {
+  it("identifies release checks on both public and invitation landings", () => {
+    for (const path of ["/", "/join/ABC234"]) {
+      const touch = capture(path + "?utm_source=internal_qa&utm_medium=referral&utm_campaign=internal_qa");
+      expect(touch).toEqual({ source: "internal_qa", medium: "referral", campaign: "internal_qa" });
+    }
+  });
   it("round-trips the six approved fields and recognizes the campaign landing", () => {
     const touch = capture(
       "/play/christmas-party?utm_source=Facebook&utm_medium=organic_social&utm_campaign=christmas_2026&utm_content=awards_night_20261206&utm_term=party_game&utm_id=xmas_20261206",

@@ -76,3 +76,18 @@ group by 1 order by 1;
 4. On Gameplay, add scorecards with Event count and an Include filter for the exact Event name in the dictionary. For measured hosts use Total users filtered to game_created. For visitor-to-host rate, blend two GA totals with the same date grain and filters, numerator filtered to game_created and denominator unfiltered. Divide only when denominator is positive. Retrieve weekly unique-user totals at weekly grain. Add exact starts, normal finishes and SUM(completed)/SUM(started) from the cohort sheet.
 5. On Retention and demand, show first-party distinct repeat hosts, GA observed returning_host users, premium views and interest. Break share down by share_method, and report invite link copies and opens separately. Use a GA funnel exploration for ordered view→interest. In Looker, two independent filtered totals provide a descriptive ratio only.
 6. For the campaign table use the Apps Script aggregate at its documented grain. Join campaign-plan metadata by source/medium/campaign and creative only when both sides have it. Test a single known campaign, a zero denominator, a rematch and a reporting-week boundary before sharing. Owner-controlled access and connector credentials are required to populate real data. [Looker Studio GA connector](https://docs.cloud.google.com/data-studio/connect-to-google-analytics)
+
+### Production report pages
+
+| Page | Source and chart configuration |
+| --- | --- |
+| Executive overview | GA4 daily Total users, Sessions and users with game_created. Add first-party completed matches when a verified aggregate is available. Show the last complete Manila date. |
+| Acquisition by platform | GA4 Sessions with Session source / medium, by day. Keep direct, referral and unassigned visible. |
+| Campaign performance | Hub → Daily Campaign Performance. Use date, social platform, campaign ID, content ID, published URL and the measured campaign outcomes. An empty results tab means unavailable. |
+| Gameplay conversion funnel | GA4 observed users at page_view, game_created, game_started and game_completed. Use an ordered GA4 funnel exploration for user progression. Use first-party match cohorts for the completion rate. |
+| Retention | Distinct confirmed repeat host browsers from the first-party weekly aggregate and observed GA4 users with returning_host. Daily unique counts cannot be added to obtain weekly users. |
+| Sharing and invitations | GA4 event counts for share by share_method, invite_link_copied, invite_opened and game_joined. Each describes a different action. |
+| Premium purchase interest | GA4 event counts and observed users for premium_viewed and premium_interest, grouped by premium_pack_type. Revenue is unavailable. |
+| Organic search | Search Console Site Impression for clicks, impressions and CTR by date. Use URL Impression separately for public landing pages. |
+
+Use a separate GA property for Preview QA. For a production smoke check, tag each fresh host and guest landing with utm_source=internal_qa, utm_medium=referral and utm_campaign=internal_qa. Exclude session source or campaign internal_qa from acquisition and gameplay charts and filter the corresponding creation source out of first-party match cohorts. The tracker imports only matching marketing calendar rows. Record the smoke window for reconciliation. GA4's internal traffic IP rule can additionally classify checks from a stable office IP. Display unavailable for missing sources, incomplete periods and zero-denominator ratios.
