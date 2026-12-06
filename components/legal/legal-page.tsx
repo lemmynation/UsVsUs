@@ -3,9 +3,9 @@ import { Wordmark } from "@/components/brand/wordmark";
 import { PageShell } from "@/components/layout/page-shell";
 
 /** Published on the legal pages for questions and data requests. */
-export const CONTACT_EMAIL = "xwaterlemon1@gmail.com";
+export const CONTACT_EMAIL = "playusvsus@gmail.com";
 /** Change whenever the Terms or the Privacy notice change. */
-const LAST_UPDATED = "2 December 2026";
+const LAST_UPDATED = "6 December 2026";
 
 const LINK = "text-primary inline-flex min-h-11 items-center font-medium underline underline-offset-4";
 
