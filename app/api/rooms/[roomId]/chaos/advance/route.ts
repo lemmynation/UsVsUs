@@ -31,7 +31,7 @@ async function handlePOST(request: NextRequest, ctx: RouteContext<"/api/rooms/[r
     body.action === "skip_waiting" ? track("chaos_step_skipped", { sessionHash, roomId }) : Promise.resolve(),
     result.value.phase === "RECAP" ? track("chaos_match_completed", { sessionHash, roomId }) : Promise.resolve(),
   ]);
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, ...(result.value.phase === "RECAP" && { transition: "game_completed" }) });
 }
 
 export const POST = timed("chaos_advance", handlePOST);

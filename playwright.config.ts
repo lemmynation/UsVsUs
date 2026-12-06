@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 import { E2E_ADMIN_TOKEN } from "./tests/e2e/env";
 
-const PORT = 3100;
+const PORT = process.env.E2E_ANALYTICS === "1" ? 3101 : 3100;
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -36,7 +36,12 @@ export default defineConfig({
     // Every simulated phone shares one IP, so per-IP rate limits are off for the test server only.
     env: {
       ROOM_STORE: "memory",
-      PAYMENT_PROVIDER: "fake",
+      NEXT_PUBLIC_GA4_MEASUREMENT_ID: "",
+      NEXT_PUBLIC_GA4_DEBUG: process.env.E2E_ANALYTICS === "1" ? "true" : "false",
+      NEXT_PUBLIC_GA4_DEBUG_ID: process.env.E2E_ANALYTICS === "1" ? "G-LOCALMOCK" : "",
+      PAYMENT_PROVIDER: process.env.E2E_ANALYTICS === "1" ? "" : "fake",
+      PAYMONGO_SECRET_KEY: "",
+      PAYMONGO_WEBHOOK_SECRET: "",
       RATE_LIMITS: "off",
       ADMIN_TOKEN: E2E_ADMIN_TOKEN,
       // E2E_CHAIN_REACTIONS=off runs the suite the way production runs today.
@@ -44,7 +49,7 @@ export default defineConfig({
       // Party Screen (TV) rides on Chain Reactions; E2E_PARTY_SCREEN=off hides it.
       PARTY_SCREEN: process.env.E2E_PARTY_SCREEN ?? "on",
     },
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !process.env.CI && process.env.E2E_ANALYTICS !== "1",
     timeout: 300_000, // includes the build on CI
   },
 });

@@ -587,6 +587,12 @@ export class MemoryRoomStore implements RoomStore {
     return true;
   }
 
+  async hasHostedBefore(anonymousId: string, before: string) {
+    return this.events.some(
+      (e) => e.eventName === "room_created" && e.anonymousSessionId === anonymousId && e.createdAt < before,
+    );
+  }
+
   async recordEvent(event: AnalyticsEvent) {
     this.events.push(event);
   }

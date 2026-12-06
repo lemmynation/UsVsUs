@@ -39,7 +39,7 @@ export function HeroDemo() {
   const d = HOME_DEMO;
   const t = useT();
   return (
-    <div aria-hidden className="flex w-full flex-col items-center gap-3">
+    <div aria-hidden className="flex w-full flex-col items-center gap-3 overflow-x-clip [overflow-clip-margin:12px]">
       <p className="rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold">“{t(d.question)}”</p>
       <div className="flex w-full items-stretch gap-3 px-1">
         <Bubble who={t("{name} answered", { name: d.subject })} side="pink">

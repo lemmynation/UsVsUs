@@ -4,7 +4,8 @@ import { z } from "zod";
 import { sourceProperties, track } from "@/lib/analytics/server";
 import { apiError, isRateLimitedShared, parseBody } from "@/lib/api";
 import { chainReactionsEnabled } from "@/lib/env";
-import { getRoomService } from "@/lib/rooms/server";
+import { analyticsIdFromHash } from "@/lib/session-token";
+import { getRoomService, getRoomStore } from "@/lib/rooms/server";
 import { getOrCreateSessionHash } from "@/lib/session";
 import { MODES } from "@/types/room";
 
@@ -27,12 +28,18 @@ async function handlePOST(request: Request) {
   if (!result.ok) return apiError(result.error);
 
   const { room } = result.value;
-  await track("room_created", {
-    sessionHash,
-    roomId: room.id,
-    properties: { mode: room.mode, experience: room.experience, ...(await sourceProperties()) },
-  });
-  return NextResponse.json({ roomId: room.id, joinCode: room.joinCode }, { status: 201 });
+  const source = await sourceProperties();
+  const [returningHost] = await Promise.all([
+    source.source
+      ? getRoomStore().hasHostedBefore(analyticsIdFromHash(sessionHash), room.createdAt).catch(() => false)
+      : false,
+    track("room_created", {
+      sessionHash,
+      roomId: room.id,
+      properties: { mode: room.mode, experience: room.experience, ...source },
+    }),
+  ]);
+  return NextResponse.json({ roomId: room.id, joinCode: room.joinCode, returningHost }, { status: 201 });
 }
 
 export const POST = timed("create_room", handlePOST);

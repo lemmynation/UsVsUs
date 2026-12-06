@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { track } from "@/lib/analytics/server";
 import { z } from "zod";
 import { apiError, isRateLimited, parseBody } from "@/lib/api";
 import { notifyRoomChanged } from "@/lib/realtime/server";
@@ -21,5 +22,9 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/rooms/[
   if (!result.ok) return apiError(result.error);
 
   await notifyRoomChanged(roomId);
+  if (result.value === "ended_early") {
+    await track("game_abandoned", { sessionHash, roomId });
+    return NextResponse.json({ ok: true, transition: "game_abandoned" });
+  }
   return NextResponse.json({ ok: true });
 }

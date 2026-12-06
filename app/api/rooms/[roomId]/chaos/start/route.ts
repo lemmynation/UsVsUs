@@ -37,7 +37,7 @@ async function handlePOST(request: NextRequest, ctx: RouteContext<"/api/rooms/[r
       },
     }),
   ]);
-  return NextResponse.json({ ok: true, matchId: result.value.matchId });
+  return NextResponse.json({ ok: true, transition: "game_started", matchId: result.value.matchId });
 }
 
 export const POST = timed("chaos_start", handlePOST);

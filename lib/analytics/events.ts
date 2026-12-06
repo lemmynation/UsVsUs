@@ -5,6 +5,7 @@ export const SERVER_EVENTS = [
   "game_started",
   "question_answered",
   "game_completed",
+  "game_abandoned",
   "checkout_started",
   "purchase_succeeded",
   "purchase_failed",

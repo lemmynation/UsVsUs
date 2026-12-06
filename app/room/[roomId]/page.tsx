@@ -12,7 +12,7 @@ import { errorMessage } from "@/lib/rooms/errors";
 import { getRoomService, getRoomStore } from "@/lib/rooms/server";
 import { readSessionHash } from "@/lib/session";
 
-export const metadata = { title: "Lobby — Us vs. Us" };
+export const metadata = { title: "Lobby — Us vs. Us", robots: { index: false, follow: false } };
 
 export default function RoomPage(props: PageProps<"/room/[roomId]">) {
   return (

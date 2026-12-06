@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { measure } from "@/lib/analytics/measurement";
 import { ApiError, apiFetch } from "@/lib/client-api";
 import { MODE_META } from "@/lib/modes";
 import { NICKNAME_MAX, ROOM_NAME_MAX } from "@/lib/rooms/rules";
@@ -40,13 +41,16 @@ export function CreateRoomForm({
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
+    measure("create_game_click", { game_mode: mode, player_role: "host" });
     setPending(true);
     setError(null);
     try {
-      const { roomId } = await apiFetch<{ roomId: string }>("/api/rooms", {
+      const { roomId, returningHost } = await apiFetch<{ roomId: string; returningHost: boolean }>("/api/rooms", {
         method: "POST",
         body: { mode, nickname, roomName: roomName || null, experience },
       });
+      measure("game_created", { game_mode: mode, player_role: "host" }, roomId);
+      if (returningHost) measure("returning_host", { game_mode: mode, player_role: "host" }, roomId);
       rememberNickname(nickname);
       router.push(`/room/${roomId}`);
     } catch (err) {

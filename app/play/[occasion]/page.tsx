@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
+import { LoadingCard } from "@/components/layout/loading-card";
 import { notFound } from "next/navigation";
 import { TrackOnMount } from "@/components/analytics/track-on-mount";
 import { Wordmark } from "@/components/brand/wordmark";
@@ -32,7 +34,15 @@ export async function generateMetadata({ params }: PageProps<"/play/[occasion]">
 }
 
 /** Campaign landing page: one occasion, one button into the right room. Visits carry the link's source. */
-export default async function OccasionPage({ params }: PageProps<"/play/[occasion]">) {
+export default function OccasionPage(props: PageProps<"/play/[occasion]">) {
+  return (
+    <Suspense fallback={<LoadingCard label="Opening game…" />}>
+      <OccasionContent {...props} />
+    </Suspense>
+  );
+}
+
+async function OccasionContent({ params }: PageProps<"/play/[occasion]">) {
   const occasion = findOccasion((await params).occasion);
   if (!occasion) notFound();
 

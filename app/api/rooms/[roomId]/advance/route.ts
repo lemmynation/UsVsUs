@@ -27,7 +27,11 @@ async function handlePOST(request: NextRequest, ctx: RouteContext<"/api/rooms/[r
     notifyRoomChanged(roomId),
     result.value.finished ? track("game_completed", { sessionHash, roomId }) : Promise.resolve(),
   ]);
-  return NextResponse.json({ ok: true, stateVersion: result.value.stateVersion });
+  return NextResponse.json({
+    ok: true,
+    stateVersion: result.value.stateVersion,
+    ...(result.value.finished && { transition: "game_completed" }),
+  });
 }
 
 export const POST = timed("advance", handlePOST);

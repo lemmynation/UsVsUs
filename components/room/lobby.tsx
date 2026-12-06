@@ -17,6 +17,7 @@ import { PackTeaser } from "@/components/premium/pack-teaser";
 import { Button } from "@/components/ui/button";
 import { useRoom, type RealtimeConfig } from "@/hooks/use-room";
 import { ApiError, apiFetch } from "@/lib/client-api";
+import { measure, type GameTransition } from "@/lib/analytics/measurement";
 import { MODE_META } from "@/lib/modes";
 import { seriesHeadline } from "@/lib/game/series";
 import { errorMessage } from "@/lib/rooms/errors";
@@ -98,7 +99,16 @@ export function Lobby({
     }
     setActionError(null);
     try {
-      await apiFetch(path, { method: "POST", body: body ?? {} });
+      const receipt = await apiFetch<{ transition?: GameTransition } | null>(path, {
+        method: "POST",
+        body: body ?? {},
+      });
+      if (receipt?.transition)
+        measure(receipt.transition, {
+          game_mode: room.mode,
+          player_role: me.isHost ? "host" : "guest",
+          player_count: players.length,
+        });
       // Release before the follow-up refresh: on a slow connection the next screen can
       // arrive (via realtime) while that refresh is still loading, and its taps must work.
       if (exclusive) {

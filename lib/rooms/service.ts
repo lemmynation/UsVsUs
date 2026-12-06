@@ -206,7 +206,7 @@ export function createRoomService({ store, now, randomInt, game, premium, chaos 
       roomId: string,
       sessionHash: string,
       targetPlayerId: string,
-    ): Promise<Result<null, MembershipError | KickError>> {
+    ): Promise<Result<null | "ended_early", MembershipError | KickError>> {
       const membership = await loadMembership(roomId, sessionHash);
       if (!membership.ok) return membership;
       const { room, players, me } = membership.value;
@@ -215,12 +215,12 @@ export function createRoomService({ store, now, randomInt, game, premium, chaos 
       const check = checkCanKick(room, me, target, now());
       if (!check.ok) return check;
       await store.kickPlayer(targetPlayerId);
-      await game?.afterRosterChange(room.id);
+      const moved = await game?.afterRosterChange(room.id);
       await chaos?.afterRosterChange(room.id);
-      return ok(null);
+      return ok(moved === "ended_early" ? "ended_early" : null);
     },
 
-    async leaveRoom(roomId: string, sessionHash: string): Promise<Result<null, MembershipError>> {
+    async leaveRoom(roomId: string, sessionHash: string): Promise<Result<null | "ended_early", MembershipError>> {
       const membership = await loadMembership(roomId, sessionHash);
       if (!membership.ok) return membership;
       await store.removePlayer(membership.value.me.id);
@@ -230,9 +230,9 @@ export function createRoomService({ store, now, randomInt, game, premium, chaos 
         const newHost = players.find((p) => p.id === room?.hostPlayerId);
         if (newHost) await claimOwnedPacksSafely(store, roomId, newHost.sessionTokenHash, now().toISOString());
       }
-      await game?.afterRosterChange(roomId);
+      const moved = await game?.afterRosterChange(roomId);
       await chaos?.afterRosterChange(roomId);
-      return ok(null);
+      return ok(moved === "ended_early" ? "ended_early" : null);
     },
   };
 }

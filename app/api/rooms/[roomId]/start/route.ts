@@ -31,7 +31,7 @@ async function handlePOST(request: NextRequest, ctx: RouteContext<"/api/rooms/[r
     notifyRoomChanged(roomId),
     track("game_started", { sessionHash, roomId, properties: packSlug ? { pack: packSlug } : {} }),
   ]);
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, transition: "game_started" });
 }
 
 export const POST = timed("start_game", handlePOST);

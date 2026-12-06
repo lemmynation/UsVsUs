@@ -434,7 +434,7 @@ export function createGameService({ store, now, random, onRoomChanged }: GameSer
     },
 
     /** After someone leaves or is removed, the people left may all have answered already. */
-    async afterRosterChange(roomId: string): Promise<boolean> {
+    async afterRosterChange(roomId: string): Promise<boolean | "ended_early"> {
       const [game, room] = await Promise.all([store.getLatestGame(roomId), store.getRoomById(roomId)]);
       if (!game || !room || game.session.phase === "FINISHED") return false;
       const players = await store.listPlayers(roomId);
@@ -442,7 +442,7 @@ export function createGameService({ store, now, random, onRoomChanged }: GameSer
       // Down to one player mid-game: end it now (points already earned are kept).
       if (room.status === "IN_GAME" && activePlayers(players).length < MIN_PLAYERS_TO_CONTINUE) {
         const last = { ...game.session, phase: "FINISHED" as const };
-        return (await moveTo(game, room, players, last)) !== "stale";
+        return (await moveTo(game, room, players, last)) === "stale" ? false : "ended_early";
       }
       return revealIfEveryoneAnswered(game, room, players);
     },

@@ -110,10 +110,11 @@ test("sound is off by default, and turning it on sticks after a refresh", async 
 });
 
 test("the dashboard credits visits, rooms and joins to where people came from", async ({ browser, page }) => {
-  const source = `e2e-${Date.now()}`;
+  const source = "influencer";
   // A visit tagged with a campaign; this phone then creates a room (credited to the same source).
   const host = await newPlayer(browser);
-  await host.goto(`/?utm_source=${source}&utm_campaign=sprint1`);
+  await host.goto(`/?utm_source=${source}&utm_campaign=christmas_2026`);
+  await host.getByRole("button", { name: "Allow analytics" }).click();
   await expect(host.getByRole("link", { name: /Start a game/ })).toBeVisible();
   await expect
     .poll(() =>
@@ -146,6 +147,7 @@ test("joining from an invite link is credited to the invite", async ({ browser, 
   const { code } = await lobby(browser, "Circle", ["Ana"]);
   const guest = await newPlayer(browser);
   await guest.goto(`/join/${code}?utm_source=invite`);
+  await guest.getByRole("button", { name: "Allow analytics" }).click();
   await guest.getByLabel("Your nickname").fill("Ben");
   await guest.getByRole("button", { name: "Join room" }).click();
   await expect(guest).toHaveURL(/\/room\//);

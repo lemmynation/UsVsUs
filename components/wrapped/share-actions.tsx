@@ -110,9 +110,10 @@ export function ShareActions({
           setTimeout(() => setCopied(false), 2000);
         } catch {
           window.prompt(t("Copy this and send it to your friends:"), `${text} ${url}`); // clipboard blocked
+          return;
         }
       }
-      trackClient("wrapped_shared", { method: "dare" }, roomId);
+      trackClient("wrapped_shared", { method: "dare", share_method: canShareLinks ? "native" : "copy" }, roomId);
     } catch (e) {
       if (!(e instanceof DOMException && e.name === "AbortError")) setError(t("Couldn't share the link."));
     }
