@@ -114,6 +114,9 @@ function deliver(hit: Hit, id: string) {
         ad_user_data: "denied",
         ad_personalization: "denied",
       });
+      // Apply defaults before the destination initializes. The real tag can
+      // send a frame page view before processing its per-stream config.
+      w.gtag("set", { send_page_view: false });
       w.gtag("js", new Date());
       const campaign = Object.fromEntries(
         Object.entries(queue[0].params).filter(([key]) => key.startsWith("campaign_")),
