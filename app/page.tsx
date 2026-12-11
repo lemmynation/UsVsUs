@@ -12,6 +12,7 @@ import { chainReactionsEnabled } from "@/lib/env";
 import { faqItems } from "@/lib/faq";
 import { createHref, GAMES } from "@/lib/games";
 import { homeStructuredData, jsonLd } from "@/lib/seo";
+import { OCCASIONS } from "@/lib/occasions";
 import { siteOrigin } from "@/lib/site";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -90,6 +91,18 @@ export default function LandingPage() {
         {/* Mutation Machine only exists where its feature flag is on. */}
         {chaos && <GameCard game={GAMES.chaos} tilt="right" />}
       </section>
+
+      <nav aria-label="Games by occasion" className="flex flex-col items-start gap-1">
+        {OCCASIONS.map((occasion) => (
+          <Link
+            key={occasion.slug}
+            href={`/play/${occasion.slug}`}
+            className="inline-flex min-h-11 items-center underline"
+          >
+            <T text={occasion.headline} />
+          </Link>
+        ))}
+      </nav>
 
       <section aria-labelledby="faq-heading" className="flex flex-col gap-3">
         <h2 id="faq-heading" className="font-heading text-xl font-extrabold">

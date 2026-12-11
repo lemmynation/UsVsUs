@@ -17,6 +17,10 @@ async function phone(browser: Browser) {
     return route.fulfill({
       contentType: "application/javascript",
       body: `
+      const init = dataLayer.findIndex(([command]) => command === "js");
+      const manualViews = dataLayer.slice(0, init).some(([command, params]) =>
+        command === "set" && params.send_page_view === false);
+      if (!manualViews) throw Error("automatic page views enabled during initialization");
       const receive = ([command,name,params]) => {
         if (command === "event") fetch("/__mock_collect", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,params})});
       };

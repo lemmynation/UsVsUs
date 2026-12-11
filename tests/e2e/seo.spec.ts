@@ -9,6 +9,11 @@ test("search engines and AI assistants can read what the game is", async ({ page
   expect(ld["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual(["WebSite", "WebApplication", "FAQPage"]);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/$/);
 
+  const html = await (await request.get("/")).text();
+  for (const slug of ["couples", "barkada", "family", "christmas-party"]) {
+    expect(html).toContain(`href="/play/${slug}"`);
+  }
+
   // The FAQ is on the page, not only in the structured data.
   await page.getByText("Is it free?").click();
   await expect(page.getByText("Yes, the games are free to play.")).toBeVisible();
