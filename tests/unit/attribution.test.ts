@@ -129,3 +129,37 @@ describe("December 2026 tracking links", () => {
     });
   });
 });
+
+describe("series labels (Dec 2026 on)", () => {
+  it("keeps <series>_<MMDD> campaigns and <series>_<YYYYMMDD> content without listing each one", () => {
+    expect(
+      capture(
+        "/play/couples?utm_source=tiktok&utm_medium=organic_social&utm_campaign=guess_their_answer_1214&utm_content=guess_their_answer_20261214",
+      ),
+    ).toEqual({
+      source: "tiktok",
+      medium: "organic_social",
+      campaign: "guess_their_answer_1214",
+      content: "guess_their_answer_20261214",
+    });
+    expect(capture("/?utm_source=facebook&utm_campaign=Receipts_0131&utm_content=receipts_20270131")).toMatchObject({
+      campaign: "receipts_0131",
+      content: "receipts_20270131",
+    });
+    expect(capture("/?utm_campaign=host_notes_0229").campaign).toBe("host_notes_0229");
+  });
+  it("drops unknown series, impossible dates, free text and labels in the wrong field", () => {
+    for (const [campaign, content] of [
+      ["guess_my_name_1214", "guess_my_name_20261214"],
+      ["the_verdict_1332", "the_verdict_20261332"],
+      ["the_verdict_0230", "the_verdict_20270229"],
+      ["the_verdict_20261214", "the_verdict_1214"],
+      ["receipts_1214_maria", "receipts_maria_20261214"],
+      ["receipts_", "receipts_19991214"],
+    ]) {
+      const touch = capture(`/?utm_source=facebook&utm_campaign=${campaign}&utm_content=${content}`);
+      expect(touch).toEqual({ source: "facebook" });
+    }
+    expect(capture("/?utm_term=receipts_1214&utm_id=receipts_20261214")).toEqual({ source: "direct" });
+  });
+});

@@ -53,9 +53,36 @@ export const campaignValues = {
 export type CampaignField = keyof typeof campaignValues;
 export const campaignFields = Object.keys(campaignValues) as CampaignField[];
 
+// Recurring social series (Dec 2026 on). Their labels follow one rule instead of growing the lists above:
+// campaign = <series>_<MMDD>, content = <series>_<YYYYMMDD>. Only these words and a real date pass, so no free
+// text from a URL can reach analytics.
+export const campaignSeries = [
+  "guess_their_answer",
+  "the_verdict",
+  "sabotage_gallery",
+  "this_or_that",
+  "receipts",
+  "host_notes",
+] as const;
+const seriesLabel = new RegExp(`^(?:${campaignSeries.join("|")})_(20\\d{2})?(\\d{2})(\\d{2})$`);
+
+function realDate(year: number, month: number, day: number) {
+  const d = new Date(Date.UTC(year, month - 1, day));
+  return d.getUTCMonth() === month - 1 && d.getUTCDate() === day;
+}
+
+function seriesApproved(field: CampaignField, label: string) {
+  const m = seriesLabel.exec(label);
+  if (!m || (field === "campaign") === Boolean(m[1])) return false;
+  // A campaign label has no year: 2028 is a leap year, so 0229 passes.
+  return realDate(m[1] ? Number(m[1]) : 2028, Number(m[2]), Number(m[3]));
+}
+
 export function approved(field: CampaignField, value?: string | null) {
   const label = value?.trim().toLowerCase();
-  return label && (campaignValues[field] as readonly string[]).includes(label) ? label : undefined;
+  if (!label) return undefined;
+  if ((campaignValues[field] as readonly string[]).includes(label)) return label;
+  return (field === "campaign" || field === "content") && seriesApproved(field, label) ? label : undefined;
 }
 
 export function safeTouch(input?: Partial<Attribution> | null): Attribution {
