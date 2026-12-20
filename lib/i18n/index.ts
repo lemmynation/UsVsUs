@@ -23,22 +23,32 @@ type Dictionary = Record<string, string>;
 // Free questions and cards are keyed by their English text too; UI wording wins on a clash.
 // Loaded on demand, so a phone downloads only its own language.
 // shortcut: paid pack questions stay English, since shipping their keys would publish them; translate those server-side.
-const LOADERS: Record<Exclude<Language, "en">, () => Promise<Dictionary>> = {
-  fil: async () => ({ ...(await import("@/content/i18n/fil.json")).default, ...(await import("./fil")).fil }),
-  es: async () => ({ ...(await import("@/content/i18n/es.json")).default, ...(await import("./es")).es }),
-  id: async () => ({ ...(await import("@/content/i18n/id.json")).default, ...(await import("./id")).id }),
-  vi: async () => ({ ...(await import("@/content/i18n/vi.json")).default, ...(await import("./vi")).vi }),
-  ceb: async () => ({ ...(await import("@/content/i18n/ceb.json")).default, ...(await import("./ceb")).ceb }),
-  ja: async () => ({ ...(await import("@/content/i18n/ja.json")).default, ...(await import("./ja")).ja }),
-  zh: async () => ({ ...(await import("@/content/i18n/zh.json")).default, ...(await import("./zh")).zh }),
-  ko: async () => ({ ...(await import("@/content/i18n/ko.json")).default, ...(await import("./ko")).ko }),
-  th: async () => ({ ...(await import("@/content/i18n/th.json")).default, ...(await import("./th")).th }),
-  hi: async () => ({ ...(await import("@/content/i18n/hi.json")).default, ...(await import("./hi")).hi }),
-};
+// Dispatch only to static imports. A new language must also have a case here.
+async function fetchDictionary(language: Exclude<Language, "en">): Promise<Dictionary> {
+  switch (language) {
+    case "fil":
+      return { ...(await import("@/content/i18n/fil.json")).default, ...(await import("./fil")).fil };
+    case "es":
+      return { ...(await import("@/content/i18n/es.json")).default, ...(await import("./es")).es };
+    case "id":
+      return { ...(await import("@/content/i18n/id.json")).default, ...(await import("./id")).id };
+    case "vi":
+      return { ...(await import("@/content/i18n/vi.json")).default, ...(await import("./vi")).vi };
+    case "ceb":
+      return { ...(await import("@/content/i18n/ceb.json")).default, ...(await import("./ceb")).ceb };
+    case "ja":
+      return { ...(await import("@/content/i18n/ja.json")).default, ...(await import("./ja")).ja };
+    case "zh":
+      return { ...(await import("@/content/i18n/zh.json")).default, ...(await import("./zh")).zh };
+    case "ko":
+      return { ...(await import("@/content/i18n/ko.json")).default, ...(await import("./ko")).ko };
+    case "th":
+      return { ...(await import("@/content/i18n/th.json")).default, ...(await import("./th")).th };
+    case "hi":
+      return { ...(await import("@/content/i18n/hi.json")).default, ...(await import("./hi")).hi };
+  }
+}
 
-// Only declared dictionary loaders can run, including when a new caller
-// passes a value that hasn't gone through isLanguage.
-const languageLoaders = new Map(Object.entries(LOADERS));
 const loaded: Partial<Record<Language, Dictionary>> = {};
 const loading: Partial<Record<Language, Promise<Dictionary>>> = {};
 
@@ -46,9 +56,8 @@ export const isLoaded = (language: Language) => language === "en" || Object.hasO
 
 /** Fetches a language's dictionary once; translate() falls back to English until it's here. */
 export function loadLanguage(language: Language): Promise<Dictionary> {
-  const load = languageLoaders.get(language);
-  if (!load) return Promise.resolve({});
-  loading[language] ??= load().then(
+  if (language === "en" || !isLanguage(language)) return Promise.resolve({});
+  loading[language] ??= fetchDictionary(language).then(
     (dictionary) => (loaded[language] = dictionary),
     (error: unknown) => {
       delete loading[language]; // let a later switch try again (flaky network)
