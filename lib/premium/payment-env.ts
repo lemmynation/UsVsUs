@@ -1,5 +1,21 @@
 import { z } from "zod";
 
+/** This release has no path to a payment gateway. Only the isolated Playwright
+ * fixture can use the existing in-memory test provider. */
+export function allowTestCheckout(vars: Record<string, string | undefined>): boolean {
+  return (
+    vars.USVSUS_E2E === "1" &&
+    vars.ROOM_STORE === "memory" &&
+    vars.PAYMENT_PROVIDER === "fake" &&
+    !vars.VERCEL &&
+    !vars.VERCEL_ENV &&
+    !vars.PAYMONGO_SECRET_KEY &&
+    !vars.PAYMONGO_WEBHOOK_SECRET
+  );
+}
+
+// Dormant settings validation for a future, separately audited integration.
+// This is deliberately disconnected from runtime provider selection.
 const paymentSchema = z.object({
   /** "fake" = the dev/test checkout (never in production). Defaults to PayMongo when its key is set. */
   PAYMENT_PROVIDER: z.enum(["paymongo", "fake"]).optional(),

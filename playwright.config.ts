@@ -35,6 +35,7 @@ export default defineConfig({
     // In-memory rooms so E2E needs no database. Supabase-specific behaviour is covered separately.
     // Every simulated phone shares one IP, so per-IP rate limits are off for the test server only.
     env: {
+      USVSUS_E2E: "1",
       ROOM_STORE: "memory",
       NEXT_PUBLIC_GA4_MEASUREMENT_ID: "",
       NEXT_PUBLIC_GA4_DEBUG: process.env.E2E_ANALYTICS === "1" ? "true" : "false",

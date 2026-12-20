@@ -72,7 +72,11 @@ export function createPremiumService({ store, provider, now }: PremiumServiceDep
     },
 
     /** Restore on another phone with the code from "My packs". The store enforces the per-purchase phone limit. */
-    restore(code: string, sessionHash: string) {
+    async restore(code: string, sessionHash: string) {
+      // Deployed databases may still accept duplicate receipts. Authorize only
+      // the original settled purchase before invoking the locked device check.
+      const payment = await store.getPayment(code);
+      if (payment?.status !== "paid" || !findPack(payment.packSlug)) return "not_found" as const;
       return store.restoreOwnedPack(code, sessionHash, now().toISOString());
     },
 

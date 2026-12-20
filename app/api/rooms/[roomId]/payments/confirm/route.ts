@@ -3,7 +3,7 @@ import { timed } from "@/lib/timing";
 import { z } from "zod";
 import { track } from "@/lib/analytics/server";
 import { apiError, isRateLimited } from "@/lib/api";
-import { getPremiumService } from "@/lib/premium/server";
+import { getFakeProvider, getPremiumService } from "@/lib/premium/server";
 import { notifyRoomChanged } from "@/lib/realtime/server";
 import { readSessionHash } from "@/lib/session";
 
@@ -12,6 +12,7 @@ import { readSessionHash } from "@/lib/session";
  * returns from checkout, so a pack unlocks even if the provider's webhook is lost.
  */
 async function handlePOST(request: NextRequest, ctx: RouteContext<"/api/rooms/[roomId]/payments/confirm">) {
+  if (!getFakeProvider()) return apiError("premium_disabled");
   const sessionHash = await readSessionHash();
   if (isRateLimited(request, "roomAction", sessionHash)) return apiError("rate_limited");
   const { roomId } = await ctx.params;

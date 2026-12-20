@@ -3,13 +3,14 @@ import { timed } from "@/lib/timing";
 import { z } from "zod";
 import { track } from "@/lib/analytics/server";
 import { apiError, isRateLimited, isRateLimitedShared, parseBody } from "@/lib/api";
-import { checkoutReturnOrigin, getPremiumService } from "@/lib/premium/server";
+import { getFakeProvider, getPremiumService } from "@/lib/premium/server";
 import { readSessionHash } from "@/lib/session";
 
 const bodySchema = z.object({ packSlug: z.string().max(40) });
 
 /** Host-only: opens the provider's checkout for a pack. The price comes from the server's catalog. */
 async function handlePOST(request: NextRequest, ctx: RouteContext<"/api/rooms/[roomId]/checkout">) {
+  if (!getFakeProvider()) return apiError("premium_disabled");
   const sessionHash = await readSessionHash();
   if (isRateLimited(request, "roomAction", sessionHash)) return apiError("rate_limited");
   const { roomId } = await ctx.params;
@@ -22,7 +23,7 @@ async function handlePOST(request: NextRequest, ctx: RouteContext<"/api/rooms/[r
 
   const result = await getPremiumService().startCheckout(roomId, sessionHash, {
     packSlug: body.packSlug,
-    origin: checkoutReturnOrigin(request.nextUrl.origin),
+    origin: request.nextUrl.origin,
   });
   if (!result.ok) return apiError(result.error);
 
