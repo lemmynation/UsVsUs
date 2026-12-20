@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readFormValue } from "@/lib/request-body";
 import { adminToken, logInAdmin } from "@/lib/admin";
 import { isRateLimitedShared } from "@/lib/api";
 
@@ -8,12 +9,6 @@ export async function POST(request: Request) {
   const back = (query = "") => NextResponse.redirect(new URL(`/admin/metrics${query}`, request.url), 303);
   if (await isRateLimitedShared(request, "adminLogin")) return back("?login=slow");
 
-  let attempt = "";
-  try {
-    const value = (await request.formData()).get("token");
-    if (typeof value === "string") attempt = value.slice(0, 500);
-  } catch {
-    // not a form: treated as a wrong token
-  }
-  return (await logInAdmin(attempt)) ? back() : back("?login=wrong");
+  const attempt = await readFormValue(request, "token");
+  return attempt && attempt.length <= 500 && (await logInAdmin(attempt)) ? back() : back("?login=wrong");
 }

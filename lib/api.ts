@@ -1,6 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import type { z } from "zod";
+import { JSON_LIMIT, readBoundedText } from "./request-body";
 import { ROOM_ERRORS } from "@/lib/rooms/errors";
 import { createHash } from "node:crypto";
 import { clientKey, disabledForTests, rateLimit, LIMITS } from "@/lib/rate-limit";
@@ -12,9 +13,15 @@ export function apiError(code: string): NextResponse {
 }
 
 /** Parses a JSON body against a schema. Returns null on any problem. */
-export async function parseBody<T extends z.ZodType>(request: Request, schema: T): Promise<z.infer<T> | null> {
+export async function parseBody<T extends z.ZodType>(
+  request: Request,
+  schema: T,
+  limit = JSON_LIMIT,
+): Promise<z.infer<T> | null> {
   try {
-    const parsed = schema.safeParse(await request.json());
+    const text = await readBoundedText(request, "application/json", limit);
+    if (!text) return null;
+    const parsed = schema.safeParse(JSON.parse(text));
     return parsed.success ? parsed.data : null;
   } catch {
     return null;
@@ -61,8 +68,8 @@ export async function isRateLimitedShared(
   const key = createHash("sha256").update(`${bucket}|${who}`).digest("hex");
   try {
     return !(await getRoomStore().hitRateLimit(key, max, windowMs, new Date().toISOString()));
-  } catch (error) {
-    console.error("[rate-limit] shared limiter unavailable, using local count", error);
+  } catch {
+    console.error("[rate-limit] shared limiter unavailable, using local count");
     return !rateLimit(bucket, who);
   }
 }

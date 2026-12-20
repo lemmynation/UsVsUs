@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { JSON_LIMIT, readBoundedText } from "@/lib/request-body";
 import { track } from "@/lib/analytics/server";
 import { getFakeProvider, getPremiumService } from "@/lib/premium/server";
 import { notifyRoomChanged } from "@/lib/realtime/server";
@@ -11,7 +12,8 @@ import { notifyRoomChanged } from "@/lib/realtime/server";
  */
 export async function POST(request: Request) {
   if (!getFakeProvider()) return NextResponse.json({ error: "invalid_signature" }, { status: 401 });
-  const rawBody = await request.text();
+  const rawBody = await readBoundedText(request, "application/json", JSON_LIMIT);
+  if (!rawBody) return NextResponse.json({ error: "invalid_signature" }, { status: 401 });
   let result: Awaited<ReturnType<ReturnType<typeof getPremiumService>["handleWebhook"]>>;
   try {
     result = await getPremiumService().handleWebhook(rawBody, request.headers);

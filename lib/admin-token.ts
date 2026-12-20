@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 /** Shorter tokens are ignored (admin stays off): they'd be guessable. */
 export const MIN_ADMIN_TOKEN_LENGTH = 16;
@@ -14,15 +14,28 @@ function safeEqual(a: string, b: string): boolean {
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-/** The admin cookie holds this, never the token itself. Changing the token logs everyone out. */
-export function adminCookieValue(token: string): string {
-  return createHmac("sha256", token).update("uvu-admin-v1").digest("base64url");
+export const ADMIN_SESSION_SECONDS = 7 * 24 * 60 * 60;
+
+function signature(token: string, expires: number): string {
+  return createHmac("sha256", token)
+    .update("uvu-admin-v2:" + expires)
+    .digest("base64url");
+}
+
+/** Expiry is checked by the server as well as the browser. Token rotation invalidates all sessions. */
+export function adminCookieValue(token: string, now = Date.now()): string {
+  const expires = Math.floor(now / 1000) + ADMIN_SESSION_SECONDS;
+  return expires + "." + signature(token, expires);
 }
 
 export function isCorrectAdminToken(token: string, attempt: string): boolean {
-  return safeEqual(adminCookieValue(token), adminCookieValue(attempt));
+  const digest = (value: string) => createHash("sha256").update(value).digest();
+  return timingSafeEqual(digest(token), digest(attempt));
 }
 
-export function isValidAdminCookie(token: string, cookie: string | undefined): boolean {
-  return typeof cookie === "string" && safeEqual(adminCookieValue(token), cookie);
+export function isValidAdminCookie(token: string, cookie: string | undefined, now = Date.now()): boolean {
+  const parts = cookie?.match(/^(\d{10})\.([A-Za-z0-9_-]{43})$/);
+  if (!parts) return false;
+  const expires = Number(parts[1]);
+  return expires > Math.floor(now / 1000) && safeEqual(signature(token, expires), parts[2]);
 }
