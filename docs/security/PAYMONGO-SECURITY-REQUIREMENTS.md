@@ -4,7 +4,7 @@
 
 ## Existing boundaries
 
-Read the [architecture](SECURITY-ARCHITECTURE.md), [register](VULNERABILITY-REGISTER.md), [decisions](SECURITY-DECISIONS.md) and [test inventory](SECURITY-TEST-REGISTRY.md). Preserve A01-A06 and dependency controls D01-D02. Retest admin access, bounded request parsing, same-origin writes, shared recovery budgets, private caching and telemetry redaction. Keep the release-mode denial test intact.
+Read the [architecture](SECURITY-ARCHITECTURE.md), [register](VULNERABILITY-REGISTER.md), [decisions](SECURITY-DECISIONS.md) and [test inventory](SECURITY-TEST-REGISTRY.md). Preserve A01-A07 and dependency controls D01-D02. Retest admin access, bounded request parsing, same-origin writes, shared recovery budgets, private caching and telemetry redaction. Keep the release-mode denial test intact.
 
 Inspect lib/premium/service.ts, lib/premium/owned.ts, app/api/packs, the room store and migrations. Existing session-bound grants can follow a host into eligible rooms. Recovery checks an existing settled record, pack and device ceiling. Treat legacy recovery references as sensitive. A room view, browser flag, redirect or broadcast cannot authorize ownership. The fake provider is for isolated fixtures. Legacy provider files and historical setup notes carry no production approval.
 

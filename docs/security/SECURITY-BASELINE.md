@@ -1,6 +1,6 @@
 # USVSUS Security Baseline v1.0
 
-Created and last assessed **2026-12-20**. The verified application is [9a1cd49d9c75166a7c3c13281354a400c6e9afdf](https://github.com/lemmynation/UsVsUs/commit/9a1cd49d9c75166a7c3c13281354a400c6e9afdf), [production deployment record](https://api.github.com/repos/lemmynation/UsVsUs/deployments/8706520848). Vercel reported main, READY, PROMOTED and the [production domain](https://playusvsus.com/) on this SHA. This is the application snapshot preceding the Phase 2 documentation and regression-only PR. Use [release evidence](AUDIT-INDEX.md) for subsequent builds. Never infer the live SHA from a merge.
+Created and last assessed **2026-12-20**. The verified application is [9a1cd49d9c75166a7c3c13281354a400c6e9afdf](https://github.com/lemmynation/UsVsUs/commit/9a1cd49d9c75166a7c3c13281354a400c6e9afdf), [production deployment record](https://api.github.com/repos/lemmynation/UsVsUs/deployments/8706520848). Vercel reported main, READY, PROMOTED and the [production domain](https://playusvsus.com/) on this SHA. This is the incoming production snapshot. Phase 2 adds a consent fix at [f53bf6d](https://github.com/lemmynation/UsVsUs/commit/f53bf6d1706717cef7a89dd52e462388ec94d547) in [PR 58](https://github.com/lemmynation/UsVsUs/pull/58). Use [release evidence](AUDIT-INDEX.md) for subsequent builds. Never infer the live SHA from a merge.
 
 Each row uses the assessment date above. V means verified within the stated scope. P means partial. B means blocked. Test keys link to the [registry](SECURITY-TEST-REGISTRY.md). Open items are tracked by ID in the [register](VULNERABILITY-REGISTER.md).
 
@@ -16,7 +16,7 @@ Each row uses the assessment date above. V means verified within the stated scop
 | Keep broadcasts non-authoritative | lib/realtime, hooks/use-room.ts | P T2, M2. No published app tables in inspected publication. Sender authorization requires provider verification I02. |
 | Gate production source | .github/workflows/ci.yml, .github/dependabot.yml, GitHub rules | V M1, T8. Read-back enforces PR and six checks. Configuration remains mutable by repository administrators. |
 | Separate previews and production | Vercel project, vercel.json | V M3 at snapshot. Protected preview, production-only project variable scopes reviewed. Eligibility remains H01. |
-| Minimize optional tracking | lib/analytics, instrumentation.ts, analytics frame | P T9, M4. Consent and aggregate receipt tested. Traffic provenance and legal review remain open. |
+| Minimize optional tracking | lib/analytics, instrumentation.ts, analytics frame | P T9, M4. Aggregate receipt reviewed. A07 adds pre-init cookie limits and domain cleanup, tested in isolation. Traffic provenance and legal review remain open. |
 | Recover data and contain incidents | [Recovery](BACKUP-AND-RECOVERY.md), [response](INCIDENT-RESPONSE.md) | P M5. Isolated restore only. Production recovery B01 and response timing remain unproven. |
 | Prevent commercial release before review | [Payment gates](PAYMONGO-SECURITY-REQUIREMENTS.md) | B T6 verifies the freeze only. Future gateway assurance is outstanding. |
 
