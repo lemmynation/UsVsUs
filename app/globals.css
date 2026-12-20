@@ -246,6 +246,11 @@
   animation: stamp-pop 4s ease-out infinite;
 }
 
+/* The enlarged reveal stamps must not create sideways scrolling as they land. */
+main:has(.stamp-in, .stamp-in-soft) {
+  overflow-x: clip;
+}
+
 /* Reveal verdicts thud onto their card like a rubber stamp. */
 @keyframes stamp-in {
   from {

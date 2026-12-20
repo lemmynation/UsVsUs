@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { track } from "@/lib/analytics/server";
-import { sanitizeErrorText, sanitizePath } from "@/lib/analytics/sanitize";
+import { sanitizeDigest, sanitizeErrorText, sanitizePath } from "@/lib/analytics/sanitize";
 import { apiError, isRateLimited, parseBody } from "@/lib/api";
 import { readSessionHash } from "@/lib/session";
 
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
       kind: body.kind,
       message: sanitizeErrorText(body.message),
       path: sanitizePath(body.path),
-      digest: body.digest ?? null,
+      digest: sanitizeDigest(body.digest),
     },
   });
   return new NextResponse(null, { status: 204 });

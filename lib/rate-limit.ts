@@ -27,12 +27,14 @@ export const LIMITS = {
 
 /**
  * E2E runs every simulated phone from one IP, so the per-IP room-creation limit
- * trips during a full parallel suite. Tests can switch limits off — in dev, or in a
- * production build only together with the in-memory store (never used for real
- * players). A real deployment can't turn them off.
+ * trips during a full parallel suite. Only isolated, in-memory E2E runs can opt out.
  */
 export const disabledForTests =
-  process.env.RATE_LIMITS === "off" && (process.env.NODE_ENV !== "production" || process.env.ROOM_STORE === "memory");
+  process.env.RATE_LIMITS === "off" &&
+  process.env.ROOM_STORE === "memory" &&
+  process.env.USVSUS_E2E === "1" &&
+  !process.env.VERCEL &&
+  !process.env.VERCEL_ENV;
 
 export function rateLimit(bucket: keyof typeof LIMITS, key: string, now = Date.now()): boolean {
   if (disabledForTests) return true;

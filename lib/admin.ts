@@ -1,13 +1,18 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { adminCookieValue, isCorrectAdminToken, isValidAdminCookie, usableAdminToken } from "./admin-token";
+import {
+  ADMIN_SESSION_SECONDS,
+  adminCookieValue,
+  isCorrectAdminToken,
+  isValidAdminCookie,
+  usableAdminToken,
+} from "./admin-token";
 
 /**
  * The private metrics page is behind a single shared token (ADMIN_TOKEN). With no
  * token set, every admin route behaves as if it doesn't exist.
  */
 const COOKIE_NAME = "uvu_admin";
-const MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 
 export function adminToken(): string | null {
   return usableAdminToken(process.env.ADMIN_TOKEN);
@@ -43,7 +48,7 @@ export async function logInAdmin(attempt: string): Promise<boolean> {
     sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: MAX_AGE_SECONDS,
+    maxAge: ADMIN_SESSION_SECONDS,
   });
   return true;
 }

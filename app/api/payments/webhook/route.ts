@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
+import { JSON_LIMIT, readBoundedText } from "@/lib/request-body";
 import { track } from "@/lib/analytics/server";
-import { getPremiumService } from "@/lib/premium/server";
+import { getFakeProvider, getPremiumService } from "@/lib/premium/server";
 import { notifyRoomChanged } from "@/lib/realtime/server";
 
 /**
@@ -10,13 +11,15 @@ import { notifyRoomChanged } from "@/lib/realtime/server";
  * itself is trusted to unlock a pack.
  */
 export async function POST(request: Request) {
-  const rawBody = await request.text();
+  if (!getFakeProvider()) return NextResponse.json({ error: "invalid_signature" }, { status: 401 });
+  const rawBody = await readBoundedText(request, "application/json", JSON_LIMIT);
+  if (!rawBody) return NextResponse.json({ error: "invalid_signature" }, { status: 401 });
   let result: Awaited<ReturnType<ReturnType<typeof getPremiumService>["handleWebhook"]>>;
   try {
     result = await getPremiumService().handleWebhook(rawBody, request.headers);
-  } catch (error) {
+  } catch {
     // Couldn't reach the provider to verify: a 5xx makes it retry later.
-    console.error("[premium] webhook processing failed", error);
+    console.error("[premium] webhook processing failed");
     return NextResponse.json({ error: "temporarily_unavailable" }, { status: 503 });
   }
   const { outcome, payment } = result;

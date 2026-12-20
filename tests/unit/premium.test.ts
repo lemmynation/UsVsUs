@@ -230,7 +230,10 @@ describe("confirming a payment", () => {
       (await store.getPayment(first.paymentId))!.status,
       (await store.getPayment(second.paymentId))!.status,
     ];
+    const duplicate = statuses[0] === "duplicate" ? first : second;
     expect(statuses.sort()).toEqual(["duplicate", "paid"]);
+    expect(await premium.restore(duplicate.paymentId, "new-phone")).toBe("not_found");
+    expect(await premium.ownedPacks("new-phone")).toEqual([]);
     expect(await store.listEntitlements(room.id)).toEqual(["chaos-night"]);
   });
 });

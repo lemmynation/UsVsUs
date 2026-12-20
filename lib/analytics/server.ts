@@ -32,7 +32,7 @@ export async function track(
       properties: opts.properties ?? {},
       createdAt: new Date().toISOString(),
     });
-  } catch (error) {
-    console.error("[analytics] failed to record", eventName, error);
+  } catch {
+    console.error("[analytics] failed to record", eventName);
   }
 }

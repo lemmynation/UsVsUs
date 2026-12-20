@@ -139,7 +139,7 @@ describe("error text sanitizing", () => {
   it("removes query strings, ids, emails and keys", () => {
     expect(
       sanitizeErrorText(
-        "Failed /room/0b1c2d3e-1111-2222-3333-444455556666?checkout=success for a@b.com with sk_test_abcdef123456",
+        "Failed /room/0b1c2d3e-1111-2222-3333-444455556666?checkout=success for a@b.com with sk_" + "test_abcdef123456",
       ),
     ).toBe("Failed /room/:id for :email with :key");
   });

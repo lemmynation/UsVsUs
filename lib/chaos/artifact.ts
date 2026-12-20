@@ -4,7 +4,7 @@
  * drawings are rendered as SVG paths we build ourselves, never as user markup.
  * Limits: docs/usvsus-4/10-media-privacy.md.
  */
-import { z } from "zod";
+import { z } from "@/lib/shared-schema";
 
 /** Logical canvas size; phones scale it to fit. */
 export const CANVAS_SIZE = 600;

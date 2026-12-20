@@ -11,16 +11,17 @@ const bodySchema = z.object({
     .string()
     .max(60)
     .transform((s) => s.trim().toLowerCase())
-    .pipe(z.uuid()),
+    .pipe(z.uuidv4()),
 });
 
 /** Restores a bought pack on this phone with its restore code (the purchase's payment id). */
 export async function POST(request: NextRequest) {
-  const sessionHash = await getOrCreateSessionHash();
-  if (await isRateLimitedShared(request, "restorePack", sessionHash)) return apiError("rate_limited");
+  // The network budget must hold even before a browser accepts its first cookie.
+  if (await isRateLimitedShared(request, "restorePack")) return apiError("rate_limited");
   const body = await parseBody(request, bodySchema);
   if (!body) return apiError("restore_not_found");
 
+  const sessionHash = await getOrCreateSessionHash();
   const outcome = await getPremiumService().restore(body.code, sessionHash);
   if (outcome === "not_found") return apiError("restore_not_found");
   if (outcome === "limit") return apiError("restore_limit");

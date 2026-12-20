@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { readFormValue } from "@/lib/request-body";
 import { getFakeProvider } from "@/lib/premium/server";
 
 /**
@@ -11,7 +12,7 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/dev/fak
   const checkout = fake?.get(checkoutId);
   if (!fake || !checkout) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
-  const action = (await request.formData()).get("action");
+  const action = await readFormValue(request, "action");
   if (action === "pay") fake.pay(checkoutId);
   const back = action === "pay" ? checkout.successUrl : checkout.cancelUrl;
   return NextResponse.redirect(new URL(back, request.nextUrl.origin), 303);

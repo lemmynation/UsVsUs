@@ -13,9 +13,9 @@ export async function notifyRoomChanged(roomId: string): Promise<void> {
   const channel = supabase.channel(roomChannelName(roomId));
   try {
     const result = await channel.httpSend(ROOM_CHANGED_EVENT, { at: Date.now() });
-    if (!result.success) console.error("[realtime] broadcast failed", result.status, result.error);
-  } catch (error) {
-    console.error("[realtime] broadcast failed", error);
+    if (!result.success) console.error("[realtime] broadcast failed", result.status);
+  } catch {
+    console.error("[realtime] broadcast failed");
   } finally {
     await supabase.removeChannel(channel);
   }
@@ -28,9 +28,9 @@ export async function broadcastReaction(roomId: string, emoji: LiveEmoji, nonce:
   const channel = supabase.channel(roomChannelName(roomId));
   try {
     const result = await channel.httpSend(REACTION_EVENT, { e: emoji, n: nonce });
-    if (!result.success) console.error("[realtime] reaction failed", result.status, result.error);
-  } catch (error) {
-    console.error("[realtime] reaction failed", error);
+    if (!result.success) console.error("[realtime] reaction failed", result.status);
+  } catch {
+    console.error("[realtime] reaction failed");
   } finally {
     await supabase.removeChannel(channel);
   }

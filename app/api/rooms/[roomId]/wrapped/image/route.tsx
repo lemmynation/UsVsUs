@@ -9,7 +9,7 @@ import { getChaosService, getGameService, getRoomStore } from "@/lib/rooms/serve
 import { readSessionHash } from "@/lib/session";
 
 // The report is frozen, so the card never changes; it's still only for this member.
-const HEADERS = { "Cache-Control": "private, max-age=3600" };
+const HEADERS = { "Cache-Control": "private, no-store" };
 
 /** Members only: the finished game's (or Mutation Machine match's) 1080×1920 Wrapped card as a PNG. */
 export async function GET(request: NextRequest, ctx: RouteContext<"/api/rooms/[roomId]/wrapped/image">) {

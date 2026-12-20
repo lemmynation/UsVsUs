@@ -46,19 +46,17 @@ incognito window to play as a second player.
 
 ## Premium packs (PayMongo)
 
-Packs are data in `content/packs.json` (price in centavos). To try payments locally, set
-`PAYMENT_PROVIDER=fake` in `.env.local` for a test checkout, or put a PayMongo **test** secret key
-(`sk_test_…`) in `PAYMONGO_SECRET_KEY`. Live keys are refused outside production, and production needs
-`APP_URL`. Once deployed, create a PayMongo webhook for `checkout_session.payment.paid` pointing at
-`/api/payments/webhook` and set `PAYMONGO_WEBHOOK_SECRET`. Until then, payments are still confirmed when the
-host returns from checkout (or taps "Check payment").
+Checkout and gateway callbacks are disabled, including when payment credentials are present.
+Keep payment settings out of all environments. Existing grants can still be restored.
+Only the isolated Playwright suite uses the in-memory fixture. Historical launch instructions for
+payments are superseded until business verification, separate implementation and security review.
 
 ## Deploying
 
 The beta is live at **https://playusvsus.com** (Vercel + a production Supabase project, both in
 Singapore; premium off until PayMongo verification). Merging to `main` deploys it. Setup, settings and the
-checklist for each release are in [`docs/launch.md`](docs/launch.md). After a deploy, run
-`node scripts/smoke.mjs https://playusvsus.com`.
+checklist for each release are in [`docs/launch.md`](docs/launch.md). The optional `scripts/smoke.mjs`
+creates short-lived rooms and game events. Use only with authorization on the intended target.
 
 ## Metrics and data cleanup
 

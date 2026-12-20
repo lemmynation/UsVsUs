@@ -7,7 +7,7 @@ import { MyPacks } from "@/components/premium/my-packs";
 
 export const metadata: Metadata = {
   title: "My packs — Us vs. Us",
-  description: "The packs you've bought on this phone, and restoring one on a new phone.",
+  description: "See which packs this phone can use and restore access with a code.",
   robots: { index: false },
 };
 

@@ -16,6 +16,10 @@ test("landing, create, join and privacy fit the phone @layout", async ({ page })
     "/join",
     "/join/QQQQQQ",
     "/privacy",
+    "/terms",
+    "/refund",
+    "/premium",
+    "/support",
     "/teams",
     "/play/barkada",
   ]) {

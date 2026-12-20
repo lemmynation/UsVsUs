@@ -1,6 +1,6 @@
 import "server-only";
 import { track } from "./server";
-import { sanitizeErrorText, sanitizePath } from "./sanitize";
+import { sanitizeDigest, sanitizeErrorText, sanitizePath } from "./sanitize";
 
 /** Records a server error for the health dashboard. Never throws. */
 export async function recordServerError(
@@ -18,7 +18,7 @@ export async function recordServerError(
       path: sanitizePath(info.path),
       routeType: info.routeType ?? null,
       method: info.method ?? null,
-      digest,
+      digest: sanitizeDigest(digest),
     },
   });
 }

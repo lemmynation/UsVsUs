@@ -552,7 +552,7 @@ export class MemoryRoomStore implements RoomStore {
 
   async restoreOwnedPack(paymentId: string, sessionTokenHash: string, now: string): Promise<RestoreOutcome> {
     const payment = this.payments.get(paymentId);
-    if (!payment || (payment.status !== "paid" && payment.status !== "duplicate")) return "not_found";
+    if (payment?.status !== "paid") return "not_found";
     if (this.ownedPacks.get(sessionTokenHash)?.has(payment.packSlug)) return "already";
     const phones = [...this.ownedPacks.values()].filter((owned) =>
       [...owned.values()].some((o) => o.paymentId === paymentId),

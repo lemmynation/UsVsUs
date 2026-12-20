@@ -1,8 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { resolvePaymentEnv } from "@/lib/premium/payment-env";
+import { allowTestCheckout, resolvePaymentEnv } from "@/lib/premium/payment-env";
 
 const dev = { production: false, memoryStore: false };
 const prod = { production: true, memoryStore: false };
+
+describe("release payment lock", () => {
+  const fixture = { USVSUS_E2E: "1", ROOM_STORE: "memory", PAYMENT_PROVIDER: "fake" };
+  it("only permits the isolated test server", () => {
+    expect(allowTestCheckout(fixture)).toBe(true);
+    expect(allowTestCheckout({})).toBe(false);
+    expect(allowTestCheckout({ ...fixture, USVSUS_E2E: undefined })).toBe(false);
+    expect(allowTestCheckout({ ...fixture, ROOM_STORE: "supabase" })).toBe(false);
+    expect(allowTestCheckout({ ...fixture, PAYMONGO_SECRET_KEY: "configured" })).toBe(false);
+    expect(allowTestCheckout({ ...fixture, PAYMENT_PROVIDER: "paymongo" })).toBe(false);
+  });
+  it.each(["production", "preview", "development"])("refuses any hosted fixture in %s", (VERCEL_ENV) => {
+    expect(allowTestCheckout({ ...fixture, VERCEL_ENV })).toBe(false);
+  });
+});
 
 describe("resolvePaymentEnv", () => {
   it("hides premium when nothing is configured", () => {
@@ -33,7 +48,9 @@ describe("resolvePaymentEnv", () => {
 
   it("refuses a test key on the live site, so test payments can't unlock real packs", () => {
     const vars = { PAYMONGO_SECRET_KEY: "sk_test_abc", APP_URL: "https://usvsus.app" };
-    expect(() => resolvePaymentEnv({ ...vars, VERCEL_ENV: "production" }, prod)).toThrow(/not allowed on the live site/);
+    expect(() => resolvePaymentEnv({ ...vars, VERCEL_ENV: "production" }, prod)).toThrow(
+      /not allowed on the live site/,
+    );
     expect(resolvePaymentEnv({ ...vars, VERCEL_ENV: "preview" }, prod)).toMatchObject({ live: false });
   });
 

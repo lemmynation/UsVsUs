@@ -261,7 +261,7 @@ const CHAOS_ROOM_COLUMNS = `${ROOM_COLUMNS}, experience`;
 const PLAYER_COLUMNS = "id, room_id, nickname, session_token_hash, is_host, status, joined_at, last_seen_at";
 
 function check(error: { message: string } | null, op: string) {
-  if (error) throw new Error(`Supabase ${op} failed: ${error.message}`);
+  if (error) throw new Error(`Supabase ${op} failed`);
 }
 
 export class SupabaseRoomStore implements RoomStore {

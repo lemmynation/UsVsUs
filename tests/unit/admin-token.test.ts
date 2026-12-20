@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { adminCookieValue, isCorrectAdminToken, isValidAdminCookie, usableAdminToken } from "@/lib/admin-token";
+import {
+  ADMIN_SESSION_SECONDS,
+  adminCookieValue,
+  isCorrectAdminToken,
+  isValidAdminCookie,
+  usableAdminToken,
+} from "@/lib/admin-token";
 
 const TOKEN = "correct-horse-battery-staple";
 
@@ -15,6 +21,16 @@ describe("admin token", () => {
     expect(isCorrectAdminToken(TOKEN, TOKEN)).toBe(true);
     expect(isCorrectAdminToken(TOKEN, `${TOKEN} `)).toBe(false);
     expect(isCorrectAdminToken(TOKEN, "")).toBe(false);
+  });
+
+  it("rejects changed deadlines and enforces expiry even when a cookie is retained", () => {
+    const issued = Date.UTC(2026, 0, 1);
+    const cookie = adminCookieValue(TOKEN, issued);
+    const expires = issued + ADMIN_SESSION_SECONDS * 1000;
+    expect(isValidAdminCookie(TOKEN, cookie, expires - 1)).toBe(true);
+    expect(isValidAdminCookie(TOKEN, cookie, expires)).toBe(false);
+    expect(isValidAdminCookie(TOKEN, cookie.replace(/^\d+/, "2999999999"), issued)).toBe(false);
+    expect(isValidAdminCookie(TOKEN, cookie.split(".")[1], issued)).toBe(false);
   });
 
   it("puts a derived value in the cookie, not the token, and checks it", () => {
