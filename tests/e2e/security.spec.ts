@@ -45,6 +45,12 @@ test("invalid envelopes are rejected before room or analytics writes", async ({ 
 });
 
 test("desktop shows player text literally and does not trust local pack flags", async ({ page }) => {
+  const violations: string[] = [];
+  await page.exposeFunction("reportPolicyViolation", (directive: string) => violations.push(directive));
+  await page.addInitScript(() => {
+    const report = (window as Window & { reportPolicyViolation?: (directive: string) => void }).reportPolicyViolation;
+    document.addEventListener("securitypolicyviolation", (event) => report?.(event.effectiveDirective));
+  });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/create?mode=couple");
   await page.evaluate(() => localStorage.setItem("premium", "true"));
@@ -63,6 +69,7 @@ test("desktop shows player text literally and does not trust local pack flags", 
   if (process.env.CI) expect(session?.secure).toBe(true);
   const view = await page.request.get("/api/rooms/" + page.url().split("/room/")[1]);
   expect(view.status()).toBe(200);
+  expect(violations).toEqual([]);
   expect(await view.text()).not.toMatch(/sessionTokenHash|paymentId|checkoutId|restoreCode/i);
 });
 

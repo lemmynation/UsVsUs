@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/shared-schema";
 import { MODES, type Mode } from "@/types/room";
 import packsJson from "@/content/packs.json";
 
