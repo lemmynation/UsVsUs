@@ -11,13 +11,14 @@ function cookie(name: string) {
     .find((c) => c.startsWith(name + "="))
     ?.slice(name.length + 1);
 }
-function write(name: string, value: string, seconds: number) {
+function write(name: string, value: string, seconds: number, domain?: string) {
   document.cookie =
     name +
     "=" +
     value +
     "; Path=/; SameSite=Lax; Max-Age=" +
     seconds +
+    (domain ? "; Domain=" + domain : "") +
     (location.protocol === "https:" ? "; Secure" : "");
 }
 export function preference(): "allow" | "decline" | "unset" | "blocked" {
@@ -33,17 +34,21 @@ export function preference(): "allow" | "decline" | "unset" | "blocked" {
     return "blocked";
   }
 }
+/** Older versions of the tag used domain cookies with a longer lifetime.
+ * Remove those before starting the host-only tag, even for returning opt-ins. */
+export function clearGoogleCookies(scope: "legacy" | "all") {
+  for (const cookie of document.cookie.split("; ")) {
+    const name = cookie.split("=")[0];
+    if (!/^_ga(?:_[A-Za-z0-9_-]+)?$/.test(name)) continue;
+    if (scope === "all") write(name, "", 0);
+    if (location.hostname === "playusvsus.com") write(name, "", 0, location.hostname);
+  }
+}
 export function clearMeasurement() {
   try {
-    for (const name of [
-      ATTRIBUTION_COOKIE,
-      SESSION_SOURCE,
-      ...document.cookie
-        .split("; ")
-        .map((c) => c.split("=")[0])
-        .filter((n) => /^_ga(?:_|$)/.test(n)),
-    ])
-      write(name, "", 0);
+    write(ATTRIBUTION_COOKIE, "", 0);
+    write(SESSION_SOURCE, "", 0);
+    clearGoogleCookies("all");
     for (const key of Object.keys(sessionStorage)) if (key.startsWith("uvu:measure:")) sessionStorage.removeItem(key);
   } catch {
     /* storage restrictions also prevent collection */

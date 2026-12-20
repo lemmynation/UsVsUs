@@ -21,6 +21,11 @@ async function phone(browser: Browser) {
       const manualViews = dataLayer.slice(0, init).some(([command, params]) =>
         command === "set" && params.send_page_view === false);
       if (!manualViews) throw Error("automatic page views enabled during initialization");
+      const bounded = dataLayer.slice(0, init).some(([command, params]) =>
+        command === "set" && params.cookie_domain === "none" && params.cookie_expires === 180 * 86400);
+      if (!bounded) throw Error("cookie defaults missing before initialization");
+      document.cookie = "_ga=mock; Path=/";
+      document.cookie = "_ga_TEST=mock; Path=/";
       const receive = ([command,name,params]) => {
         if (command === "event") fetch("/__mock_collect", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,params})});
       };
@@ -175,10 +180,14 @@ test("denial, withdrawal, blocked storage and browser signals suppress optional 
     if (signal === "decline") {
       await allow(p.page);
       await expect.poll(() => p.count("page_view")).toBe(1);
+      const googleCookies = async () =>
+        (await p.page.context().cookies()).filter((c) => c.name === "_ga" || c.name === "_ga_TEST");
+      expect(await googleCookies()).toHaveLength(2);
       await p.page.getByRole("button", { name: "Decline analytics" }).click();
       await expect(p.page.locator('iframe[title="Optional analytics"]')).toHaveCount(0);
       await p.page.goto(campaign);
       expect(p.scripts).toHaveLength(1);
+      expect(await googleCookies()).toHaveLength(0);
       expect((await p.page.context().cookies()).some((c) => c.name === "uvu_src" || c.name === "uvu_session_src")).toBe(
         false,
       );
