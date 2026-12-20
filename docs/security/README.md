@@ -1,6 +1,6 @@
 # USVSUS security knowledge base
 
-**Baseline v1.0 | 20 December 2026 | Free game**
+**Baseline v1.1 | 21 December 2026 PHT | Free game**
 
 This is the authoritative public engineering reference. It supersedes earlier launch notes, product plans and historical audit summaries. Read [AGENTS.md](../../AGENTS.md) first. Use [private reporting](../../SECURITY.md) for incidents. Keep operational evidence, provider exports, personal data, secrets and reproduction records outside Git, deployment inputs and static assets.
 

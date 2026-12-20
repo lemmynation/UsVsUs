@@ -1,4 +1,10 @@
-# USVSUS Security Baseline v1.0
+# USVSUS Security Baseline v1.1
+
+## v1.1 recovery delta | 2026-12-21 PHT
+
+On application revision a5ea6f9, [PR 59](https://github.com/lemmynation/UsVsUs/pull/59) adds owner-operated recovery tools (ab677d7). M5 verified a real encrypted snapshot and isolated restore in 1.805 seconds. Daily target 24 hours of potential loss. Off-device recovery and full-service timing remain unverified. The v1.0 observations below retain their original dates.
+
+## Historical v1.0 snapshot
 
 Created and last assessed **2026-12-20**. The verified application is [9a1cd49d9c75166a7c3c13281354a400c6e9afdf](https://github.com/lemmynation/UsVsUs/commit/9a1cd49d9c75166a7c3c13281354a400c6e9afdf), [production deployment record](https://api.github.com/repos/lemmynation/UsVsUs/deployments/8706520848). Vercel reported main, READY, PROMOTED and the [production domain](https://playusvsus.com/) on this SHA. This is the incoming production snapshot. Phase 2 adds a consent fix at [f53bf6d](https://github.com/lemmynation/UsVsUs/commit/f53bf6d1706717cef7a89dd52e462388ec94d547) in [PR 58](https://github.com/lemmynation/UsVsUs/pull/58). Use [release evidence](AUDIT-INDEX.md) for subsequent builds. Never infer the live SHA from a merge.
 
