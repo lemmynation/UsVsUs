@@ -105,6 +105,10 @@ describe("translations", () => {
     },
   );
 
+  it("uses the Filipino UI wording when a question option has the same key", () => {
+    expect(translate("fil", "Romance")).toBe("Romansa");
+  });
+
   it("finds a question again after the server filled in the name", () => {
     const t = (text: string) => translate("fil", text);
     expect(translatePrompt("Ana's travel style?", ["Ben", "Ana"], t)).toBe("Estilo ni Ana sa pagbiyahe?");
