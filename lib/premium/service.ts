@@ -154,8 +154,8 @@ export function createPremiumService({ store, provider, now }: PremiumServiceDep
         });
         await store.attachCheckout(payment.id, checkout.checkoutId, checkout.checkoutUrl);
         return ok({ checkoutUrl: checkout.checkoutUrl, paymentId: payment.id, reused: false });
-      } catch (error) {
-        console.error("[premium] createCheckout failed", error);
+      } catch {
+        console.error("[premium] createCheckout failed");
         return fail("checkout_failed");
       }
     },

@@ -72,8 +72,8 @@ export async function chaosWrappedFor(
   });
   try {
     return await store.saveChaosWrapped(match.id, report);
-  } catch (error) {
-    console.error("[chaos] couldn't save Group Wrapped", error);
+  } catch {
+    console.error("[chaos] couldn't save Group Wrapped");
     return report;
   }
 }

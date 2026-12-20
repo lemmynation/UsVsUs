@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { CONSENT_COOKIE } from "@/lib/analytics/preferences";
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { clientProperties } from "@/lib/analytics/client-properties";
 import { CLIENT_EVENTS } from "@/lib/analytics/events";
 import { track } from "@/lib/analytics/server";
 import { apiError, isRateLimited, parseBody } from "@/lib/api";
@@ -10,7 +11,7 @@ import { readSessionHash } from "@/lib/session";
 const bodySchema = z.object({
   name: z.enum(CLIENT_EVENTS),
   roomId: z.uuid().nullish(),
-  properties: z.record(z.string().max(40), z.union([z.string().max(100), z.number(), z.boolean()])).optional(),
+  properties: z.unknown().optional(),
 });
 
 export async function POST(request: Request) {
@@ -26,6 +27,8 @@ export async function POST(request: Request) {
       request.headers.get("dnt") === "1")
   )
     return new NextResponse(null, { status: 204 });
-  await track(body.name, { sessionHash, roomId: body.roomId, properties: body.properties });
+  const properties = clientProperties(body.name, body.properties);
+  if (!properties) return apiError("invalid_input");
+  await track(body.name, { sessionHash, roomId: body.roomId, properties });
   return new NextResponse(null, { status: 204 });
 }
