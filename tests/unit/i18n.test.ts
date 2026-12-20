@@ -6,7 +6,7 @@ import { CATEGORY_META } from "@/lib/game/presentation";
 import { ROASTS, translateRoast } from "@/lib/game/wrapped";
 import { faqItems } from "@/lib/faq";
 import { GAMES, HOME_DEMO } from "@/lib/games";
-import { LANGUAGES, loadLanguage, translate, translatePrompt } from "@/lib/i18n";
+import { isLanguage, isLoaded, LANGUAGES, loadLanguage, translate, translatePrompt, type Language } from "@/lib/i18n";
 import { OCCASIONS } from "@/lib/occasions";
 import { PACKS } from "@/lib/premium/catalog";
 import { ROOM_ERRORS, errorMessage } from "@/lib/rooms/errors";
@@ -104,6 +104,15 @@ describe("translations", () => {
       expect(Object.keys(content).filter((key) => merged[key] !== content[key] && !fine.includes(key))).toEqual([]);
     },
   );
+
+  it("keeps unsupported language keys out of the loader and its cache", async () => {
+    for (const key of ["unknown", "en-PH", "FIL", ...Object.getOwnPropertyNames(Object.prototype)]) {
+      expect(isLanguage(key)).toBe(false);
+      // Check the loader's own boundary even if a caller skips the language check.
+      expect(await loadLanguage(key as Language)).toEqual({});
+      expect(isLoaded(key as Language)).toBe(false);
+    }
+  });
 
   it("uses the Filipino UI wording when a question option has the same key", () => {
     expect(translate("fil", "Romance")).toBe("Romansa");

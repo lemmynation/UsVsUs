@@ -36,15 +36,19 @@ const LOADERS: Record<Exclude<Language, "en">, () => Promise<Dictionary>> = {
   hi: async () => ({ ...(await import("@/content/i18n/hi.json")).default, ...(await import("./hi")).hi }),
 };
 
+// Only declared dictionary loaders can run, including when a new caller
+// passes a value that hasn't gone through isLanguage.
+const languageLoaders = new Map(Object.entries(LOADERS));
 const loaded: Partial<Record<Language, Dictionary>> = {};
 const loading: Partial<Record<Language, Promise<Dictionary>>> = {};
 
-export const isLoaded = (language: Language) => language === "en" || language in loaded;
+export const isLoaded = (language: Language) => language === "en" || Object.hasOwn(loaded, language);
 
 /** Fetches a language's dictionary once; translate() falls back to English until it's here. */
 export function loadLanguage(language: Language): Promise<Dictionary> {
-  if (language === "en") return Promise.resolve({});
-  loading[language] ??= LOADERS[language]().then(
+  const load = languageLoaders.get(language);
+  if (!load) return Promise.resolve({});
+  loading[language] ??= load().then(
     (dictionary) => (loaded[language] = dictionary),
     (error: unknown) => {
       delete loading[language]; // let a later switch try again (flaky network)
