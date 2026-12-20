@@ -49,6 +49,7 @@ test("Circle Chaos with 3: one player plays entirely by keyboard ('Describe inst
   const card = await host.request.get(`/api/rooms/${roomId}/wrapped/image`);
   expect(card.status()).toBe(200);
   expect(card.headers()["content-type"]).toBe("image/png");
+  expect(card.headers()["cache-control"]).toContain("no-store");
   await expect(host.getByRole("link", { name: "Save image" })).toBeVisible();
   await expect(host.getByRole("link", { name: "New room" })).toHaveAttribute("href", /game=chaos/);
   const rate = phones[1].getByRole("group", { name: "How was the game?" });

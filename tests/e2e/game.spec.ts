@@ -173,6 +173,7 @@ async function expectShareCard(page: Page) {
   const res = await page.request.get(href);
   expect(res.status()).toBe(200);
   expect(res.headers()["content-type"]).toBe("image/png");
+  expect(res.headers()["cache-control"]).toContain("no-store");
   const png = await res.body();
   // PNG IHDR: width and height are big-endian at bytes 16 and 20.
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, 1920]);
