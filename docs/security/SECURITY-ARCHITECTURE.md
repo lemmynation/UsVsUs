@@ -1,0 +1,11 @@
+# Trust boundaries
+
+1. **Browser to Next.js.** Invite links identify a destination. The server resolves the HTTP-only guest cookie to a hashed session. A room ID, nickname, display code, local pack flag or host claim cannot independently authorize a write. Validate method, browser origin, size, schema, rate budget, membership, role and current phase as appropriate. Authorize admin, cron and paired displays independently.
+2. **Game service to store.** Route handlers use server-only access. Enforce phase transitions and scoring on the server, constrain concurrent writes and return per-viewer projections. Members see only allowed answers for that phase. A display gets a separate public projection. Keep drawn media and private submissions out of room broadcasts, analytics, share cards and logs.
+3. **Store to database.** The privileged server path can bypass row policies. Keep its key outside client bundles and previews. Review SQL permissions, default grants, function ownership, search paths, RLS, publications and API exposure independently. Exercise both memory and database implementations after store changes.
+4. **Realtime to browser.** Refresh hints and constrained reactions can affect presentation. Refetch authoritative state through handlers on refresh, reconnect and visibility change. Treat all channel inputs as untrusted, even after private channels are introduced. Polling is a fallback.
+5. **Recovery.** Validate and throttle restoration before issuing new state. Recheck settled purchase, known pack, device ceiling and owning session in the service and store. Protect recovery values as bearer secrets. Future refunds require atomic revocation across devices and rooms.
+6. **Telemetry and providers.** Separate necessary first-party operations from optional measurement. Use approved event names and bounded properties. Keep identifiers out of paths sent externally. Review browser headers, consent, frame isolation and actual provider receipt together.
+7. **Git to deployment.** Protected PR, isolated CI and preview precede main. Verify the provider target, domain and immutable revision after promotion. Repository rules cannot govern direct cloud administration.
+
+See [decisions](SECURITY-DECISIONS.md) and [tests](SECURITY-TEST-REGISTRY.md).

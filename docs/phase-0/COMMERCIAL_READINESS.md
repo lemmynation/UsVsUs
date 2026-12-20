@@ -1,3 +1,5 @@
+> Historical planning only. The [security baseline](../security/README.md) supersedes operational and payment instructions here. Keep payments, advertising and premium sales off.
+
 # Phase 0: commercial readiness audit and roadmap
 
 Date: 2026-12-02 · Branch: `main` at `f2df703` · Nothing was changed, deployed or merged for this audit.

@@ -1,3 +1,5 @@
+> Historical planning only. The [security baseline](../security/README.md) supersedes operational and payment instructions here. Keep payments, advertising and premium sales off.
+
 # B. Payment and entitlement security
 
 Audit date: 2026-12-02. Premium is **off** in production (no PayMongo key set), so nothing here has been

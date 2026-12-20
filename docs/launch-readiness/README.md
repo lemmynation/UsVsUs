@@ -1,3 +1,5 @@
+> Historical planning only. The [security baseline](../security/README.md) supersedes operational and payment instructions here. Keep payments, advertising and premium sales off.
+
 # Us vs. Us — Final commercial launch readiness: owner report
 
 Date: **2 December 2026** · Base: `main` at `27e21bf` · Prepared for: the owner.
