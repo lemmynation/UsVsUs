@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy"
-      intro="Short version: no accounts, no real names needed, and game data is deleted after a while."
+      intro="You can play without an account or a real name. XWATERLEMON SOFTWARE DEVELOPMENT SERVICE operates Us vs. Us."
       other={{ href: "/terms", label: "Terms of Use" }}
     >
       <Section title="What we keep">
@@ -32,8 +32,8 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>A random cookie</strong> that keeps you in your room if you refresh and lets this phone keep the
-            packs it bought. It lasts about a year and renews while you play. We store only a scrambled (hashed) version
-            of it, never anything that identifies you.
+            packs it has access to. The cookie lasts up to 400 days and renews while you play. We store a hash of it,
+            which can link games played on this browser.
           </li>
           <li>
             <strong>A TV or laptop you connect as a Party Screen</strong> gets its own random cookie (hashed the same
@@ -44,8 +44,9 @@ export default function PrivacyPage() {
             <strong>Which questions your browser has seen</strong>, so your group doesn&apos;t get repeats.
           </li>
           <li>
-            <strong>Anonymous usage events</strong> like &quot;a room was created&quot; or &quot;a game finished&quot;,
-            plus error reports with personal details stripped out. These never include nicknames or answers.
+            <strong>Usage events linked to a random identifier</strong> like &quot;a room was created&quot; or &quot;a
+            game finished&quot;, and technical error reports. We filter common identifiers from error text and use these
+            records to keep the game working.
           </li>
           <li>
             <strong>Where your visit came from</strong>: with your permission, public campaign labels and broad referral
@@ -53,9 +54,8 @@ export default function PrivacyPage() {
             session source for 30 minutes of inactivity.
           </li>
           <li>
-            <strong>On your phone only</strong>: the nickname you used last (so you don&apos;t retype it), your
-            language, unsent Mutation Machine drawings, whether you&apos;ve already sent feedback, and whether game
-            sounds are on. These stay in your browser and are never sent to us.
+            <strong>Browser storage</strong> keeps your last nickname, language, draft drawings, feedback status and
+            sound preferences. When you submit a nickname or drawing, we send it to the game server.
           </li>
           <li>
             <strong>Feedback you choose to give</strong> after a game: a rating and, if you write one, a comment. We
@@ -70,11 +70,9 @@ export default function PrivacyPage() {
 
       <Section title="Payments">
         <p>
-          Premium packs are paid through PayMongo on their own checkout page. Card and e-wallet details go to them,
-          never to us. We keep a record of the purchase (amount, pack, date) for refunds and accounting, and note that
-          your phone (its scrambled cookie) owns the pack, so it unlocks in every room you host from that phone.
-          Clearing your browser data or switching phones forgets that, unless you use the restore code from My packs.
-          That code is a random number linked only to the purchase, not to you.
+          The game is free. Checkout is disabled and we do not collect payment details. If you have a pack, we use the
+          pack record and your browser cookie to restore access. Keep your restore code private. Anyone with the code
+          can use it on another phone up to the device limit.
         </p>
       </Section>
 
@@ -82,21 +80,19 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-2 pl-5">
           <li>
             Rooms, nicknames, answers, drawings, scores and Wrapped recaps: deleted {RETENTION_DAYS.rooms} days after
-            the room expires. Rooms expire within a day of being made.
+            the room expires. The usual room lifetime is a day. A game in progress can get six extra hours.
           </li>
           <li>Question history: {RETENTION_DAYS.questionHistory} days.</li>
-          <li>
-            Anonymous usage events, error reports and feedback: about {Math.round(RETENTION_DAYS.events / 30)} months.
-          </li>
-          <li>
-            Purchase records and which phone owns a pack: kept, so your packs keep working. The record isn&apos;t linked
-            to your nickname.
-          </li>
+          <li>Usage events, error reports and feedback: about {Math.round(RETENTION_DAYS.events / 30)} months.</li>
+          <li>Pack ownership records are kept so your packs keep working.</li>
         </ul>
       </Section>
 
       <Section title="What we don't do">
-        <p>No ads, no selling data, no tracking you across other sites. Shared Wrapped cards show nicknames only.</p>
+        <p>
+          No ads, no selling data, no tracking you across other sites. Wrapped cards may include nicknames and game
+          results. Share them only with permission.
+        </p>
       </Section>
 
       <Section title="Cookies">
@@ -106,7 +102,7 @@ export default function PrivacyPage() {
             play.
           </li>
           <li>
-            <strong>uvu_src</strong>: where your visit came from. 30 days.
+            <strong>uvu_src</strong> remembers your first visit source for 30 days if you allow analytics.
           </li>
           <li>
             <strong>uvu_display</strong>: only on a TV or laptop used as a Party Screen.
@@ -124,13 +120,12 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-2 pl-5">
           <li>Vercel hosts the website (server in Singapore) and sees technical details like your network address.</li>
           <li>
-            With your permission, Google Analytics receives anonymous browser identifiers, public page categories,
+            With your permission, Google Analytics receives pseudonymous browser identifiers, public page categories,
             campaign labels and gameplay milestones. Vercel Web Analytics counts page visits and Vercel Speed Insights
             measures page performance, both without cookies. Providers receive network information when your browser
             connects. We disable Google advertising features.
           </li>
           <li>Supabase hosts the database, in Singapore.</li>
-          <li>PayMongo handles payments, only if you buy a pack.</li>
         </ul>
         <p>
           So your data may be processed outside your country. They process it to run the service; we don&apos;t sell it

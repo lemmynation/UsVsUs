@@ -4,7 +4,7 @@ import { ContactEmail, LegalPage, Section } from "@/components/legal/legal-page"
 
 export const metadata: Metadata = {
   title: "Terms of Use — Us vs. Us",
-  description: "The rules for playing Us vs. Us and buying packs.",
+  description: "The rules for playing Us vs. Us and sharing game content.",
   alternates: { canonical: "/terms" },
 };
 
@@ -12,13 +12,12 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Use"
-      intro="Short version: be kind, play with people who want to play, and packs aren't refundable unless the law says so. By playing you agree to these terms."
+      intro="Be kind and play with people who want to play. By playing you agree to these terms."
       other={{ href: "/privacy", label: "Privacy" }}
     >
       <Section title="Who can play">
         <p>
-          You need to be at least 13. If you&apos;re under 18, you need a parent or guardian&apos;s permission to play,
-          and especially before paying for anything.
+          You need to be at least 13. If you&apos;re under 18, you need a parent or guardian&apos;s permission to play.
         </p>
       </Section>
 
@@ -54,28 +53,24 @@ export default function TermsPage() {
       </Section>
 
       <Section title="Premium packs">
-        <ul className="list-disc space-y-2 pl-5">
-          <li>A pack is a one-time purchase. The price is shown in Philippine pesos before you pay.</li>
-          <li>Payment happens on PayMongo&apos;s checkout page, under their terms too.</li>
-          <li>
-            A pack unlocks for everyone in the room, and follows the buying phone to other rooms it hosts. There are no
-            accounts:{" "}
-            <Link href="/packs" className="text-primary font-medium underline underline-offset-4">
-              My packs
-            </Link>{" "}
-            shows a restore code that brings the pack back on up to 3 phones. Keep it private. Without the code,
-            clearing your browser data or switching phones loses the pack.
-          </li>
-          <li>
-            <strong>No refunds</strong>, except where the law requires one, and these cases: if you paid for a pack the
-            room already had, or were charged twice, we refund the extra payment.
-          </li>
-          <li>
-            Paid and the pack didn&apos;t unlock, or lost your restore code? Email <ContactEmail /> with the room code
-            and the date and method you paid. We&apos;ll unlock it, or refund the payment where we can&apos;t. Refunds
-            go back through PayMongo to the way you paid.
-          </li>
-        </ul>
+        <p>
+          Us vs. Us is free to play. We are not selling{" "}
+          <Link href="/premium" className="font-medium underline">
+            premium packs
+          </Link>
+          . Expressing interest does not place an order. If you already have access, keep the restore code in{" "}
+          <Link href="/packs" className="font-medium underline">
+            My packs
+          </Link>{" "}
+          private. You can use a code on up to three phones in total.
+        </p>
+        <p>
+          If you see an unexpected charge, see{" "}
+          <Link href="/refund" className="font-medium underline">
+            refunds and payment questions
+          </Link>
+          . Nothing here limits your legal rights.
+        </p>
       </Section>
 
       <Section title="The service">
@@ -96,7 +91,11 @@ export default function TermsPage() {
 
       <Section title="Contact">
         <p>
-          Questions or reports: <ContactEmail />. How we handle data is in the{" "}
+          For help, visit{" "}
+          <Link href="/support" className="font-medium underline">
+            Support
+          </Link>{" "}
+          or email <ContactEmail />. How we handle data is in the{" "}
           <Link href="/privacy" className="text-primary font-medium underline underline-offset-4">
             Privacy notice
           </Link>

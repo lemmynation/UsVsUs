@@ -5,7 +5,7 @@ import { PageShell } from "@/components/layout/page-shell";
 /** Published on the legal pages for questions and data requests. */
 export const CONTACT_EMAIL = "playusvsus@gmail.com";
 /** Change whenever the Terms or the Privacy notice change. */
-const LAST_UPDATED = "6 December 2026";
+const LAST_UPDATED = "20 December 2026";
 
 const LINK = "text-primary inline-flex min-h-11 items-center font-medium underline underline-offset-4";
 
@@ -18,7 +18,7 @@ export function LegalPage({
 }: {
   title: string;
   intro: string;
-  other: { href: "/terms" | "/privacy"; label: string };
+  other: { href: "/terms" | "/privacy" | "/support" | "/refund" | "/premium"; label: string };
   children: React.ReactNode;
 }) {
   return (
