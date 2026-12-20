@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:security": "playwright test --config=playwright.security.config.ts",
     "check": "npm run lint && npm run typecheck && npm run test",
     "db:seed-sql": "node scripts/generate-question-seed.mjs"
   },

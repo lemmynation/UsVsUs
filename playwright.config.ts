@@ -30,7 +30,9 @@ export default defineConfig({
   webServer: {
     // CI tests a production build: every route is compiled up front (dev compiles on first
     // use, which starved CI's small runners) and it's what real players get. Local runs use dev.
-    command: process.env.CI ? `npx next build && npx next start --port ${PORT}` : `npx next dev --port ${PORT}`,
+    command: process.env.CI
+      ? `npx next build && npx next start --hostname localhost --port ${PORT}`
+      : `npx next dev --hostname localhost --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     // In-memory rooms so E2E needs no database. Supabase-specific behaviour is covered separately.
     // Every simulated phone shares one IP, so per-IP rate limits are off for the test server only.
@@ -50,7 +52,7 @@ export default defineConfig({
       // Party Screen (TV) rides on Chain Reactions; E2E_PARTY_SCREEN=off hides it.
       PARTY_SCREEN: process.env.E2E_PARTY_SCREEN ?? "on",
     },
-    reuseExistingServer: !process.env.CI && process.env.E2E_ANALYTICS !== "1",
+    reuseExistingServer: false,
     timeout: 300_000, // includes the build on CI
   },
 });

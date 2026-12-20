@@ -90,7 +90,9 @@ test("@layout Terms and Privacy are linked from home and readable on a phone", a
   await page.getByRole("link", { name: "Terms" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Terms of Use" })).toBeVisible();
   await expect(page.getByText(/at least 13/)).toBeVisible();
-  await expect(page.getByText("No refunds", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Us vs. Us is free to play/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "refunds and payment questions" })).toHaveAttribute("href", "/refund");
+  await expect(page.getByText(/Nothing here limits your legal rights/)).toBeVisible();
   await expectPhoneFriendly(page);
   await expectAccessible(page);
 

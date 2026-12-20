@@ -55,8 +55,8 @@ payments are superseded until business verification, separate implementation and
 
 The beta is live at **https://playusvsus.com** (Vercel + a production Supabase project, both in
 Singapore; premium off until PayMongo verification). Merging to `main` deploys it. Setup, settings and the
-checklist for each release are in [`docs/launch.md`](docs/launch.md). After a deploy, run
-`node scripts/smoke.mjs https://playusvsus.com`.
+checklist for each release are in [`docs/launch.md`](docs/launch.md). The optional `scripts/smoke.mjs`
+creates short-lived rooms and game events. Use only with authorization on the intended target.
 
 ## Metrics and data cleanup
 

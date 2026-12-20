@@ -1,8 +1,7 @@
 # Beta launch and operations
 
 The beta runs on **Vercel (Hobby, free)** with a **separate production Supabase project**, both in
-**Singapore** (closest to players in the Philippines). Premium stays **off** until PayMongo verifies the
-account.
+**Singapore** (closest to players in the Philippines). Premium stays **off** pending business verification, separate implementation and security review.
 
 ## Where things are
 
@@ -139,14 +138,9 @@ The Party Screen (a TV or laptop showing a Mutation Machine game, UsVsUs 4.2 Spr
 3. Check it: open `/party` on a laptop, create a Mutation Machine room on a phone, Lobby → **Connect a TV**,
    type the code. To turn it off again, remove the variable and redeploy (connected TVs just stop updating).
 
-## Later: turning premium on 🧑
+## Payment release prerequisites
 
-1. Get the PayMongo account verified for live payments.
-2. Upgrade Vercel to **Pro** (Hobby is for non-commercial use only).
-3. In Vercel, add `PAYMONGO_SECRET_KEY` (`sk_live_…`, Sensitive, Production only) and `APP_URL`
-   (`https://playusvsus.com`, already set).
-4. In PayMongo → Developers → Webhooks, add `<site>/api/payments/webhook` for
-   `checkout_session.payment.paid`, then add its secret as `PAYMONGO_WEBHOOK_SECRET`.
-5. Redeploy. The pack picker appears in Circle (Chaos Night) and Couple (Date Night Deep Dive) lobbies on its own.
-   A pack belongs to the phone that bought it and unlocks in every room that phone hosts. If a payment setting is wrong, premium
-   stays hidden (the game keeps working) and the reason is in Vercel's logs.
+This release has no active gateway. Environment settings cannot enable it. Keep checkout credentials
+out of runtime and CI. Before any commercial launch, confirm hosting eligibility and get owner approval
+for costs. Require verified business status, a separate payment implementation, isolated staging,
+refund and entitlement revocation tests, and an independent payment security review.
