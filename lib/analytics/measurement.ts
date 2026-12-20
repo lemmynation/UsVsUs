@@ -1,6 +1,6 @@
 import type { Mode } from "@/types/room";
 import { campaignFields } from "./campaign";
-import { preference, touches } from "./preferences";
+import { clearGoogleCookies, preference, touches } from "./preferences";
 
 type MeasurementEvent =
   | "page_view"
@@ -104,6 +104,7 @@ function deliver(hit: Hit, id: string) {
   element.onload = () => {
     try {
       if (preference() !== "allow" || frame !== element) return;
+      clearGoogleCookies("legacy");
       const w = element.contentWindow as TagFrame;
       w.dataLayer = [];
       // The Google tag queue consumes Arguments objects.
@@ -119,18 +120,21 @@ function deliver(hit: Hit, id: string) {
       });
       // Apply defaults before the destination initializes. The real tag can
       // send a frame page view before processing its per-stream config.
-      w.gtag("set", { send_page_view: false });
+      const privacy = {
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        cookie_domain: "none",
+        cookie_expires: 180 * 86400,
+      };
+      w.gtag("set", privacy);
       w.gtag("js", new Date());
       const campaign = Object.fromEntries(
         Object.entries(queue[0].params).filter(([key]) => key.startsWith("campaign_")),
       );
       w.gtag("config", id, {
         ...campaign,
-        send_page_view: false,
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-        cookie_domain: "none",
-        cookie_expires: 180 * 86400,
+        ...privacy,
         page_location: queue[0].params.page_location,
         page_title: queue[0].params.page_title,
         page_referrer: queue[0].params.page_referrer,

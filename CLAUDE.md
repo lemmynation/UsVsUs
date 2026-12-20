@@ -1,3 +1,5 @@
+Read [AGENTS.md](AGENTS.md) and the [security index](docs/security/README.md) first. Their mandatory development, documentation and release rules apply to every task.
+
 @AGENTS.md
 
 # Us vs. Us — Engineering Rules
@@ -77,12 +79,7 @@ Do not introduce a new dependency unless it materially simplifies the implementa
   Mutation Machine has its own Group Wrapped (`lib/chaos/wrapped.ts`), frozen on `chaos_matches.wrapped` when
   the match reaches the recap; the recap (phone and TV), share card and feedback read it. Same rules: locked-in
   points and what the reveals showed, never drawings or who answered what.
-- **Premium** (`lib/premium/`): a pack unlocks only through `verifyAndGrant`, which asks the provider
-  directly (paid, amount, currency, our payment id) and then calls the atomic `grant_entitlement` (once per
-  room per pack; a second paid payment is marked `duplicate` for refund). Webhooks, the host's return from
-  checkout and "Check payment" all just trigger that re-check — never trust a client or webhook body. Prices
-  come from `content/packs.json` on the server. Pack questions carry `pack` and never appear in free games.
-  `PAYMENT_PROVIDER=fake` gives a local test checkout (refused in production); E2E uses it.
+- **Premium** is disabled. A local in-memory fixture exists only for isolated tests. Read the [payment handover](docs/security/PAYMONGO-SECURITY-REQUIREMENTS.md) before touching entitlements.
   **Packs follow your phone**: `grant_entitlement` also records `owned_packs` (buyer's session hash → pack), and
   `claimOwnedPacks` copies the host's owned packs (for the room's mode) into the room when a room is created,
   when a new host takes over, and right before a pack game starts. The session cookie lasts ~400 days and is
@@ -99,11 +96,7 @@ Do not introduce a new dependency unless it materially simplifies the implementa
   paid payment records survive with `room_id` null. `/privacy` quotes the same periods — change both together.
 - **Beta (Phase 7)**: feedback after Wrapped is one row per player per game (`saveFeedback` upserts).
   Abuse-prone routes use `isRateLimitedShared` (counted in Postgres via `rate_limit_hit`, keyed by a hash,
-  falls back to the local count); chatty routes keep the in-memory `isRateLimited`. A payment settings error
-  turns premium off (logged) instead of failing requests. Live at https://playusvsus.com (old https://us-vs-us-chi.vercel.app still serves); deploy and
-  release steps in `docs/launch.md`. "UsVsUs Production" is the only Supabase project (the old dev project
-  is paused), so local dev and E2E use in-memory rooms. Apply migrations to production.
-  Production settings are in the git-ignored `.env.vercel-production`; scripts read it with `--env-file`.
+  falls back to the local count); chatty routes keep the in-memory `isRateLimited`. See [beta operations](docs/launch.md). Use memory or an isolated database for development. Production changes require separate approval.
 - **Engagement** (rematch, reveal moments, reactions): Rematch moves WRAPPED → LOBBY in the same room via the
   atomic `reopenRoom` (`reopen_room` in SQL), so pack unlocks and question history carry over. Streak and
   lead-change callouts come from `lib/game/moments.ts`, the series score from `lib/game/series.ts` (both pure,
@@ -143,9 +136,9 @@ Do not introduce a new dependency unless it materially simplifies the implementa
 - **Anonymous players**: an httpOnly `uvu_session` cookie holds a random token; the DB stores only its
   SHA-256 hash (`lib/session.ts`). All reads/writes go through route handlers in `app/api/`.
 - **Cross-site writes**: `proxy.ts` refuses API writes a browser sends for another website (`lib/same-origin.ts`);
-  server-to-server calls (webhook, cron) carry no Origin and pass. Security notes and the ads CSP plan: `docs/security.md`.
+  server callers require independent authorization. See the [baseline](docs/security/SECURITY-BASELINE.md).
 - **Database access**: server only, via the secret key (`sb_secret_…`, service_role). RLS is on with no
-  policies, so the browser's publishable key cannot touch tables.
+  allow policies. Verify grants separately. See the infrastructure baseline.
 - **Realtime**: the server broadcasts a payload-free `room_changed` ping on `room:<id>`; clients refetch
   `/api/rooms/<id>`. Never put room data or answers in a broadcast. The one exception is `reaction`: an
   emoji from the fixed `REACTIONS` list plus the sender's random nonce, sent by the server after

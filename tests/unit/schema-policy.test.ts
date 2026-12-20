@@ -28,3 +28,13 @@ it("declares revocations for application RPCs and no client execute grants", () 
   expect([...functions].filter((f) => !revoked.has(f))).toEqual([]);
   expect(sql).not.toMatch(/grant (?:all|execute) on function [^;]+ to (?:anon|authenticated|public)\b/);
 });
+
+it("pins the search path on every security-definer function declaration", () => {
+  // Include historical replacements, since a fresh database runs them in order.
+  const declarations = sql.split(/create (?:or replace )?function /).slice(1);
+  const definers = declarations.map((d) => d.split(" as $$")[0]).filter((d) => d.includes("security definer"));
+  expect(definers.length).toBeGreaterThanOrEqual(34);
+  for (const header of definers) {
+    expect(header, header.split("(")[0]).toMatch(/\bset search_path = public$/);
+  }
+});

@@ -1,0 +1,9 @@
+# Incident response and rollback
+
+The owner leads containment, controls provider access and decides communications. Record UTC times, impact, affected revision and evidence location privately. Preserve minimal sanitized counts. Avoid raw user data, secrets or unfiltered provider logs in tickets.
+
+1. **Triage.** Confirm the production alias, SHA and availability from a second observation. Compare 5xx, latency, join and restore failures, retention, provider status and recent releases. Treat suspected unauthorized access, data loss or enabled payments as urgent. Pause releases and campaigns.
+2. **Contain.** Preserve logs before expiry. Keep payments disabled. Restrict only the affected feature under appropriate authority. Escalate credential changes, destructive actions, database writes and new costs to the owner. Never weaken RLS or required checks.
+3. **Rollback.** In Vercel Deployments find the previous known-good production release. Check database and environment compatibility, current access and available rollback action. For an authorized critical release regression use Instant Rollback to the verified target. Do not roll back across incompatible data changes. If unavailable, revert the offending changes through a protected PR and wait for promotion.
+4. **Verify.** Match the active alias to the intended revision, verify TLS, free pages and error trends. Check isolated gameplay, consent and gateway denial. Cloud rollback does not restore database contents. Use [recovery](BACKUP-AND-RECOVERY.md) separately. Reconcile main before the next promotion.
+5. **Close.** Record impact, root cause, timeline, follow-up owner, deadline, regression test and revised baseline. Reopen affected IDs. Seek qualified privacy guidance promptly where an incident may involve personal data. Only authorized people may notify external parties.

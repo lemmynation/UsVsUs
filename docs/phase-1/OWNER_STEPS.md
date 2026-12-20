@@ -1,3 +1,5 @@
+> Historical planning only. The [security baseline](../security/README.md) supersedes operational and payment instructions here. Keep payments, advertising and premium sales off.
+
 # Phase 1: steps that need you
 
 Nothing here has been run. Each step changes production or needs your Vercel or Supabase login.

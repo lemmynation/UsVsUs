@@ -6,6 +6,8 @@ app, no sign-up.
 
 The product spec is [`docs/design.docx`](docs/design.docx) (text export: [`docs/design.md`](docs/design.md)).
 
+Read the [security knowledge base](docs/security/README.md), [development rules](AGENTS.md) and [private reporting policy](SECURITY.md) before contributing.
+
 ## Status
 
 | Phase              | What                                                                      | State   |
@@ -15,7 +17,7 @@ The product spec is [`docs/design.docx`](docs/design.docx) (text export: [`docs/
 | 2 — Realtime       | Server-run game flow, private answers, reveal sync, presence, reconnect   | ✅ Done |
 | 3 — Game engine    | Mind Reader, Who's More Likely, This or That predictions, scoring, badges | ✅ Done |
 | 4 — Wrapped        | Us Score, awards, highlight, roast line, 1080×1920 share card             | ✅ Done |
-| 5 — Premium        | Chaos Night + Date Night Deep Dive (₱99 each), packs follow your phone    | ✅ Done |
+| 5 - Premium        | Coming soon. Existing grants can be restored. Checkout is disabled.        | Off     |
 | 6 — Analytics & QA | Error monitoring, metrics dashboard, data cleanup, accessibility pass     | ✅ Done |
 | 7 — Beta           | Feedback, shared rate limits, daily cleanup, launch setup, 319 questions  | ✅ Live |
 | 8 — Engagement     | One-tap Rematch + series score, reveal drumroll and callouts, reactions   | ✅ Done |
@@ -33,7 +35,9 @@ Open http://localhost:3000. With no Supabase settings the app uses **in-memory r
 server restarts), which is enough to try it out. Open the invite link in a second browser profile or an
 incognito window to play as a second player.
 
-## Connect Supabase
+## Connect an isolated development Supabase project
+
+Never connect tests to production. Use a fresh, disposable database.
 
 1. Create a free project at [supabase.com](https://supabase.com).
 2. In the project's **SQL Editor**, run each file in `supabase/migrations/` in name order, then
@@ -42,7 +46,7 @@ incognito window to play as a second player.
    and the secret key (`sb_secret_…`) from **Project Settings → API Keys**. `.env.local` is git-ignored —
    never commit it.
 4. Restart `npm run dev`. Rooms now persist, and lobbies update instantly via Supabase Realtime
-   (broadcast must be allowed for the publishable key — it is by default).
+   when broadcast is available. Verify this on your isolated project.
 
 ## Premium packs (PayMongo)
 
@@ -53,8 +57,7 @@ payments are superseded until business verification, separate implementation and
 
 ## Deploying
 
-The beta is live at **https://playusvsus.com** (Vercel + a production Supabase project, both in
-Singapore; premium off until PayMongo verification). Merging to `main` deploys it. Setup, settings and the
+The beta is live at **https://playusvsus.com** (Vercel and Supabase, free play only). Merging to `main` deploys it. Setup, settings and the
 checklist for each release are in [`docs/launch.md`](docs/launch.md). The optional `scripts/smoke.mjs`
 creates short-lived rooms and game events. Use only with authorization on the intended target.
 
@@ -71,9 +74,7 @@ token the page doesn't exist. Its **Run cleanup now** button applies the retenti
 ## Questions
 
 The question bank is plain data in `content/questions/`. To add or change questions, edit the JSON, run
-`npm run db:seed-sql` (a test checks the generated SQL is current), then load them into each Supabase
-project with `node --env-file=.env.local scripts/seed-questions.mjs` (and `--env-file=.env.vercel-production`
-for production). `scripts/check-db.mjs` confirms a project is fully set up. Removing a question
+`npm run db:seed-sql` (a test checks the generated SQL is current), then seed an isolated project with `node --env-file=.env.local scripts/seed-questions.mjs`. Production writes require separate approval. Removing a question
 from the JSON deactivates it rather than deleting it. The game avoids repeats per group: each new game picks
 questions nobody in the room has seen first, then the least- and longest-ago-seen.
 
