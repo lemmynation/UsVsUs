@@ -89,9 +89,23 @@ export function ownerReport(
     .sort((a, b) => a - b);
   const latency = (p: number) => (times.length ? times[Math.ceil(p * times.length) - 1] + " ms" : "Unavailable");
   // Use the creator's first touch. Never join a different browser's campaign by its nickname or device.
-  const bySource = [...new Set([...created, ...landing].map(sources))]
+  const opened = named("invite_opened");
+  const arrivals = [...landing, ...opened];
+  function linked(first: Row[], later: Row[]) {
+    const firstAt = new Map<string, number>();
+    for (const row of first) {
+      const id = browser(row);
+      if (id) firstAt.set(id, Math.min(firstAt.get(id) ?? Infinity, Date.parse(row.createdAt)));
+    }
+    const converted = distinct(
+      later.filter((row) => Date.parse(row.createdAt) >= (firstAt.get(browser(row) ?? "") ?? Infinity)),
+      browser,
+    );
+    return { numerator: converted.size, denominator: firstAt.size };
+  }
+  const bySource = [...new Set([...created, ...arrivals, ...joins].map(sources))]
     .map((source) => {
-      const views = landing.filter((e) => sources(e) === source);
+      const views = arrivals.filter((e) => sources(e) === source);
       const hosted = created.filter((e) => sources(e) === source && browser(e));
       const ids = rooms(hosted);
       return {
@@ -99,6 +113,7 @@ export function ownerReport(
         views: views.length,
         browsers: distinct(views, browser).size,
         rooms: ids.size,
+        joins: joins.filter((e) => sources(e) === source && browser(e)).length,
         starts: starts.filter((e) => e.roomId && ids.has(e.roomId)).length,
         finishes: finishes.filter((e) => e.roomId && ids.has(e.roomId)).length,
       };
@@ -126,6 +141,8 @@ export function ownerReport(
     retention,
     cohortsByName,
     bySource,
+    visitToRoom: linked(landing, created),
+    inviteConversion: linked(opened, joins),
     visitors: distinct(events, browser).size,
     unknown: landing.filter((e) => !browser(e)).length,
     landings: landing.length,
@@ -182,7 +199,7 @@ export function ownerReport(
     },
     commerce: series([
       ["Pack views", count("premium_pack_viewed")],
-      ["Interest", count("premium_interest")],
+      ["Pack interest", count("premium_interest")],
       ["Price interest", count("premium_price_interest")],
       ["Checkout attempts", count("checkout_started")],
       ["Purchase signals", count("purchase_succeeded")],

@@ -130,3 +130,13 @@ it("requires observation history, mature days and browser identity for retention
   expect(report.retention.d30.value).toBeNull();
   expect(ownerReport(rows, from, now, {}, true).historyComplete).toBe(false);
 });
+
+it("credits opens and joins to the same consenting browser in time order", () => {
+  const early = { ...row("player_joined"), createdAt: "2026-12-03T00:00:00Z" };
+  const open = row("invite_opened", { source: "invite" });
+  const join = { ...row("player_joined", { source: "invite" }), createdAt: "2026-12-05T00:00:00Z" };
+  const r = ownerReport([early, open, join, join], from, now, {});
+  expect(r.inviteConversion).toEqual({ numerator: 1, denominator: 1 });
+  expect(ownerReport([early, open], from, now, {}).inviteConversion.numerator).toBe(0);
+  expect(r.bySource.find((v) => v.source === "invite")).toMatchObject({ views: 1, browsers: 1, joins: 2 });
+});

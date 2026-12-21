@@ -79,6 +79,8 @@ export function OwnerView({
     r.historyComplete && v.denominator >= 5 && v.value !== null
       ? Math.round(v.value * 100) + "% (" + v.numerator + "/" + v.denominator + ")"
       : "Insufficient data";
+  const ratio = ({ numerator: n, denominator: d }: { numerator: number; denominator: number }) =>
+    !r.capped && d >= 5 ? protect(n) + " / " + d : "Insufficient data";
   const visibleSources = r.bySource.filter((x) => x.browsers >= 5);
   return (
     <>
@@ -209,24 +211,55 @@ export function OwnerView({
               identify external cohorts.
             </p>
           </Panel>
-          <Panel title="Acquisition">
+          <Panel title="Growth and retention">
+            <dl className="grid gap-1">
+              <div className="flex flex-wrap justify-between gap-1">
+                <dt>Visit → room</dt>
+                <dd>{ratio(r.visitToRoom)}</dd>
+              </div>
+              <div className="flex flex-wrap justify-between gap-1">
+                <dt>Invite conversion</dt>
+                <dd>{ratio(r.inviteConversion)}</dd>
+              </div>
+            </dl>
+            <p className="text-muted-foreground text-sm">
+              Consenting browsers with a later creation after a landing or a join after an invite open, within this
+              selection. These links cannot establish which invite caused a join.
+            </p>
             {visibleSources.length === 0 ? (
               <p>Insufficient data by source</p>
             ) : (
-              visibleSources.map((row) => (
-                <div className="rounded-xl border p-3 text-sm" key={row.source}>
-                  <h3 className="font-bold capitalize">{row.source}</h3>
-                  <p>
-                    {row.views} views · {row.browsers} browsers · {protect(row.rooms)} rooms · {protect(row.starts)}{" "}
-                    starts · {protect(row.finishes)} finishes
-                  </p>
-                </div>
-              ))
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Source breakdown">
+                <table className="w-full text-left text-sm">
+                  <caption className="mb-2 text-left font-semibold">Landing and invitation traffic</caption>
+                  <thead>
+                    <tr>
+                      {["Source", "Views", "Browsers", "Rooms", "Joins", "Starts", "Finishes"].map((h) => (
+                        <th key={h} scope="col" className="p-2">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visibleSources.map((row) => (
+                      <tr key={row.source} className="border-t">
+                        <td className="p-2">{row.source}</td>
+                        {[row.views, row.browsers, row.rooms, row.joins, row.starts, row.finishes].map((v, i) => (
+                          <td key={i} className="p-2 text-right">
+                            {protect(v)}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
             <p className="text-muted-foreground text-sm">
-              At least five identified landing browsers per displayed source. Games use the source of an identified
-              creator in this window. Campaign labels do not establish independent traffic. GA4, Vercel and ad spend are
-              unavailable here.
+              At least five identified landing or invite browsers per displayed source. Joins use the joining browser’s
+              source. Games use the source of an identified creator in this window. Campaign labels do not establish
+              independent traffic. GA4, Vercel and ad spend are unavailable here.
             </p>
           </Panel>
           <Panel title="Repeat play">
@@ -234,9 +267,9 @@ export function OwnerView({
             <dl className="grid gap-2">
               {(
                 [
-                  ["D1", "d1"],
-                  ["D7", "d7"],
-                  ["D30", "d30"],
+                  ["Day 1", "d1"],
+                  ["Day 7", "d7"],
+                  ["Day 30", "d30"],
                   ["Returned later", "returning"],
                 ] as const
               ).map(([label, k]) => (
