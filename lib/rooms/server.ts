@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import "server-only";
 import { randomInt } from "node:crypto";
 import { chainReactionsEnabled, getServerEnv } from "@/lib/env";
@@ -30,6 +31,11 @@ export function getGameService(): GameService {
     now: () => new Date(),
     random: Math.random,
     onRoomChanged: notifyRoomChanged,
+    observe: (event, roomId, properties) =>
+      after(async () => {
+        const { track } = await import("@/lib/analytics/server");
+        await track(event, { roomId, properties });
+      }),
   });
 }
 

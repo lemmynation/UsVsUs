@@ -29,7 +29,11 @@ async function handlePOST(request: NextRequest, ctx: RouteContext<"/api/rooms/[r
 
   await Promise.all([
     notifyRoomChanged(roomId),
-    track("game_started", { sessionHash, roomId, properties: packSlug ? { pack: packSlug } : {} }),
+    track("game_started", {
+      sessionHash,
+      roomId,
+      properties: { ...result.value.dimensions, ...(packSlug && { pack: packSlug }) },
+    }),
   ]);
   return NextResponse.json({ ok: true, transition: "game_started" });
 }

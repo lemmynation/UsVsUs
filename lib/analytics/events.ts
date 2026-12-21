@@ -2,6 +2,12 @@
 export const SERVER_EVENTS = [
   "room_created",
   "player_joined",
+  "player_exited",
+  "feedback_submitted",
+  "round_entered",
+  "reveal_entered",
+  "reveal_advanced",
+  "owner_report_viewed",
   "game_started",
   "question_answered",
   "game_completed",
@@ -31,6 +37,7 @@ export const SERVER_EVENTS = [
 /** Events the browser may report itself. Anything else is rejected. */
 export const CLIENT_EVENTS = [
   "landing_view",
+  "creation_initiated",
   "mode_selected",
   "invite_shared",
   "wrapped_viewed",

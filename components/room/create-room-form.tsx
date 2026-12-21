@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { measure } from "@/lib/analytics/measurement";
-import { ApiError, apiFetch } from "@/lib/client-api";
+import { ApiError, apiFetch, trackClient } from "@/lib/client-api";
 import { MODE_META } from "@/lib/modes";
 import { NICKNAME_MAX, ROOM_NAME_MAX } from "@/lib/rooms/rules";
 import { prefillNickname, rememberNickname, takeTypedValue } from "@/lib/typed-before-hydration";
@@ -41,6 +41,7 @@ export function CreateRoomForm({
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
+    trackClient("creation_initiated", { mode, experience });
     measure("create_game_click", { game_mode: mode, player_role: "host" });
     setPending(true);
     setError(null);

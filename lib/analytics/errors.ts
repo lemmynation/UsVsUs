@@ -24,6 +24,8 @@ export async function recordServerError(
 }
 
 /** Times an API route call for the p95 latency metric (doc §14 technical health). */
-export async function recordTiming(route: string, startedAt: number, status: number): Promise<void> {
-  await track("api_timing", { properties: { route, ms: Math.round(performance.now() - startedAt), status } });
+export async function recordTiming(route: string, startedAt: number, status: number, reason?: string): Promise<void> {
+  await track("api_timing", {
+    properties: { route, ms: Math.round(performance.now() - startedAt), status, ...(reason && { reason }) },
+  });
 }
