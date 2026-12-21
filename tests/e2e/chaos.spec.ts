@@ -119,6 +119,7 @@ test("refreshing mid-drawing keeps the unsent drawing; a submitted step stays su
   await host.reload();
   await expect(host.getByRole("heading", { name: "Done!" })).toBeVisible();
   await expect(host.getByText(/Waiting for Ana/)).toBeVisible();
+  await expect(host.getByText("1 of 2", { exact: true })).toBeVisible();
   await doJobs(phones[1], "draw", "", 1);
   for (const p of phones) await expect(p.getByText("Step 2 of 5")).toBeVisible();
   // The next job starts with a clean canvas, not the old draft.

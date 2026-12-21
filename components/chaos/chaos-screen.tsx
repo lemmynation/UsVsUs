@@ -252,7 +252,10 @@ function MakeJobForm({
           <h1 id="job-heading" className="font-heading text-3xl font-extrabold">
             {t("Draw this:")} <span className="text-mode-gradient">{t(job.object)}</span>
           </h1>
-          <p className="text-muted-foreground -mt-2 text-base">
+          <p className="text-muted-foreground -mt-2 flex items-center gap-3 text-base">
+            <span aria-hidden className="bg-muted shrink-0 rounded-xl p-2 text-lg">
+              ✏️ → 🌀
+            </span>
             {t("Only you can see it. Next, someone will secretly mutate your drawing.")}
           </p>
         </>
@@ -422,6 +425,8 @@ function Waiting({ view, act, pending, refresh }: ChaosScreenProps) {
   const { chaos, players, me, room } = view;
   const t = useT();
   const left = useSecondsLeft(chaos.step?.deadline);
+  const total = chaos.assignedCount;
+  const done = total - chaos.waitingOn.length;
   const names = chaos.waitingOn.map((id) => players.find((p) => p.id === id)?.nickname ?? t("someone"));
   return (
     <>
@@ -435,7 +440,23 @@ function Waiting({ view, act, pending, refresh }: ChaosScreenProps) {
           ✅
         </span>
         <h1 className="font-heading text-3xl font-extrabold">{t("Done!")}</h1>
-        <p className="text-muted-foreground text-lg">
+        {total > 0 && (
+          <div className="bg-card flex flex-wrap items-center justify-center gap-2 rounded-2xl px-4 py-3">
+            <span className="flex gap-1" aria-hidden>
+              {Array.from({ length: total }, (_, index) => (
+                <span
+                  key={index}
+                  className={cn(
+                    "size-3 rounded-full border-2 motion-safe:transition-colors",
+                    index < done ? "bg-primary border-primary" : "border-muted-foreground",
+                  )}
+                />
+              ))}
+            </span>
+            <span className="font-semibold tabular-nums">{t("{n} of {total}", { n: done, total })}</span>
+          </div>
+        )}
+        <p className="text-muted-foreground text-lg wrap-anywhere">
           {names.length > 0 ? t("Waiting for {name}…", { name: names.join(", ") }) : t("Moving on…")}
         </p>
       </section>
