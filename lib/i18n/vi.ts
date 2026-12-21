@@ -1,5 +1,9 @@
 /** Vietnamese, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const vi: Record<string, string> = {
+  "Enjoying USVSUS?": "Bạn thích USVSUS chứ?",
+  "Help us keep USVSUS free, create exciting new game modes, and bring more fun to your game nights. Every bit of support helps us continue building and improving the game.": "Hãy giúp chúng mình duy trì USVSUS miễn phí, tạo thêm chế độ mới và làm cho những buổi chơi thêm vui. Mỗi đóng góp đều giúp chúng mình tiếp tục cải thiện trò chơi.",
+  "Support us on Ko-fi": "Ủng hộ qua Ko-fi",
+  "Completely optional. Thank you for playing and supporting independent game development!": "Hoàn toàn tự nguyện. Cảm ơn bạn đã chơi và ủng hộ các nhà phát triển trò chơi độc lập!",
   Language: "Ngôn ngữ",
   "How well do you {really} know your people?": "Bạn {really} hiểu hội bạn của mình đến đâu?",
   really: "thật sự",
@@ -132,6 +136,7 @@ export const vi: Record<string, string> = {
   "Everyone ready? Let's go.": "Mọi người sẵn sàng chưa? Chơi thôi.",
   "Waiting for 1 more player to join.": "Đang chờ thêm 1 người chơi.",
   "Waiting for {count} more players to join.": "Đang chờ thêm {count} người chơi.",
+  "Start with {count} or more players": "Cần {count} người để bắt đầu",
   "Waiting for {name} to start…": "Đang chờ {name} bắt đầu…",
   "the host": "chủ phòng",
   "Something went wrong.": "Đã có lỗi xảy ra.",

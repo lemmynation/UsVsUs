@@ -109,10 +109,13 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p>
-          Your optional analytics choice lasts 180 days in uvu_measure. If you allow measurement, uvu_session_src
-          remembers the session campaign and Google Analytics may set first-party _ga cookies for up to 180 days,
-          renewed on use. Tab storage prevents repeated event counts. Use the controls below to withdraw. Global Privacy
-          Control and Do Not Track turn optional measurement off. Game membership works with either choice.
+          Your optional analytics choice lasts 180 days in uvu_measure. With your permission, we use random first-party
+          codes to count returning browsers (uvu_visitor, 90 days) and visits (uvu_visit, 30 minutes after the latest
+          measured browser action). We store hashed codes with usage events. Turning measurement off removes both
+          cookies. If you allow measurement, uvu_session_src remembers the session campaign and Google Analytics may set
+          first-party _ga cookies for up to 180 days, renewed on use. Tab storage prevents repeated event counts. Use
+          the controls below to withdraw. Global Privacy Control and Do Not Track turn optional measurement off. Game
+          membership works with either choice.
         </p>
       </Section>
 
@@ -121,9 +124,10 @@ export default function PrivacyPage() {
           <li>Vercel hosts the website (server in Singapore) and sees technical details like your network address.</li>
           <li>
             With your permission, Google Analytics receives pseudonymous browser identifiers, public page categories,
-            campaign labels and gameplay milestones. Vercel Web Analytics counts page visits and Vercel Speed Insights
-            measures page performance, both without cookies. Providers receive network information when your browser
-            connects. We disable Google advertising features.
+            campaign labels, gameplay milestones and which Ko-fi support link you click. We receive no payment details
+            through this link. Vercel Web Analytics counts page visits and Vercel Speed Insights measures page
+            performance, both without cookies. Providers receive network information when your browser connects. We
+            disable Google advertising features.
           </li>
           <li>Supabase hosts the database, in Singapore.</li>
         </ul>

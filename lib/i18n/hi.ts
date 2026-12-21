@@ -1,5 +1,9 @@
 /** Hindi, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const hi: Record<string, string> = {
+  "Enjoying USVSUS?": "USVSUS में मज़ा आ रहा है?",
+  "Help us keep USVSUS free, create exciting new game modes, and bring more fun to your game nights. Every bit of support helps us continue building and improving the game.": "USVSUS को मुफ़्त रखने, नए रोमांचक मोड बनाने और आपकी गेम नाइट को और मज़ेदार बनाने में हमारी मदद करें। आपका हर योगदान गेम को बेहतर बनाने में मदद करता है।",
+  "Support us on Ko-fi": "Ko-fi पर हमारा साथ दें",
+  "Completely optional. Thank you for playing and supporting independent game development!": "यह पूरी तरह आपकी मर्ज़ी है। खेलने और स्वतंत्र गेम डेवलपर का साथ देने के लिए धन्यवाद!",
   Language: "भाषा",
   "How well do you {really} know your people?": "आप अपने लोगों को {really} कितना जानते हैं?",
   really: "सच में",
@@ -132,6 +136,7 @@ export const hi: Record<string, string> = {
   "Everyone ready? Let's go.": "सब तैयार? चलो शुरू करें।",
   "Waiting for 1 more player to join.": "1 और खिलाड़ी के जुड़ने का इंतज़ार।",
   "Waiting for {count} more players to join.": "{count} और खिलाड़ियों के जुड़ने का इंतज़ार।",
+  "Start with {count} or more players": "शुरू करने के लिए {count} खिलाड़ी चाहिए",
   "Waiting for {name} to start…": "{name} के शुरू करने का इंतज़ार…",
   "the host": "होस्ट",
   "Something went wrong.": "कुछ गड़बड़ हो गई।",

@@ -63,6 +63,10 @@ export function Lobby({
   const meta = MODE_META[room.mode];
   const host = players.find((p) => p.isHost);
   const missing = Math.max(0, room.minPlayers - players.length);
+  const waitingForPlayers =
+    missing === 1
+      ? t("Waiting for 1 more player to join.")
+      : t("Waiting for {count} more players to join.", { count: missing });
   const premium = view.premium;
   const unlockedPacks = premium.packs.filter((p) => p.unlocked);
   // Only an unlocked pack can be chosen; the server checks again when the game starts.
@@ -92,6 +96,7 @@ export function Lobby({
   async function act(key: string, path: string, body?: unknown, { refreshAfter = true } = {}) {
     // Answers guard against double taps themselves, so they never wait on (or block) host actions.
     const exclusive = key !== "answer";
+    let released = false;
     if (exclusive && busy.current) return false;
     if (exclusive) {
       busy.current = true;
@@ -112,6 +117,7 @@ export function Lobby({
       // Release before the follow-up refresh: on a slow connection the next screen can
       // arrive (via realtime) while that refresh is still loading, and its taps must work.
       if (exclusive) {
+        released = true;
         busy.current = false;
         setPending(null);
       }
@@ -141,7 +147,8 @@ export function Lobby({
       setActionError(err instanceof ApiError ? err.message : errorMessage("unknown"));
       return false;
     } finally {
-      if (exclusive) {
+      // An older refresh must not release a newer action.
+      if (exclusive && !released) {
         busy.current = false;
         setPending(null);
       }
@@ -269,15 +276,19 @@ export function Lobby({
             gameName={gameMeta.name}
             full={players.length >= room.maxPlayers}
           />
-          <SoundPrompt />
 
           <section aria-labelledby="players-heading" className="flex flex-col gap-3">
             <h2 id="players-heading" className="flex items-baseline justify-between text-lg font-semibold">
               {t("Players")}
-              <span className="text-muted-foreground text-base font-normal" data-testid="player-count">
+              <span className={cn("rounded-full px-3 py-1 text-base font-semibold tabular-nums", missing ? "bg-muted" : "bg-emerald-400/15 text-emerald-300")} data-testid="player-count">
                 {players.length}/{room.maxPlayers}
               </span>
             </h2>
+            {room.minPlayers < room.maxPlayers && (
+              <p className="text-muted-foreground text-sm">
+                {t("Start with {count} or more players", { count: room.minPlayers })}
+              </p>
+            )}
             <ul className="flex flex-col gap-2" aria-live="polite">
               {players.map((p) => (
                 <li key={p.id} className="bg-card flex items-center gap-3 rounded-2xl p-3">
@@ -311,6 +322,7 @@ export function Lobby({
             </ul>
           </section>
 
+          <SoundPrompt />
           {chain && me.isHost && partyScreen && <ConnectTv roomId={room.id} />}
 
           {!chain && me.isHost && premium.enabled && (
@@ -366,16 +378,16 @@ export function Lobby({
                         : t("Start game")}
                 </Button>
                 <p id="start-hint" className="text-muted-foreground text-center text-base" aria-live="polite">
-                  {missing === 0
-                    ? t("Everyone ready? Let's go.")
-                    : missing === 1
-                      ? t("Waiting for 1 more player to join.")
-                      : t("Waiting for {count} more players to join.", { count: missing })}
+                  {missing === 0 ? t("Everyone ready? Let's go.") : waitingForPlayers}
                 </p>
               </>
             ) : (
-              <p className="bg-card rounded-2xl p-4 text-center text-lg" aria-live="polite">
-                <T text="Waiting for {name} to start…" vars={{ name: <strong>{host?.nickname ?? t("the host")}</strong> }} />
+              <p className="bg-card rounded-2xl px-4 py-3 text-center text-base break-words" aria-live="polite">
+                {missing > 0 ? (
+                  <strong>{waitingForPlayers}</strong>
+                ) : (
+                  <T text="Waiting for {name} to start…" vars={{ name: <strong>{host?.nickname ?? t("the host")}</strong> }} />
+                )}
               </p>
             )}
           </div>

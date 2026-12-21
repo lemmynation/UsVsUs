@@ -13,6 +13,8 @@ describe("release payment lock", () => {
     expect(allowTestCheckout({ ...fixture, ROOM_STORE: "supabase" })).toBe(false);
     expect(allowTestCheckout({ ...fixture, PAYMONGO_SECRET_KEY: "configured" })).toBe(false);
     expect(allowTestCheckout({ ...fixture, PAYMENT_PROVIDER: "paymongo" })).toBe(false);
+    expect(allowTestCheckout({ ...fixture, PAYMONGO_WEBHOOK_SECRET: "configured" })).toBe(false);
+    expect(allowTestCheckout({ ...fixture, VERCEL: "1" })).toBe(false);
   });
   it.each(["production", "preview", "development"])("refuses any hosted fixture in %s", (VERCEL_ENV) => {
     expect(allowTestCheckout({ ...fixture, VERCEL_ENV })).toBe(false);

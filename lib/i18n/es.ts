@@ -1,5 +1,9 @@
 /** Spanish, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const es: Record<string, string> = {
+  "Enjoying USVSUS?": "¿Te gusta USVSUS?",
+  "Help us keep USVSUS free, create exciting new game modes, and bring more fun to your game nights. Every bit of support helps us continue building and improving the game.": "Ayúdanos a mantener USVSUS gratis, crear nuevos modos y hacer aún más divertidas tus noches de juego. Cada aporte nos ayuda a seguir mejorando.",
+  "Support us on Ko-fi": "Apóyanos en Ko-fi",
+  "Completely optional. Thank you for playing and supporting independent game development!": "Es totalmente opcional. ¡Gracias por jugar y apoyar el desarrollo de juegos independientes!",
   Language: "Idioma",
   "How well do you {really} know your people?": "¿Qué tan bien conoces {really} a tu gente?",
   really: "de verdad",
@@ -132,6 +136,7 @@ export const es: Record<string, string> = {
   "Everyone ready? Let's go.": "¿Todos listos? ¡Vamos!",
   "Waiting for 1 more player to join.": "Esperando a que entre 1 jugador más.",
   "Waiting for {count} more players to join.": "Esperando a que entren {count} jugadores más.",
+  "Start with {count} or more players": "Se necesitan {count} jugadores para empezar",
   "Waiting for {name} to start…": "Esperando a que {name} empiece…",
   "the host": "el anfitrión",
   "Something went wrong.": "Algo salió mal.",

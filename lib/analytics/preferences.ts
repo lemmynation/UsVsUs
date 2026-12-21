@@ -2,6 +2,8 @@ import { ATTRIBUTION_COOKIE, ATTRIBUTION_MAX_AGE_SECONDS, decodeAttribution, enc
 import { landingTouch } from "./campaign";
 
 export const CONSENT_COOKIE = "uvu_measure";
+export const VISITOR = "uvu_visitor";
+export const VISIT = "uvu_visit";
 export const SESSION_SOURCE = "uvu_session_src";
 export const preferenceChange = "uvu-measure-change";
 
@@ -48,6 +50,8 @@ export function clearMeasurement() {
   try {
     write(ATTRIBUTION_COOKIE, "", 0);
     write(SESSION_SOURCE, "", 0);
+    write(VISITOR, "", 0);
+    write(VISIT, "", 0);
     clearGoogleCookies("all");
     for (const key of Object.keys(sessionStorage)) if (key.startsWith("uvu:measure:")) sessionStorage.removeItem(key);
   } catch {
@@ -58,6 +62,7 @@ export function chooseMeasurement(choice: "allow" | "decline") {
   try {
     write(CONSENT_COOKIE, choice, 180 * 86400);
     if (choice === "decline") clearMeasurement();
+    else rememberVisit();
     try {
       localStorage.setItem(preferenceChange, String(Date.now()));
     } catch {
@@ -79,4 +84,15 @@ export function touches() {
   if (!savedFirst) write(ATTRIBUTION_COOKIE, encodeURIComponent(encodeAttribution(first)), ATTRIBUTION_MAX_AGE_SECONDS);
   write(SESSION_SOURCE, encodeURIComponent(encodeAttribution(session)), 1800);
   return { first, session };
+}
+
+// Random optional identifiers. Neither cookie confers membership or authorizes a request.
+export function rememberVisit() {
+  try {
+    if (preference() !== "allow") return;
+    if (!cookie(VISITOR)) write(VISITOR, crypto.randomUUID(), 90 * 86400);
+    write(VISIT, cookie(VISIT) || crypto.randomUUID(), 1800);
+  } catch {
+    /* no linkage when first-party storage is unavailable */
+  }
 }

@@ -1,3 +1,4 @@
+import { reasonFor } from "@/lib/api";
 import "server-only";
 import { after } from "next/server";
 import { recordTiming } from "@/lib/analytics/errors";
@@ -16,7 +17,7 @@ export function timed<A extends unknown[]>(
     const startedAt = performance.now();
     const response = await handler(...args);
     if (sampleRate >= 1 || Math.random() < sampleRate) {
-      after(() => recordTiming(route, startedAt, response.status));
+      after(() => recordTiming(route, startedAt, response.status, reasonFor(response)));
     }
     return response;
   };

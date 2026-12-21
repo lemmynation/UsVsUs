@@ -1,5 +1,9 @@
 /** Cebuano, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const ceb: Record<string, string> = {
+  "Enjoying USVSUS?": "Nalingaw ka sa USVSUS?",
+  "Help us keep USVSUS free, create exciting new game modes, and bring more fun to your game nights. Every bit of support helps us continue building and improving the game.": "Tabangi mi nga magpabiling libre ang USVSUS, makahimo og bag-ong mga paagi sa pagduwa ug mas mapalingaw pa mo. Ang matag amot makatabang sa pagpaayo sa duwa.",
+  "Support us on Ko-fi": "Suportahi mi sa Ko-fi",
+  "Completely optional. Thank you for playing and supporting independent game development!": "Boluntaryo ra kini. Salamat sa pagduwa ug pagsuporta sa mga independente nga tigbuhat og duwa!",
   Language: "Pinulongan",
   "How well do you {really} know your people?": "{really} ba nimo kaila ang imong mga kauban?",
   really: "Unsa ka",
@@ -132,6 +136,7 @@ export const ceb: Record<string, string> = {
   "Everyone ready? Let's go.": "Andam na ang tanan? Tara.",
   "Waiting for 1 more player to join.": "Naghulat pa og 1 ka magdudula.",
   "Waiting for {count} more players to join.": "Naghulat pa og {count} ka magdudula.",
+  "Start with {count} or more players": "Puwede nang magsugod kung {count} na mo",
   "Waiting for {name} to start…": "Naghulat nga mosugod si {name}…",
   "the host": "ang host",
   "Something went wrong.": "Naay problema.",

@@ -1,3 +1,4 @@
+import { uniqueDeliveries } from "./delivery";
 /**
  * The design doc's decision metrics (§14), computed from recorded events. Pure:
  * events in, numbers out — so every definition below is unit-tested.
@@ -304,6 +305,7 @@ function chaosMetrics(inWindow: AnalyticsEvent[]): Metrics["chaos"] {
 }
 
 export function computeMetrics(events: AnalyticsEvent[], window: { from: Date; now: Date }): Metrics {
+  events = uniqueDeliveries(events);
   const fromIso = window.from.toISOString();
   const inWindow = events.filter((e) => e.createdAt >= fromIso);
   const named = (name: string) => inWindow.filter((e) => e.eventName === name);

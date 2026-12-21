@@ -7,9 +7,17 @@ import { createHash } from "node:crypto";
 import { clientKey, disabledForTests, rateLimit, LIMITS } from "@/lib/rate-limit";
 import { getRoomStore } from "@/lib/rooms/server";
 
+// Keep only reviewed server reason codes for timing, never response bodies or request data.
+const reasonCodes = new WeakMap<Response, string>();
+export function reasonFor(response: Response) {
+  return reasonCodes.get(response);
+}
+
 export function apiError(code: string): NextResponse {
   const known = ROOM_ERRORS[code] ?? { status: 500, message: "Something went wrong." };
-  return NextResponse.json({ error: code, message: known.message }, { status: known.status });
+  const response = NextResponse.json({ error: code, message: known.message }, { status: known.status });
+  if (Object.hasOwn(ROOM_ERRORS, code)) reasonCodes.set(response, code);
+  return response;
 }
 
 /** Parses a JSON body against a schema. Returns null on any problem. */

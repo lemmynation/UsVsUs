@@ -73,6 +73,8 @@ export interface ChaosPlayerView {
   myJobs: ChaosJob[];
   /** Players who still owe work in this step (ids only, never what they're doing). */
   waitingOn: string[];
+  /** Active people assigned work this step, irrespective of how many jobs each has. */
+  assignedCount: number;
   /** Chains revealed so far, in order (REVEAL), or all of them (RECAP). */
   reveals: ChainReveal[];
   /** Index of the chain the reveal is on (REVEAL only). */
@@ -164,6 +166,12 @@ function stepInfo(match: ChaosMatch): NonNullable<ChaosPlayerView["step"]> {
   };
 }
 
+function assignedCount(match: ChaosMatch, active: Set<string>) {
+  return new Set(
+    match.plan.assignments.filter((a) => a.step === match.step && active.has(a.playerId)).map((a) => a.playerId),
+  ).size;
+}
+
 /** Players still in the room who owe work in the open step. */
 function waitingOnIn(match: ChaosMatch, contributions: ChaosContribution[], activePlayerIds: Set<string>): string[] {
   const jobs = match.plan.assignments.filter((a) => a.step === match.step && activePlayerIds.has(a.playerId));
@@ -252,6 +260,7 @@ export function playerView(input: {
     step,
     myJobs,
     waitingOn,
+    assignedCount: step ? assignedCount(match, input.activePlayerIds) : 0,
     reveals,
     revealChain: match.phase === "REVEAL" ? match.revealChain : null,
     recap: match.phase === "RECAP" ? recapOf(input.wrapped) : null,
@@ -289,14 +298,10 @@ export function spectatorView(input: {
   const { plan } = match;
   let progress: ChaosSpectatorView["progress"] = null;
   if (match.phase === "STEP_OPEN") {
-    const working = new Set(
-      plan.assignments
-        .filter((a) => a.step === match.step && input.activePlayerIds.has(a.playerId))
-        .map((a) => a.playerId),
-    );
+    const total = assignedCount(match, input.activePlayerIds);
     progress = {
-      done: working.size - waitingOnIn(match, contributions, input.activePlayerIds).length,
-      total: working.size,
+      done: total - waitingOnIn(match, contributions, input.activePlayerIds).length,
+      total,
     };
   }
   return {

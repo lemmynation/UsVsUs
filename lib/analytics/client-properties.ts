@@ -28,6 +28,7 @@ const share = z.enum(["native", "copy"]);
 // Browser measurements may contain only the fields actually emitted for this event.
 const schemas = {
   landing_view: fields,
+  creation_initiated: z.strictObject({ mode, experience: z.enum(["quick_party", "chain_reactions"]) }),
   invite_opened: fields,
   mode_selected: z.strictObject({ mode }),
   invite_shared: z.strictObject({ method: share }),

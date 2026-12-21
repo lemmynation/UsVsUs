@@ -149,7 +149,7 @@ export function RevealScreen(props: GameScreenProps) {
       {reveal.skippedCount > 0 && room.mode === "circle" && (
         <p className="text-muted-foreground text-base">{t("{count} skipped", { count: reveal.skippedCount })}</p>
       )}
-      <div className="mt-auto flex flex-col">
+      <div className="bg-background sticky bottom-0 z-10 mt-auto flex flex-col pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <HostAdvance
           {...props}
           label={lastInRound ? t("End round") : t("Next question")}

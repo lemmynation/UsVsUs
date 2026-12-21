@@ -19,9 +19,30 @@ test("join by typing the code, with a taken nickname caught first", async ({ bro
   await expect(guest.getByText(/already has that nickname/)).toBeVisible();
 
   await guest.getByLabel("Your nickname").fill("Ana");
+  await expect(guest.getByText(/already has that nickname/)).toHaveCount(0);
   await guest.getByRole("button", { name: "Join room" }).click();
   await expect(guest).toHaveURL(/\/room\//);
   await expect(host.getByTestId("player-count")).toHaveText("2/2");
+});
+
+test("Circle guests see the actual start requirement before waiting for the host", async ({ browser }) => {
+  const {
+    host,
+    guests: [guest],
+    code,
+  } = await lobby(browser, "Circle", ["Ana"]);
+  const start = host.getByRole("button", { name: "Start game" });
+  await expect(start).toBeDisabled();
+  await expect(guest.getByText("Waiting for 1 more player to join.")).toBeVisible();
+  await expect(guest.getByText("Waiting for Lem to start…")).toHaveCount(0);
+  const third = await newPlayer(browser);
+  await third.goto("/join/" + code);
+  await expect(third.getByText("Start with 3 or more players")).toBeVisible();
+  await third.getByLabel("Your nickname").fill("Ben");
+  await third.getByRole("button", { name: "Join room" }).click();
+  await expect(start).toBeEnabled();
+  await expect(guest.getByText("Waiting for Lem to start…")).toBeVisible();
+  await expect(guest.getByRole("button", { name: "Start game" })).toHaveCount(0);
 });
 
 test("when the host leaves the lobby, the next player becomes host", async ({ browser }) => {

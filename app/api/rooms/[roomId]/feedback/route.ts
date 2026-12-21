@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics/server";
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { apiError, isRateLimited, parseBody } from "@/lib/api";
@@ -30,5 +31,10 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/rooms/[
       ? await getChaosService().submitFeedback(roomId, sessionHash, body)
       : await getGameService().submitFeedback(roomId, sessionHash, body);
   if (!result.ok) return apiError(result.error);
+  await track("feedback_submitted", {
+    sessionHash,
+    roomId,
+    properties: { experience: room?.experience, mode: room?.mode },
+  });
   return NextResponse.json({ ok: true });
 }

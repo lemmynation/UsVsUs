@@ -15,7 +15,7 @@ export function HostAdvance({
   if (!me.isHost) {
     const host = players.find((p) => p.isHost);
     return (
-      <p className="bg-card rounded-2xl p-4 text-center text-lg" aria-live="polite">
+      <p className="bg-card rounded-2xl p-4 text-center text-lg wrap-anywhere" aria-live="polite">
         <T text={waiting} vars={{ name: <strong>{host?.nickname ?? t("the host")}</strong> }} />
       </p>
     );

@@ -102,7 +102,7 @@ export function useRoom(initial: RoomView, realtime: RealtimeConfig | null) {
       do {
         again.current = false;
         try {
-          setView(await apiFetch<RoomView>(`/api/rooms/${roomId}`));
+          setView(await apiFetch<RoomView>(`/api/rooms/${roomId}`, { readTimeoutMs: 8_000 }));
           setError(null);
           setNetworkDown(false);
         } catch (err) {

@@ -22,7 +22,10 @@ test("Duo Chaos: two phones draw, mutate, detect and see the reveal, then rematc
   await expect(phones[1].getByRole("img", { name: /The original/ })).toBeVisible();
   await expectAccessible(phones[1]);
 
+  const support = host.getByRole("link", { name: /Support us on Ko-fi/ });
+  await expect(support).toHaveCount(0);
   await revealToRecap(host, phones);
+  await expect(support).toBeVisible();
   await expect(host.getByText(/in sync/)).toBeVisible(); // Duo is co-op: team score + sync
   await host.getByRole("button", { name: /Rematch with this crew/ }).click();
   for (const p of phones) await expect(p.getByText(/New things to draw/)).toBeVisible();
@@ -119,6 +122,7 @@ test("refreshing mid-drawing keeps the unsent drawing; a submitted step stays su
   await host.reload();
   await expect(host.getByRole("heading", { name: "Done!" })).toBeVisible();
   await expect(host.getByText(/Waiting for Ana/)).toBeVisible();
+  await expect(host.getByText("1 of 2", { exact: true })).toBeVisible();
   await doJobs(phones[1], "draw", "", 1);
   for (const p of phones) await expect(p.getByText("Step 2 of 5")).toBeVisible();
   // The next job starts with a clean canvas, not the old draft.

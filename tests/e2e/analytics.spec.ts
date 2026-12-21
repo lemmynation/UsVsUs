@@ -45,6 +45,43 @@ async function phone(browser: Browser) {
 async function allow(page: Page) {
   await page.getByRole("button", { name: "Allow analytics" }).click();
 }
+async function openSupport(page: Page) {
+  const destination = "https://ko-fi.com/xwaterlemon";
+  await page.context().route(destination, (route) => route.fulfill({ contentType: "text/html", body: "Ko-fi" }));
+  const link = page.getByRole("link", { name: /Support us on Ko-fi/ });
+  await expect(link).toHaveAttribute("href", destination);
+  await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(link).toHaveAttribute("target", "_blank");
+  const original = page.url();
+  await link.focus();
+  await expect(link).toBeFocused();
+  const popup = page.context().waitForEvent("page");
+  await link.press("Enter");
+  const tab = await popup;
+  await expect(tab).toHaveURL(destination);
+  expect(await tab.evaluate(() => [window.opener === null, document.referrer])).toEqual([true, ""]);
+  await tab.close();
+  await expect(page).toHaveURL(original);
+}
+
+test("optional Ko-fi link respects consent @layout", async ({ browser }) => {
+  const { page, hits, scripts, count } = await phone(browser);
+  await page.goto("/?private=secret");
+  await openSupport(page);
+  expect(scripts).toHaveLength(0);
+  await allow(page);
+  await expect.poll(() => count("page_view")).toBe(1);
+  expect(count("support_kofi_click")).toBe(0);
+  await openSupport(page);
+  await expect.poll(() => count("support_kofi_click")).toBe(1);
+  expect(hits.find((h) => h.name === "support_kofi_click")?.params).toMatchObject({
+    placement: "home",
+    page_location: "https://playusvsus.com/",
+  });
+  expect(count("purchase")).toBe(0);
+  await page.context().close();
+});
+
 const campaign =
   "/play/christmas-party?utm_source=facebook&utm_medium=organic_social&utm_campaign=christmas_2026&utm_content=awards_night_20261206";
 
@@ -53,7 +90,11 @@ test("one consented host and two guests produce one completed game and retain ca
   const host = await phone(browser);
   await host.page.goto(campaign + "&private=email%40example.com#private-fragment");
   expect(host.scripts).toHaveLength(0);
+  const ownIds = async () =>
+    (await host.page.context().cookies()).filter((c) => c.name === "uvu_visit" || c.name === "uvu_visitor");
+  expect(await ownIds()).toHaveLength(0);
   await allow(host.page);
+  await expect.poll(async () => (await ownIds()).length).toBe(2);
   await expect.poll(() => host.count("page_view")).toBe(1);
   await host.page.getByRole("link", { name: /Start a game/ }).click();
   await host.page.getByLabel("Your nickname").fill("PrivateHostName");
@@ -88,6 +129,7 @@ test("one consented host and two guests produce one completed game and retain ca
   }
   await host.page.getByRole("button", { name: "Start game" }).click();
   await expect(host.page.getByText("Round 1 of 3")).toBeVisible();
+  await expect(host.page.locator('a[href*="ko-fi.com"]')).toHaveCount(0);
   await playToEnd(host.page, [host.page, ...guests.map((p) => p.page)]);
   await expect.poll(() => host.count("game_completed")).toBe(1);
   for (const p of [host, ...guests]) {
@@ -118,6 +160,12 @@ test("one consented host and two guests produce one completed game and retain ca
     page_location: "https://playusvsus.com/room",
     player_role: "host",
     player_count: 3,
+  });
+  await openSupport(host.page);
+  await expect.poll(() => host.count("support_kofi_click")).toBe(1);
+  expect(host.hits.find((h) => h.name === "support_kofi_click")?.params).toMatchObject({
+    placement: "quiz_results",
+    page_location: "https://playusvsus.com/room",
   });
   await host.page.getByRole("button", { name: /Rematch with this crew/ }).click();
   await expect.poll(() => host.count("play_again")).toBe(1);
@@ -188,9 +236,11 @@ test("denial, withdrawal, blocked storage and browser signals suppress optional 
       await p.page.goto(campaign);
       expect(p.scripts).toHaveLength(1);
       expect(await googleCookies()).toHaveLength(0);
-      expect((await p.page.context().cookies()).some((c) => c.name === "uvu_src" || c.name === "uvu_session_src")).toBe(
-        false,
-      );
+      expect(
+        (await p.page.context().cookies()).some((c) =>
+          ["uvu_visitor", "uvu_visit", "uvu_src", "uvu_session_src"].includes(c.name),
+        ),
+      ).toBe(false);
     }
   }
 });

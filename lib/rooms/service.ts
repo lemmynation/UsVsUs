@@ -130,7 +130,12 @@ export function createRoomService({ store, now, randomInt, game, premium, chaos 
       code: string;
       nickname: string;
       sessionHash: string;
-    }): Promise<Result<{ roomId: string; player: Player; alreadyMember: boolean }, JoinRoomError>> {
+    }): Promise<
+      Result<
+        { roomId: string; player: Player; alreadyMember: boolean; joinedRoom?: Pick<Room, "mode" | "experience"> },
+        JoinRoomError
+      >
+    > {
       const code = normalizeJoinCode(input.code);
       if (!code) return fail("invalid_code");
       const nickname = sanitizeNickname(input.nickname);
@@ -158,7 +163,12 @@ export function createRoomService({ store, now, randomInt, game, premium, chaos 
       });
       if (added === "room_not_open") return fail("room_closed");
       if (typeof added === "string") return fail(added);
-      return ok({ roomId: room.id, player: added, alreadyMember: false });
+      return ok({
+        roomId: room.id,
+        player: added,
+        alreadyMember: false,
+        joinedRoom: { mode: room.mode, experience: room.experience },
+      });
     },
 
     /** Room state for a member. Also records that the member is still here. */

@@ -1,5 +1,9 @@
 /** Thai, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const th: Record<string, string> = {
+  "Enjoying USVSUS?": "สนุกกับ USVSUS ไหม?",
+  "Help us keep USVSUS free, create exciting new game modes, and bring more fun to your game nights. Every bit of support helps us continue building and improving the game.": "ช่วยให้ USVSUS เล่นฟรีต่อไปได้ พร้อมสร้างโหมดใหม่ ๆ ให้คืนเล่นเกมของคุณสนุกยิ่งขึ้น ทุกการสนับสนุนช่วยให้เราพัฒนาเกมต่อไปได้",
+  "Support us on Ko-fi": "สนับสนุนเราบน Ko-fi",
+  "Completely optional. Thank you for playing and supporting independent game development!": "ตามความสมัครใจเท่านั้น ขอบคุณที่เล่นและสนับสนุนนักพัฒนาเกมอิสระ!",
   Language: "ภาษา",
   "How well do you {really} know your people?": "คุณรู้จักคนของคุณ{really}แค่ไหน?",
   really: "จริงๆ",
@@ -132,6 +136,7 @@ export const th: Record<string, string> = {
   "Everyone ready? Let's go.": "ทุกคนพร้อมไหม? ไปกันเลย",
   "Waiting for 1 more player to join.": "รอผู้เล่นอีก 1 คน",
   "Waiting for {count} more players to join.": "รอผู้เล่นอีก {count} คน",
+  "Start with {count} or more players": "เริ่มเล่นได้เมื่อมีผู้เล่น {count} คน",
   "Waiting for {name} to start…": "รอ {name} เริ่ม…",
   "the host": "เจ้าของห้อง",
   "Something went wrong.": "เกิดข้อผิดพลาด",

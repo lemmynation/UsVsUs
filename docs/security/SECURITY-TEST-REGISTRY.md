@@ -15,6 +15,7 @@ Names in the unit column resolve under tests/unit with suffix .test.ts. Browser 
 | T7 | schema-policy | Verify migration RLS, RPC revocations and pinned definer paths, including replacements. Text checks require M2 and M5 for runtime assurance. |
 | T8 | Lockfile and workflows | npm audit and npm audit --omit=dev, inspect npm ls vite semver, run CI Gitleaks and CodeQL, inspect security alerts. CI fails on High or above in npm audit. Triage lower severities too. |
 | T9 | analytics-privacy, attribution, metrics | analytics covers consent, blocked storage, withdrawal, deduplication, completion and redaction using mock transport. Check external receipt separately. |
+| T11 | evidence, owner-report (candidates #64 and #66) | Test unknown activity, opt-out and withdrawal, event replay, access denial, filters, expiry, missing starts, maturity, suppression and retained counts. Validate restricted data never reaches the browser. |
 | T10 | i18n | i18n and CodeQL verify dictionary selection, unsupported codes and translated flows. |
 
 ## Manual evidence

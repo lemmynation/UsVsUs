@@ -1,5 +1,9 @@
 /** Simplified Chinese, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const zh: Record<string, string> = {
+  "Enjoying USVSUS?": "喜欢 USVSUS 吗？",
+  "Help us keep USVSUS free, create exciting new game modes, and bring more fun to your game nights. Every bit of support helps us continue building and improving the game.": "帮助我们让 USVSUS 保持免费，开发更多精彩模式，让游戏之夜更欢乐。每一份支持都能帮助我们不断完善游戏。",
+  "Support us on Ko-fi": "在 Ko-fi 上支持我们",
+  "Completely optional. Thank you for playing and supporting independent game development!": "支持完全自愿。感谢你来玩，也感谢你支持独立游戏开发！",
   Language: "语言",
   "How well do you {really} know your people?": "你{really}了解身边的人吗？",
   really: "真的",
@@ -132,6 +136,7 @@ export const zh: Record<string, string> = {
   "Everyone ready? Let's go.": "都准备好了吗？出发！",
   "Waiting for 1 more player to join.": "还在等1位玩家加入。",
   "Waiting for {count} more players to join.": "还在等{count}位玩家加入。",
+  "Start with {count} or more players": "至少 {count} 人即可开始",
   "Waiting for {name} to start…": "等待{name}开始…",
   "the host": "房主",
   "Something went wrong.": "出了点问题。",

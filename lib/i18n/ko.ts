@@ -1,5 +1,9 @@
 /** Korean, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const ko: Record<string, string> = {
+  "Enjoying USVSUS?": "USVSUS가 재미있나요?",
+  "Help us keep USVSUS free, create exciting new game modes, and bring more fun to your game nights. Every bit of support helps us continue building and improving the game.": "USVSUS를 계속 무료로 즐기고 새로운 모드로 더 신나는 게임 시간을 보낼 수 있도록 응원해 주세요. 작은 후원도 게임 개발과 개선에 큰 힘이 됩니다.",
+  "Support us on Ko-fi": "Ko-fi에서 후원하기",
+  "Completely optional. Thank you for playing and supporting independent game development!": "후원은 자유입니다. 함께 플레이하고 인디 게임 개발을 응원해 주셔서 감사합니다!",
   Language: "언어",
   "How well do you {really} know your people?": "내 사람들을 {really} 잘 알고 있나요?",
   really: "정말",
@@ -132,6 +136,7 @@ export const ko: Record<string, string> = {
   "Everyone ready? Let's go.": "모두 준비됐나요? 가 봅시다.",
   "Waiting for 1 more player to join.": "1명 더 들어오길 기다리는 중이에요.",
   "Waiting for {count} more players to join.": "{count}명 더 들어오길 기다리는 중이에요.",
+  "Start with {count} or more players": "{count}명부터 시작할 수 있어요",
   "Waiting for {name} to start…": "{name}님이 시작하길 기다리는 중…",
   "the host": "방장",
   "Something went wrong.": "문제가 생겼어요.",

@@ -1,5 +1,9 @@
 /** Japanese, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const ja: Record<string, string> = {
+  "Enjoying USVSUS?": "USVSUS を楽しんでいますか？",
+  "Help us keep USVSUS free, create exciting new game modes, and bring more fun to your game nights. Every bit of support helps us continue building and improving the game.": "USVSUS を無料で遊べるままにし、新しいモードでみんなのゲーム時間をもっと楽しくするために、ぜひ力を貸してください。少しの応援も開発や改善の助けになります。",
+  "Support us on Ko-fi": "Ko-fi で応援する",
+  "Completely optional. Thank you for playing and supporting independent game development!": "応援は任意です。遊んでくれて、インディーゲーム開発を応援してくれてありがとう！",
   Language: "言語",
   "How well do you {really} know your people?": "仲間のこと、{really}知ってる？",
   really: "どれだけ",
@@ -132,6 +136,7 @@ export const ja: Record<string, string> = {
   "Everyone ready? Let's go.": "準備はいい？さあ行こう。",
   "Waiting for 1 more player to join.": "あと1人の参加を待っています。",
   "Waiting for {count} more players to join.": "あと{count}人の参加を待っています。",
+  "Start with {count} or more players": "{count}人からスタートできます",
   "Waiting for {name} to start…": "{name}さんが始めるのを待っています…",
   "the host": "ホスト",
   "Something went wrong.": "問題が発生しました。",
