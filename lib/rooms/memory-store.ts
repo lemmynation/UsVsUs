@@ -597,6 +597,24 @@ export class MemoryRoomStore implements RoomStore {
     this.events.push(event);
   }
 
+  async retainedCounts(at: string) {
+    return {
+      rooms: this.rooms.size,
+      expired: [...this.rooms.values()].filter((r) => r.expiresAt <= at).length,
+      players: this.players.size,
+      sessions: this.sessions.size,
+      finished: [...this.sessions.values()].filter((s) => s.phase === "FINISHED").length,
+      matches: this.chaosMatches.size,
+      recaps: [...this.chaosMatches.values()].filter((m) => m.phase === "RECAP").length,
+      payments: this.payments.size,
+      entitlements: [...this.entitlements.values()].reduce((n, p) => n + p.size, 0),
+    };
+  }
+
+  async ratingSample(since: string, limit: number) {
+    return (await this.listFeedback(since, limit)).map((f) => f.rating);
+  }
+
   async listEvents(sinceIso: string, limit: number) {
     return this.events
       .filter((e) => e.createdAt >= sinceIso)

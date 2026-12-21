@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { FeedbackView, MetricsView } from "@/components/admin/metrics-view";
+import { OwnerView } from "@/components/admin/owner-view";
 import { Wordmark } from "@/components/brand/wordmark";
 import { LoadingCard } from "@/components/layout/loading-card";
 import { PageShell } from "@/components/layout/page-shell";
@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { adminToken, isAdmin } from "@/lib/admin";
-import { computeMetrics, summarizeFeedback } from "@/lib/analytics/metrics";
+import { ownerReport } from "@/lib/analytics/owner-report";
 import { RETENTION_DAYS } from "@/lib/retention";
 import { getRoomStore } from "@/lib/rooms/server";
 import { cn } from "@/lib/utils";
@@ -24,11 +24,11 @@ export const metadata: Metadata = {
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Enough for a beta; the page says so if a window holds more. */
 const MAX_EVENTS = 100_000;
-const WINDOWS = [7, 30] as const;
+const WINDOWS = [7, 30, 90] as const;
 
 export default function MetricsPage(props: PageProps<"/admin/metrics">) {
   return (
-    <PageShell className="max-w-2xl">
+    <PageShell className="max-w-5xl">
       <Suspense fallback={<LoadingCard label="Crunching numbers…" />}>
         <MetricsContent searchParams={props.searchParams} />
       </Suspense>
@@ -44,17 +44,26 @@ async function MetricsContent({ searchParams }: { searchParams: PageProps<"/admi
 
   if (!(await isAdmin())) return <LoginForm error={param("login")} />;
 
-  const days = param("days") === "30" ? 30 : 7;
+  const days = WINDOWS.find((n) => String(n) === param("days")) ?? 7;
+  // Private server audit, without cookies, query strings, identifiers or report contents.
+  console.info("[admin] authorized metrics read", days);
   const now = new Date();
   const from = new Date(now.getTime() - days * DAY_MS);
-  // 31 days of lead-in: games that finished inside the window still find their players, and
+  // An extra week before the 31-day lead-in establishes v2 coverage even with gaps, and
   // retention can tell a new player from one who was already playing before the window.
   const store = getRoomStore();
-  const [events, feedback] = await Promise.all([
-    store.listEvents(new Date(from.getTime() - 31 * DAY_MS).toISOString(), MAX_EVENTS),
-    store.listFeedback(from.toISOString(), 1000),
+  const [events, totals, ratings] = await Promise.all([
+    store.listEvents(new Date(from.getTime() - 38 * DAY_MS).toISOString(), MAX_EVENTS),
+    store.retainedCounts(now.toISOString()).catch(() => null),
+    store.ratingSample(from.toISOString(), 1000).catch(() => null),
   ]);
-  const metrics = computeMetrics(events, { from, now });
+  const report = ownerReport(
+    events,
+    from,
+    now,
+    Object.fromEntries(Object.keys(query).map((k) => [k, param(k)])),
+    events.length >= MAX_EVENTS,
+  );
 
   return (
     <>
@@ -70,7 +79,7 @@ async function MetricsContent({ searchParams }: { searchParams: PageProps<"/admi
         </form>
       </header>
 
-      <nav aria-label="Time period" className="bg-muted flex gap-1 self-start rounded-xl p-1">
+      <nav aria-label="Time period" className="bg-muted flex flex-wrap gap-1 self-start rounded-xl p-1">
         {WINDOWS.map((d) => (
           <Link
             key={d}
@@ -92,9 +101,13 @@ async function MetricsContent({ searchParams }: { searchParams: PageProps<"/admi
         </p>
       )}
 
-      <MetricsView metrics={metrics} />
-
-      <FeedbackView feedback={summarizeFeedback(feedback)} />
+      <OwnerView
+        report={report}
+        totals={totals}
+        ratings={ratings}
+        days={days}
+        asOf={now.toISOString().slice(0, 16).replace("T", " ")}
+      />
 
       <CleanupPanel query={param} />
     </>
