@@ -1,5 +1,9 @@
 /** Indonesian, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const id: Record<string, string> = {
+  "Enjoying USVSUS?": "Seru main USVSUS?",
+  "Help us keep USVSUS free, create exciting new game modes, and bring more fun to your game nights. Every bit of support helps us continue building and improving the game.": "Bantu kami menjaga USVSUS tetap gratis, membuat mode baru, dan menambah keseruan malam bermainmu. Setiap dukungan membantu kami terus menyempurnakan permainan.",
+  "Support us on Ko-fi": "Dukung kami di Ko-fi",
+  "Completely optional. Thank you for playing and supporting independent game development!": "Sepenuhnya sukarela. Terima kasih sudah bermain dan mendukung pengembangan gim indie!",
   Language: "Bahasa",
   "How well do you {really} know your people?": "Seberapa {really} kamu kenal teman-temanmu?",
   really: "kenal banget",

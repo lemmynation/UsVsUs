@@ -1,5 +1,9 @@
 /** Japanese, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const ja: Record<string, string> = {
+  "Enjoying USVSUS?": "USVSUS を楽しんでいますか？",
+  "Help us keep USVSUS free, create exciting new game modes, and bring more fun to your game nights. Every bit of support helps us continue building and improving the game.": "USVSUS を無料で遊べるままにし、新しいモードでみんなのゲーム時間をもっと楽しくするために、ぜひ力を貸してください。少しの応援も開発や改善の助けになります。",
+  "Support us on Ko-fi": "Ko-fi で応援する",
+  "Completely optional. Thank you for playing and supporting independent game development!": "応援は任意です。遊んでくれて、インディーゲーム開発を応援してくれてありがとう！",
   Language: "言語",
   "How well do you {really} know your people?": "仲間のこと、{really}知ってる？",
   really: "どれだけ",

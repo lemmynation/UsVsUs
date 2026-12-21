@@ -1,5 +1,9 @@
 /** Filipino, keyed by the English sentence. Needs a native speaker's review before release. */
 export const fil: Record<string, string> = {
+  "Enjoying USVSUS?": "Nag-e-enjoy ka ba sa USVSUS?",
+  "Help us keep USVSUS free, create exciting new game modes, and bring more fun to your game nights. Every bit of support helps us continue building and improving the game.": "Tulungan kaming panatilihing libre ang USVSUS, gumawa ng mga bagong mode at gawing mas masaya ang inyong paglalaro. Bawat ambag ay tulong sa patuloy na pagpapaganda ng laro.",
+  "Support us on Ko-fi": "Suportahan kami sa Ko-fi",
+  "Completely optional. Thank you for playing and supporting independent game development!": "Kusang-loob lang ito. Salamat sa paglalaro at pagsuporta sa mga independent na developer ng laro!",
   Language: "Wika",
 
   // Home

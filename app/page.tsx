@@ -1,3 +1,4 @@
+import { SupportLink } from "@/components/support-link";
 import { T } from "@/components/i18n/language";
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
@@ -121,6 +122,22 @@ export default function LandingPage() {
             </p>
           </details>
         ))}
+      </section>
+
+      <section
+        aria-labelledby="support-heading"
+        className="bg-card flex flex-col gap-3 rounded-3xl border border-(--us-pink)/30 p-5 text-center"
+      >
+        <h2 id="support-heading" className="font-heading text-2xl font-extrabold text-(--us-yellow)">
+          <T text="Enjoying USVSUS?" />
+        </h2>
+        <p className="text-pretty">
+          <T text="Help us keep USVSUS free, create exciting new game modes, and bring more fun to your game nights. Every bit of support helps us continue building and improving the game." />
+        </p>
+        <SupportLink placement="home" />
+        <p className="text-muted-foreground text-sm text-balance">
+          <T text="Completely optional. Thank you for playing and supporting independent game development!" />
+        </p>
       </section>
 
       <footer className="text-muted-foreground mt-auto flex justify-center gap-6 text-sm">

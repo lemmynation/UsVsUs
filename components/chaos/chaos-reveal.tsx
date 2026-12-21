@@ -1,5 +1,6 @@
 "use client";
 
+import { SupportLink } from "@/components/support-link";
 import { T, useT } from "@/components/i18n/language";
 import { msg } from "@/lib/i18n";
 import { useEffect } from "react";
@@ -173,6 +174,7 @@ export function ChaosRecap({ view, act, pending }: ChaosScreenProps) {
       <RematchPanel view={view} act={act} pending={pending} />
       <ShareActions roomId={room.id} mode={room.mode} game="chaos" />
       <FeedbackCard roomId={room.id} />
+      <SupportLink placement="chaos_results" />
     </>
   );
 }
