@@ -265,10 +265,16 @@ export function createGameService({ store, now, random, onRoomChanged }: GameSer
       if (pack) await claimOwnedPacksSafely(store, room.id, me.sessionTokenHash, now().toISOString());
 
       const active = byJoinOrder(activePlayers(players));
-      const [questions, history] = await Promise.all([
+      const [questions, history, previous] = await Promise.all([
         store.getQuestions(),
         store.getQuestionHistory(active.map((p) => p.sessionTokenHash)),
+        // Optional rotation must never make a new game depend on an old one.
+        active.length === 2 ? store.getLatestGame(room.id).catch(() => null) : null,
       ]);
+      const order = active.map((p) => p.id);
+      const last = previous?.rounds.find((r) => r.gameType === "mind_reader")?.subjectPlayerIds;
+      // An odd round gives one partner an extra guess. Alternate across same-pair rematches.
+      if (last && last.length % 2 === 1 && last[0] === order[0] && last[1] === order[1]) order.reverse();
       const plan = planGame({
         questions,
         mode: room.mode,
@@ -285,11 +291,7 @@ export function createGameService({ store, now, random, onRoomChanged }: GameSer
         minPlayers: MODE_RULES[room.mode].minPlayers,
         rounds: plan.map((r) => ({
           ...r,
-          subjectPlayerIds: subjectsForRound(
-            r.gameType,
-            r.questionIds.length,
-            active.map((p) => p.id),
-          ),
+          subjectPlayerIds: subjectsForRound(r.gameType, r.questionIds.length, order),
         })),
         now: now().toISOString(),
         packSlug: pack?.slug,

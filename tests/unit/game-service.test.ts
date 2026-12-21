@@ -766,6 +766,9 @@ describe("Engagement: rematch", () => {
     expect(await game.startGame(room.id, "host")).toMatchObject({ ok: true });
     const second = (await store.getLatestGame(room.id))!;
     expect(second.session.id).not.toBe(first.session.id);
+    const turns = first.rounds[0].subjectPlayerIds.concat(second.rounds[0].subjectPlayerIds);
+    for (const player of await store.listPlayers(room.id))
+      expect(turns.filter((id) => id === player.id)).toHaveLength(5);
     const repeats = second.rounds.flatMap((r) => r.questionIds).filter((id) => firstQuestions.includes(id));
     expect(repeats).toEqual([]);
   });
