@@ -1,5 +1,6 @@
 /** Filipino, keyed by the English sentence. Needs a native speaker's review before release. */
 export const fil: Record<string, string> = {
+  "Start with {count} or more players": "Puwede nang magsimula kapag {count} na kayo",
   Language: "Wika",
 
   // Home

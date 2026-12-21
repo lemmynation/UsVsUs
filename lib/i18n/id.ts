@@ -1,5 +1,6 @@
 /** Indonesian, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const id: Record<string, string> = {
+  "Start with {count} or more players": "Perlu {count} pemain untuk mulai",
   Language: "Bahasa",
   "How well do you {really} know your people?": "Seberapa {really} kamu kenal teman-temanmu?",
   really: "kenal banget",

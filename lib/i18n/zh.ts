@@ -1,5 +1,6 @@
 /** Simplified Chinese, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const zh: Record<string, string> = {
+  "Start with {count} or more players": "至少 {count} 人即可开始",
   Language: "语言",
   "How well do you {really} know your people?": "你{really}了解身边的人吗？",
   really: "真的",

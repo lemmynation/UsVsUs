@@ -62,7 +62,10 @@ export function JoinRoomForm({ code }: { code: string }) {
           maxLength={NICKNAME_MAX}
           placeholder={t("What should everyone call you?")}
           value={nickname}
-          onChange={(e) => setNickname(e.target.value)}
+          onChange={(e) => {
+            setNickname(e.target.value);
+            setError(null);
+          }}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "join-error" : undefined}
         />

@@ -1,5 +1,6 @@
 /** Japanese, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const ja: Record<string, string> = {
+  "Start with {count} or more players": "{count}人からスタートできます",
   Language: "言語",
   "How well do you {really} know your people?": "仲間のこと、{really}知ってる？",
   really: "どれだけ",

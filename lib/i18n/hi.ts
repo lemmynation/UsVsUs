@@ -1,5 +1,6 @@
 /** Hindi, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const hi: Record<string, string> = {
+  "Start with {count} or more players": "शुरू करने के लिए {count} खिलाड़ी चाहिए",
   Language: "भाषा",
   "How well do you {really} know your people?": "आप अपने लोगों को {really} कितना जानते हैं?",
   really: "सच में",

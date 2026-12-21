@@ -1,5 +1,6 @@
 /** Cebuano, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const ceb: Record<string, string> = {
+  "Start with {count} or more players": "Puwede nang magsugod kung {count} na mo",
   Language: "Pinulongan",
   "How well do you {really} know your people?": "{really} ba nimo kaila ang imong mga kauban?",
   really: "Unsa ka",

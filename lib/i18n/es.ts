@@ -1,5 +1,6 @@
 /** Spanish, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const es: Record<string, string> = {
+  "Start with {count} or more players": "Se necesitan {count} jugadores para empezar",
   Language: "Idioma",
   "How well do you {really} know your people?": "¿Qué tan bien conoces {really} a tu gente?",
   really: "de verdad",

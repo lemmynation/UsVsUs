@@ -1,5 +1,6 @@
 /** Thai, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const th: Record<string, string> = {
+  "Start with {count} or more players": "เริ่มเล่นได้เมื่อมีผู้เล่น {count} คน",
   Language: "ภาษา",
   "How well do you {really} know your people?": "คุณรู้จักคนของคุณ{really}แค่ไหน?",
   really: "จริงๆ",

@@ -1,5 +1,6 @@
 /** Vietnamese, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const vi: Record<string, string> = {
+  "Start with {count} or more players": "Cần {count} người để bắt đầu",
   Language: "Ngôn ngữ",
   "How well do you {really} know your people?": "Bạn {really} hiểu hội bạn của mình đến đâu?",
   really: "thật sự",

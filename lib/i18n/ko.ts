@@ -1,5 +1,6 @@
 /** Korean, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const ko: Record<string, string> = {
+  "Start with {count} or more players": "{count}명부터 시작할 수 있어요",
   Language: "언어",
   "How well do you {really} know your people?": "내 사람들을 {really} 잘 알고 있나요?",
   really: "정말",
