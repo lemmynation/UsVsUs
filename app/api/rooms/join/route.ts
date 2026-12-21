@@ -4,7 +4,8 @@ import { z } from "zod";
 import { sourceProperties, track } from "@/lib/analytics/server";
 import { apiError, isRateLimitedShared, parseBody } from "@/lib/api";
 import { notifyRoomChanged } from "@/lib/realtime/server";
-import { getRoomService } from "@/lib/rooms/server";
+import { activePlayers, MODE_RULES } from "@/lib/rooms/rules";
+import { getRoomService, getRoomStore } from "@/lib/rooms/server";
 import { getOrCreateSessionHash } from "@/lib/session";
 
 const bodySchema = z.object({
@@ -26,7 +27,21 @@ async function handlePOST(request: Request) {
 
   const { roomId, alreadyMember } = result.value;
   if (!alreadyMember) {
-    const properties = await sourceProperties();
+    const room = result.value.joinedRoom;
+    // Observe the committed roster, including concurrent joins. Count eligible rooms distinctly.
+    const players = await getRoomStore()
+      .listPlayers(roomId)
+      .catch(() => null);
+    const playerCount = players && activePlayers(players).length;
+    const properties = {
+      ...(await sourceProperties()),
+      ...room,
+      ...(room &&
+        playerCount !== null && {
+          playerCount,
+          eligible: playerCount >= MODE_RULES[room.mode].minPlayers,
+        }),
+    };
     await Promise.all([notifyRoomChanged(roomId), track("player_joined", { sessionHash, roomId, properties })]);
   }
   return NextResponse.json({ roomId, alreadyMember });

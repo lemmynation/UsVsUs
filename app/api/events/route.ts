@@ -9,6 +9,7 @@ import { apiError, isRateLimited, parseBody } from "@/lib/api";
 import { readSessionHash } from "@/lib/session";
 
 const bodySchema = z.object({
+  eventId: z.uuidv4().optional(),
   name: z.enum(CLIENT_EVENTS),
   roomId: z.uuid().nullish(),
   properties: z.unknown().optional(),
@@ -29,6 +30,6 @@ export async function POST(request: Request) {
     return new NextResponse(null, { status: 204 });
   const properties = clientProperties(body.name, body.properties);
   if (!properties) return apiError("invalid_input");
-  await track(body.name, { sessionHash, roomId: body.roomId, properties });
+  await track(body.name, { sessionHash, roomId: body.roomId, properties, eventId: body.eventId });
   return new NextResponse(null, { status: 204 });
 }

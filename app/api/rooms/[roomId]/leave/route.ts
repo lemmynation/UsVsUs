@@ -16,9 +16,9 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/rooms/[
   const result = await getRoomService().leaveRoom(roomId, sessionHash);
   if (!result.ok) return apiError(result.error);
 
-  await notifyRoomChanged(roomId);
+  await Promise.all([notifyRoomChanged(roomId), track("player_exited", { sessionHash, roomId })]);
   if (result.value === "ended_early") {
-    await track("game_abandoned", { sessionHash, roomId });
+    await track("game_abandoned", { sessionHash, roomId, properties: { reason: "leave" } });
     return NextResponse.json({ ok: true, transition: "game_abandoned" });
   }
   return NextResponse.json({ ok: true });

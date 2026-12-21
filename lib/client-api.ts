@@ -1,5 +1,5 @@
 import { measure } from "@/lib/analytics/measurement";
-import { preference } from "@/lib/analytics/preferences";
+import { preference, rememberVisit } from "@/lib/analytics/preferences";
 import { errorMessage } from "@/lib/rooms/errors";
 import type { ClientEventName } from "@/lib/analytics/events";
 
@@ -41,6 +41,7 @@ export function trackClient(
   roomId?: string,
 ) {
   if (name !== "connection_restored" && preference() !== "allow") return;
+  rememberVisit();
   if (name === "invite_opened") measure("invite_opened", {}, location.pathname);
   if (name === "premium_pack_viewed")
     measure("premium_viewed", { premium_pack_type: properties?.comingSoon ? "coming_soon" : "standard" }, roomId);
@@ -56,7 +57,7 @@ export function trackClient(
   void fetch("/api/events", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, properties, roomId }),
+    body: JSON.stringify({ name, properties, roomId, eventId: globalThis.crypto?.randomUUID?.() }),
     keepalive: true,
   }).catch(() => {});
 }

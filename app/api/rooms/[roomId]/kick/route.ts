@@ -23,7 +23,7 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/rooms/[
 
   await notifyRoomChanged(roomId);
   if (result.value === "ended_early") {
-    await track("game_abandoned", { sessionHash, roomId });
+    await track("game_abandoned", { sessionHash, roomId, properties: { reason: "removal" } });
     return NextResponse.json({ ok: true, transition: "game_abandoned" });
   }
   return NextResponse.json({ ok: true });

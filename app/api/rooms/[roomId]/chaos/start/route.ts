@@ -30,6 +30,7 @@ async function handlePOST(request: NextRequest, ctx: RouteContext<"/api/rooms/[r
       sessionHash,
       roomId,
       properties: {
+        experience: "chain_reactions",
         game: match?.gameId ?? "mutation_machine",
         playerCount: match?.plan.playerOrder.length ?? 0,
         vibe: match?.plan.vibe ?? "surprise",

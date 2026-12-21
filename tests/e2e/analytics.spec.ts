@@ -53,7 +53,11 @@ test("one consented host and two guests produce one completed game and retain ca
   const host = await phone(browser);
   await host.page.goto(campaign + "&private=email%40example.com#private-fragment");
   expect(host.scripts).toHaveLength(0);
+  const ownIds = async () =>
+    (await host.page.context().cookies()).filter((c) => c.name === "uvu_visit" || c.name === "uvu_visitor");
+  expect(await ownIds()).toHaveLength(0);
   await allow(host.page);
+  await expect.poll(async () => (await ownIds()).length).toBe(2);
   await expect.poll(() => host.count("page_view")).toBe(1);
   await host.page.getByRole("link", { name: /Start a game/ }).click();
   await host.page.getByLabel("Your nickname").fill("PrivateHostName");
@@ -188,9 +192,11 @@ test("denial, withdrawal, blocked storage and browser signals suppress optional 
       await p.page.goto(campaign);
       expect(p.scripts).toHaveLength(1);
       expect(await googleCookies()).toHaveLength(0);
-      expect((await p.page.context().cookies()).some((c) => c.name === "uvu_src" || c.name === "uvu_session_src")).toBe(
-        false,
-      );
+      expect(
+        (await p.page.context().cookies()).some((c) =>
+          ["uvu_visitor", "uvu_visit", "uvu_src", "uvu_session_src"].includes(c.name),
+        ),
+      ).toBe(false);
     }
   }
 });

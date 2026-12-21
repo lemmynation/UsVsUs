@@ -54,6 +54,11 @@ export interface GameServiceDeps {
   now: () => Date;
   random: () => number;
   /** Called when the service changes a room on its own (e.g. passing host), so clients can be pinged. */
+  observe?: (
+    event: "round_entered" | "reveal_entered" | "reveal_advanced",
+    roomId: string,
+    dimensions: Record<string, string | number>,
+  ) => void;
   onRoomChanged?: (roomId: string) => Promise<void>;
 }
 
@@ -101,7 +106,7 @@ function countable(responses: GameResponse[], players: Player[]) {
 /** A game needs at least two people; below that there's nothing to guess or vote on. */
 const MIN_PLAYERS_TO_CONTINUE = 2;
 
-export function createGameService({ store, now, random, onRoomChanged }: GameServiceDeps) {
+export function createGameService({ store, now, random, onRoomChanged, observe }: GameServiceDeps) {
   async function findQuestion(id: string): Promise<Question | undefined> {
     return (await store.getQuestions()).find((q) => q.id === id);
   }
@@ -222,6 +227,19 @@ export function createGameService({ store, now, random, onRoomChanged }: GameSer
       const after = game.session.phase === "REVEAL" || game.session.phase === "SCOREBOARD";
       await wrappedFor({ ...game, session: moved }, room, players, after);
     }
+    if (moved !== "stale" && observe) {
+      const dimensions = {
+        mode: room.mode,
+        experience: room.experience,
+        playerCount: activePlayers(players).length,
+        round: moved.roundIndex + 1,
+        roundType: game.rounds[moved.roundIndex]?.gameType ?? "unknown",
+      };
+      if (moved.phase === "REVEAL") observe("reveal_entered", room.id, dimensions);
+      if (game.session.phase === "REVEAL") observe("reveal_advanced", room.id, dimensions);
+      if (moved.phase === "QUESTION_OPEN" && game.session.phase === "ROUND_INTRO")
+        observe("round_entered", room.id, dimensions);
+    }
     return moved;
   }
 
@@ -248,7 +266,7 @@ export function createGameService({ store, now, random, onRoomChanged }: GameSer
       roomId: string,
       sessionHash: string,
       options: { packSlug?: string } = {},
-    ): Promise<Result<{ sessionId: string }, StartGameError>> {
+    ): Promise<Result<{ sessionId: string; dimensions: Record<string, string | number> }, StartGameError>> {
       const membership = await loadMembership(store, roomId, sessionHash);
       if (!membership.ok) return membership;
       const { room, players, me } = membership.value;
@@ -295,7 +313,15 @@ export function createGameService({ store, now, random, onRoomChanged }: GameSer
         packSlug: pack?.slug,
       });
       if (typeof started === "string") return fail(started);
-      return ok({ sessionId: started.session.id });
+      return ok({
+        sessionId: started.session.id,
+        dimensions: {
+          mode: room.mode,
+          experience: room.experience,
+          playerCount: active.length,
+          questions: plan.reduce((sum, r) => sum + r.questionIds.length, 0),
+        },
+      });
     },
 
     /** Locks in the caller's answer. Reveals automatically once everyone still here has answered. */
