@@ -1,3 +1,6 @@
+import { BUNDLED_QUESTIONS } from "@/lib/game/questions";
+import { ROUND_LINEUP } from "@/lib/game/engines";
+import { assign, stepsFor } from "@/lib/chaos/plan";
 import { describe, expect, it } from "vitest";
 import { pickQuestions, planGame, type QuestionHistory } from "@/lib/game/question-picker";
 import type { Question, QuestionCategory } from "@/types/game";
@@ -110,5 +113,43 @@ describe("planGame", () => {
     const p = plan(["most_likely", "most_likely", "most_likely"]); // 12 questions for 15 slots
     expect(p.map((r) => r.questionIds.length)).toEqual([5, 5, 2]);
     expect(plan(["mind_reader", "this_or_that"]).map((r) => r.gameType)).toEqual(["this_or_that"]);
+  });
+});
+
+describe("offline length and opportunity experiments", () => {
+  it.each([3, 5, 7])("fills %i free questions per round with no repeated IDs or pack leakage", (perRound) => {
+    const free = new Set(BUNDLED_QUESTIONS.filter((q) => !q.pack && q.active !== false).map((q) => q.id));
+    for (const mode of ["couple", "friends", "circle"] as const) {
+      for (let seed = 1; seed <= 30; seed++) {
+        const plan = planGame({
+          questions: BUNDLED_QUESTIONS,
+          history: new Map(),
+          mode,
+          lineup: ROUND_LINEUP[mode],
+          perRound,
+          random: seeded(seed),
+        });
+        const ids = plan.flatMap((r) => r.questionIds);
+        expect(ids).toHaveLength(3 * perRound);
+        expect(new Set(ids).size).toEqual(ids.length);
+        expect(ids.every((id) => free.has(id))).toBe(true);
+      }
+    }
+  });
+  it("compares a possible three-step tutorial with five-step play across 2 to 10 players", () => {
+    for (let n = 2; n <= 10; n++) {
+      const group = Array.from({ length: n }, (_, i) => String(i));
+      const jobs = assign(group);
+      for (const step of stepsFor(n)) {
+        const load = group.map((id) => jobs.filter((job) => job.step === step.index && job.playerId === id).length);
+        expect(Math.min(...load)).toBeGreaterThan(0);
+        expect(new Set(load).size).toBe(1);
+      }
+      expect(
+        stepsFor(n)
+          .slice(0, 3)
+          .map((s) => s.kind),
+      ).toEqual(["create", "mutate", "detect"]);
+    }
   });
 });
