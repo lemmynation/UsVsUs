@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Browser } from "@playwright/test";
 import { E2E_ADMIN_TOKEN } from "./env";
 import {
   closeExtraPhones,
@@ -109,7 +109,22 @@ test("sound is off by default, and turning it on sticks after a refresh", async 
   await expect(host.getByRole("button", { name: "Sound" })).toHaveAttribute("aria-pressed", "true");
 });
 
+// Source breakdowns require at least five distinct consenting browsers.
+async function fourMoreVisits(browser: Browser, url: string, event: string) {
+  for (let i = 0; i < 4; i++) {
+    const p = await newPlayer(browser);
+    await p.goto(url);
+    const delivered = p.waitForResponse(
+      (r) => r.url().endsWith("/api/events") && r.request().postDataJSON().name === event,
+    );
+    await p.getByRole("button", { name: "Allow analytics" }).click();
+    expect((await delivered).status()).toBe(204);
+    await p.context().close();
+  }
+}
+
 test("the dashboard credits visits, rooms and joins to where people came from", async ({ browser, page }) => {
+  test.setTimeout(60_000);
   const source = "influencer";
   // A visit tagged with a campaign; this phone then creates a room (credited to the same source).
   const host = await newPlayer(browser);
@@ -134,10 +149,20 @@ test("the dashboard credits visits, rooms and joins to where people came from", 
   await page.getByRole("button", { name: "Log in" }).click();
   await expect(page.getByRole("heading", { name: "Growth and retention" })).toBeVisible();
   const row = page.getByRole("row").filter({ hasText: source });
+  await expect(row).toHaveCount(0);
+  await fourMoreVisits(browser, "/?utm_source=" + source, "landing_view");
+  await page.reload();
   await expect(row).toBeVisible();
-  // Source, visits, rooms, joins, finished.
-  await expect(row.getByRole("cell")).toHaveText([source, "1", "1", "0", "0"]);
-  for (const label of ["Visit → room", "Invite conversion", "Day 1", "Day 7", "Day 30", "Pack interest", "Price interest"]) {
+  await expect(row.getByRole("cell")).toHaveText([source, "5", "5", "<5", "0", "0", "0"]);
+  for (const label of [
+    "Visit → room",
+    "Invite conversion",
+    "Day 1",
+    "Day 7",
+    "Day 30",
+    "Pack interest",
+    "Price interest",
+  ]) {
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   }
   await expectAccessible(page);
@@ -155,6 +180,10 @@ test("joining from an invite link is credited to the invite", async ({ browser, 
   await page.goto("/admin/metrics");
   await page.getByLabel("Admin token").fill(E2E_ADMIN_TOKEN);
   await page.getByRole("button", { name: "Log in" }).click();
+  test.setTimeout(60_000);
+  await fourMoreVisits(browser, "/join/" + code + "?utm_source=invite", "invite_opened");
+  await page.reload();
   const invite = page.getByRole("row").filter({ has: page.getByRole("cell", { name: "invite", exact: true }) });
   await expect(invite).toBeVisible();
+  await expect(invite.getByRole("cell").nth(4)).toHaveText("<5");
 });

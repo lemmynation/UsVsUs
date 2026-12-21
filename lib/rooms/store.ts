@@ -61,7 +61,22 @@ export interface CleanupResult {
  * atomically — rules.ts gives friendly errors first, the store is the backstop
  * for races between concurrent requests.
  */
+export interface RetainedCounts {
+  rooms: number;
+  expired: number;
+  players: number;
+  sessions: number;
+  finished: number;
+  matches: number;
+  recaps: number;
+  payments: number;
+  entitlements: number;
+}
+
 export interface RoomStore {
+  /** Private reporting only. Counts across all retained activity, independent of event filters. */
+  retainedCounts(at: string): Promise<RetainedCounts>;
+  ratingSample(since: string, limit: number): Promise<number[]>;
   createRoom(input: {
     joinCode: string;
     mode: Mode;

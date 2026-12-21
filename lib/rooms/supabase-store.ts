@@ -698,6 +698,40 @@ export class SupabaseRoomStore implements RoomStore {
     check(error, "recordEvent");
   }
 
+  async retainedCounts(at: string) {
+    // HEAD requests only. No member, order, answer or account contents.
+    const count = (table: string) => this.db.from(table).select("*", { count: "exact", head: true });
+    const results = await Promise.all([
+      count("rooms"),
+      count("rooms").lte("expires_at", at),
+      count("players"),
+      count("game_sessions"),
+      count("game_sessions").eq("phase", "FINISHED"),
+      count("chaos_matches"),
+      count("chaos_matches").eq("phase", "RECAP"),
+      count("payments"),
+      count("entitlements"),
+    ]);
+    const [rooms, expired, players, sessions, finished, matches, recaps, payments, entitlements] = results.map(
+      ({ count, error }) => {
+        if (error || count === null) throw new Error("Report counts unavailable");
+        return count;
+      },
+    );
+    return { rooms, expired, players, sessions, finished, matches, recaps, payments, entitlements };
+  }
+
+  async ratingSample(since: string, limit: number) {
+    const { data, error } = await this.db
+      .from("feedback")
+      .select("rating")
+      .gte("created_at", since)
+      .order("created_at", { ascending: false })
+      .limit(Math.min(limit, 1000));
+    check(error, "ratingSample");
+    return (data ?? []).map((row) => Number(row.rating));
+  }
+
   async listEvents(sinceIso: string, limit: number) {
     const PAGE = 1000; // PostgREST caps a response at 1000 rows
     const out: AnalyticsEvent[] = [];
