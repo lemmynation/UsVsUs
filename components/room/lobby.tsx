@@ -96,6 +96,7 @@ export function Lobby({
   async function act(key: string, path: string, body?: unknown, { refreshAfter = true } = {}) {
     // Answers guard against double taps themselves, so they never wait on (or block) host actions.
     const exclusive = key !== "answer";
+    let released = false;
     if (exclusive && busy.current) return false;
     if (exclusive) {
       busy.current = true;
@@ -116,6 +117,7 @@ export function Lobby({
       // Release before the follow-up refresh: on a slow connection the next screen can
       // arrive (via realtime) while that refresh is still loading, and its taps must work.
       if (exclusive) {
+        released = true;
         busy.current = false;
         setPending(null);
       }
@@ -145,7 +147,8 @@ export function Lobby({
       setActionError(err instanceof ApiError ? err.message : errorMessage("unknown"));
       return false;
     } finally {
-      if (exclusive) {
+      // An older refresh must not release a newer action.
+      if (exclusive && !released) {
         busy.current = false;
         setPending(null);
       }

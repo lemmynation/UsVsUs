@@ -15,24 +15,31 @@ export class ApiError extends Error {
 /** POST/GET JSON to our own API and turn error responses into ApiError with friendly copy. */
 export async function apiFetch<T>(
   path: string,
-  init?: { method?: "GET" | "POST" | "DELETE"; body?: unknown },
+  init?: { method?: "GET" | "POST" | "DELETE"; body?: unknown; readTimeoutMs?: number },
 ): Promise<T> {
-  let res: Response;
+  // Bound room synchronization, including body reads. Never replay a mutation.
+  const controller = init?.readTimeoutMs && (!init.method || init.method === "GET") ? new AbortController() : null;
+  const deadline = controller ? setTimeout(() => controller.abort(), init?.readTimeoutMs) : undefined;
   try {
-    res = await fetch(path, {
+    const res = await fetch(path, {
       method: init?.method ?? "GET",
       headers: init?.body === undefined ? undefined : { "Content-Type": "application/json" },
       body: init?.body === undefined ? undefined : JSON.stringify(init.body),
       cache: "no-store",
+      signal: controller?.signal,
     });
-  } catch {
-    throw new ApiError("network", "You seem to be offline. Check your connection and try again.");
-  }
-  if (res.ok) return (res.status === 204 ? null : await res.json()) as T;
+    if (res.ok) return (res.status === 204 ? null : await res.json()) as T;
+    if (controller && res.status >= 500) throw new ApiError("network", errorMessage("network"));
 
-  const data = (await res.json().catch(() => null)) as { error?: string; message?: string } | null;
-  const code = data?.error ?? "unknown";
-  throw new ApiError(code, data?.message ?? errorMessage(code));
+    const data = (await res.json().catch(() => null)) as { error?: string; message?: string } | null;
+    const code = data?.error ?? "unknown";
+    throw new ApiError(code, data?.message ?? errorMessage(code));
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new ApiError("network", "You seem to be offline. Check your connection and try again.");
+  } finally {
+    clearTimeout(deadline);
+  }
 }
 
 export function trackClient(
