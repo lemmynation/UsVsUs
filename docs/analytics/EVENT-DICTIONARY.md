@@ -5,6 +5,7 @@ All enabled GA4 events require affirmative browser consent and an eligible envir
 | GA4 event | When to count one | Parameters and interpretation |
 | --- | --- | --- |
 | `page_view` | First permitted view of a reportable route, then client navigation. A real document reload is another view. | Fixed origin, coarse path and title, safe previous page. Private invites map to /join/invite and games to /room. Admin, checkout, Party Screen, API and unknown paths are excluded. |
+| `support_kofi_click` | Activation of the external Ko-fi link after consent | `placement` is `home`, `quiz_results` or `chaos_results`. Uses the existing coarse page location. Measures interest only. No payment, amount or revenue is inferred. |
 | `create_game_click` | Enabled creation form submitted | Host and game mode. Failed attempts still count here. |
 | `game_created` | Successful create API response | Host and mode. Counts a new hosted room, including rooms that never start. One per newly created room. |
 | `join_game_click` | Nickname form submitted to join a room | Guest. Looking up a code alone does not submit membership. |

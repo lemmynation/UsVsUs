@@ -3,6 +3,7 @@ import { campaignFields } from "./campaign";
 import { clearGoogleCookies, preference, touches } from "./preferences";
 
 type MeasurementEvent =
+  | "support_kofi_click"
   | "page_view"
   | "create_game_click"
   | "game_created"
@@ -19,6 +20,7 @@ type MeasurementEvent =
   | "premium_viewed"
   | "premium_interest";
 type Parameters = {
+  placement?: "home" | "quiz_results" | "chaos_results";
   game_mode?: Mode;
   player_role?: "host" | "guest";
   player_count?: number;
@@ -177,6 +179,12 @@ export function measure(name: MeasurementEvent, params: Parameters = {}, onceKey
       page_title: "UsVsUs " + path,
       ...(debug && location.hostname !== "playusvsus.com" && { debug_mode: true }),
     };
+    if (
+      name === "support_kofi_click" &&
+      params.placement &&
+      ["home", "quiz_results", "chaos_results"].includes(params.placement)
+    )
+      data.placement = params.placement;
     if (params.game_mode && ["couple", "friends", "circle"].includes(params.game_mode))
       data.game_mode = params.game_mode;
     if (params.player_role === "host" || params.player_role === "guest") data.player_role = params.player_role;

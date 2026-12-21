@@ -1,5 +1,6 @@
 "use client";
 
+import { SupportLink } from "@/components/support-link";
 import { useT } from "@/components/i18n/language";
 import { useEffect } from "react";
 import { WinnerMoment } from "@/components/fx/winner-moment";
@@ -58,6 +59,7 @@ export function WrappedScreen(props: GameScreenProps) {
       {/* Hidden when nothing was scoreable (e.g. the game ended early): all-dash bars say nothing. */}
       {twoPlayer && report.rounds.some((r) => r.possible > 0) && <WrappedBreakdown report={report} />}
       <FeedbackCard roomId={roomId} />
+      <SupportLink placement="quiz_results" />
     </>
   );
 }

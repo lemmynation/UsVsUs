@@ -124,9 +124,10 @@ export default function PrivacyPage() {
           <li>Vercel hosts the website (server in Singapore) and sees technical details like your network address.</li>
           <li>
             With your permission, Google Analytics receives pseudonymous browser identifiers, public page categories,
-            campaign labels and gameplay milestones. Vercel Web Analytics counts page visits and Vercel Speed Insights
-            measures page performance, both without cookies. Providers receive network information when your browser
-            connects. We disable Google advertising features.
+            campaign labels, gameplay milestones and which Ko-fi support link you click. We receive no payment details
+            through this link. Vercel Web Analytics counts page visits and Vercel Speed Insights measures page
+            performance, both without cookies. Providers receive network information when your browser connects. We
+            disable Google advertising features.
           </li>
           <li>Supabase hosts the database, in Singapore.</li>
         </ul>
