@@ -1,6 +1,5 @@
 /** Filipino, keyed by the English sentence. Needs a native speaker's review before release. */
 export const fil: Record<string, string> = {
-  "Start with {count} or more players": "Puwede nang magsimula kapag {count} na kayo",
   Language: "Wika",
 
   // Home
@@ -156,6 +155,7 @@ export const fil: Record<string, string> = {
   "Everyone ready? Let's go.": "Handa na ang lahat? Tara.",
   "Waiting for 1 more player to join.": "Naghihintay pa ng 1 manlalaro.",
   "Waiting for {count} more players to join.": "Naghihintay pa ng {count} manlalaro.",
+  "Start with {count} or more players": "Puwede nang magsimula kapag {count} na kayo",
   "Waiting for {name} to start…": "Hinihintay si {name} na magsimula…",
   "the host": "ang host",
 

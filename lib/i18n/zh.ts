@@ -1,6 +1,5 @@
 /** Simplified Chinese, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const zh: Record<string, string> = {
-  "Start with {count} or more players": "至少 {count} 人即可开始",
   Language: "语言",
   "How well do you {really} know your people?": "你{really}了解身边的人吗？",
   really: "真的",
@@ -133,6 +132,7 @@ export const zh: Record<string, string> = {
   "Everyone ready? Let's go.": "都准备好了吗？出发！",
   "Waiting for 1 more player to join.": "还在等1位玩家加入。",
   "Waiting for {count} more players to join.": "还在等{count}位玩家加入。",
+  "Start with {count} or more players": "至少 {count} 人即可开始",
   "Waiting for {name} to start…": "等待{name}开始…",
   "the host": "房主",
   "Something went wrong.": "出了点问题。",

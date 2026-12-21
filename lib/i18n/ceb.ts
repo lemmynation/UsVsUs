@@ -1,6 +1,5 @@
 /** Cebuano, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const ceb: Record<string, string> = {
-  "Start with {count} or more players": "Puwede nang magsugod kung {count} na mo",
   Language: "Pinulongan",
   "How well do you {really} know your people?": "{really} ba nimo kaila ang imong mga kauban?",
   really: "Unsa ka",
@@ -133,6 +132,7 @@ export const ceb: Record<string, string> = {
   "Everyone ready? Let's go.": "Andam na ang tanan? Tara.",
   "Waiting for 1 more player to join.": "Naghulat pa og 1 ka magdudula.",
   "Waiting for {count} more players to join.": "Naghulat pa og {count} ka magdudula.",
+  "Start with {count} or more players": "Puwede nang magsugod kung {count} na mo",
   "Waiting for {name} to start…": "Naghulat nga mosugod si {name}…",
   "the host": "ang host",
   "Something went wrong.": "Naay problema.",

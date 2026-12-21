@@ -1,6 +1,5 @@
 /** Indonesian, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const id: Record<string, string> = {
-  "Start with {count} or more players": "Perlu {count} pemain untuk mulai",
   Language: "Bahasa",
   "How well do you {really} know your people?": "Seberapa {really} kamu kenal teman-temanmu?",
   really: "kenal banget",
@@ -133,6 +132,7 @@ export const id: Record<string, string> = {
   "Everyone ready? Let's go.": "Semua siap? Ayo.",
   "Waiting for 1 more player to join.": "Menunggu 1 pemain lagi.",
   "Waiting for {count} more players to join.": "Menunggu {count} pemain lagi.",
+  "Start with {count} or more players": "Perlu {count} pemain untuk mulai",
   "Waiting for {name} to start…": "Menunggu {name} memulai…",
   "the host": "host",
   "Something went wrong.": "Ada yang salah.",

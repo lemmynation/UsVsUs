@@ -1,6 +1,5 @@
 /** Korean, keyed by the English sentence. Machine-translated: needs a native speaker's review before release. */
 export const ko: Record<string, string> = {
-  "Start with {count} or more players": "{count}명부터 시작할 수 있어요",
   Language: "언어",
   "How well do you {really} know your people?": "내 사람들을 {really} 잘 알고 있나요?",
   really: "정말",
@@ -133,6 +132,7 @@ export const ko: Record<string, string> = {
   "Everyone ready? Let's go.": "모두 준비됐나요? 가 봅시다.",
   "Waiting for 1 more player to join.": "1명 더 들어오길 기다리는 중이에요.",
   "Waiting for {count} more players to join.": "{count}명 더 들어오길 기다리는 중이에요.",
+  "Start with {count} or more players": "{count}명부터 시작할 수 있어요",
   "Waiting for {name} to start…": "{name}님이 시작하길 기다리는 중…",
   "the host": "방장",
   "Something went wrong.": "문제가 생겼어요.",
