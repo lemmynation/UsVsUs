@@ -132,6 +132,7 @@ export const vi: Record<string, string> = {
   "Everyone ready? Let's go.": "Mọi người sẵn sàng chưa? Chơi thôi.",
   "Waiting for 1 more player to join.": "Đang chờ thêm 1 người chơi.",
   "Waiting for {count} more players to join.": "Đang chờ thêm {count} người chơi.",
+  "Start with {count} or more players": "Cần {count} người để bắt đầu",
   "Waiting for {name} to start…": "Đang chờ {name} bắt đầu…",
   "the host": "chủ phòng",
   "Something went wrong.": "Đã có lỗi xảy ra.",

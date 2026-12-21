@@ -1,3 +1,4 @@
+import { MODE_RULES } from "@/lib/rooms/rules";
 import { T } from "@/components/i18n/language";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -83,7 +84,7 @@ async function JoinContent({ params }: { params: PageProps<"/join/[code]">["para
             <>
               <T
                 text="{name} invited you to"
-                vars={{ name: <span className="text-foreground font-semibold">{preview.hostNickname}</span> }}
+                vars={{ name: <span className="text-foreground font-semibold break-all">{preview.hostNickname}</span> }}
               />
             </>
           ) : (
@@ -99,6 +100,11 @@ async function JoinContent({ params }: { params: PageProps<"/join/[code]">["para
           <T text="code" />{" "}
           <span className="text-foreground font-mono font-semibold">{preview.joinCode}</span>
         </p>
+        {MODE_RULES[preview.mode].minPlayers < preview.maxPlayers && (
+          <p className="text-base font-semibold text-(--us-yellow)">
+            <T text="Start with {count} or more players" vars={{ count: MODE_RULES[preview.mode].minPlayers }} />
+          </p>
+        )}
         <p className="mt-2 text-base">
           <T text={game.pitch} /> <T text="About {duration}." vars={{ duration: <T text={game.duration} /> }} />
         </p>

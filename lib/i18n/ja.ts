@@ -132,6 +132,7 @@ export const ja: Record<string, string> = {
   "Everyone ready? Let's go.": "準備はいい？さあ行こう。",
   "Waiting for 1 more player to join.": "あと1人の参加を待っています。",
   "Waiting for {count} more players to join.": "あと{count}人の参加を待っています。",
+  "Start with {count} or more players": "{count}人からスタートできます",
   "Waiting for {name} to start…": "{name}さんが始めるのを待っています…",
   "the host": "ホスト",
   "Something went wrong.": "問題が発生しました。",

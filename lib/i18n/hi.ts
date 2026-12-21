@@ -132,6 +132,7 @@ export const hi: Record<string, string> = {
   "Everyone ready? Let's go.": "सब तैयार? चलो शुरू करें।",
   "Waiting for 1 more player to join.": "1 और खिलाड़ी के जुड़ने का इंतज़ार।",
   "Waiting for {count} more players to join.": "{count} और खिलाड़ियों के जुड़ने का इंतज़ार।",
+  "Start with {count} or more players": "शुरू करने के लिए {count} खिलाड़ी चाहिए",
   "Waiting for {name} to start…": "{name} के शुरू करने का इंतज़ार…",
   "the host": "होस्ट",
   "Something went wrong.": "कुछ गड़बड़ हो गई।",
