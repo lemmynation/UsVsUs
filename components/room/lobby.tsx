@@ -240,9 +240,7 @@ export function Lobby({
       ) : (
         <>
           <div>
-            <h1 className="font-heading text-4xl font-extrabold break-words">
-              {room.name ?? t("{label} lobby", { label: t(label) })}
-            </h1>
+            <h1 className="font-heading text-4xl font-extrabold break-words">{room.name ?? t("{label} lobby", { label: t(label) })}</h1>
             {/* People who came in by link never saw the home page: one line on what this game is. */}
             <p className="text-muted-foreground mt-1 text-base">
               <strong className="text-foreground">
@@ -335,9 +333,7 @@ export function Lobby({
           ) : null}
           {!chain && !me.isHost && unlockedPacks.length > 0 && (
             <p className="border-mode-gradient rounded-2xl p-4 text-center text-lg">
-              {t("{packs} unlocked for this room", {
-                packs: unlockedPacks.map((p) => `${p.emoji} ${p.name}`).join(" · "),
-              })}
+              {t("{packs} unlocked for this room", { packs: unlockedPacks.map((p) => `${p.emoji} ${p.name}`).join(" · ") })}
             </p>
           )}
 
@@ -382,10 +378,7 @@ export function Lobby({
               </>
             ) : (
               <p className="bg-card rounded-2xl p-4 text-center text-lg" aria-live="polite">
-                <T
-                  text="Waiting for {name} to start…"
-                  vars={{ name: <strong>{host?.nickname ?? t("the host")}</strong> }}
-                />
+                <T text="Waiting for {name} to start…" vars={{ name: <strong>{host?.nickname ?? t("the host")}</strong> }} />
               </p>
             )}
           </div>
