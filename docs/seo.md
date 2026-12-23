@@ -27,7 +27,7 @@ return the site. Start here, in this order:
 3. **Links from other sites**: this decides more than anything on the page. List the game on Product Hunt and
    AlternativeTo (not itch.io: its rules discourage pages that only link elsewhere); pitch it to blogs that publish
    "long-distance couple games" and "barkada games" lists; link the site from every social profile.
-4. **Social profiles**: YouTube is in the structured data (`sameAs`). Send the others once they open for people who
-   aren't signed in.
+4. **Social profiles**: YouTube, TikTok and Facebook are in the structured data (`sameAs` in `lib/seo.ts`). If a
+   handle changes, change it there too.
 5. After four weeks, open Search Console → Performance → Queries. Improve the pages that sit at positions 5 to 20
    before writing new ones.
