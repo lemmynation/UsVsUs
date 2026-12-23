@@ -11,3 +11,7 @@ Start from the last verified SHA in the [baseline](SECURITY-BASELINE.md) and the
 | Before monetization | Owner and independent reviewer | Audit payment design and deployment, provider authenticity, server validation, ownership, replay, recovery, idempotency, refunds, revocation, recovery objectives and eligible hosting. |
 
 Perform a comprehensive reassessment for payments, authentication or authorization changes, database access policy changes, major infrastructure or architecture changes, significant framework upgrades, a relevant Critical or High disclosure, suspected incident or materially stale evidence. Keep public findings redacted. Do not start paid monitoring or an external scheduler without approval.
+
+## Recovery cadence from 2026-12-21 PHT
+
+Daily check Task Scheduler result and Status, including on returning from sleep or logout. Treat missing success over 26 hours as an incident. Weekly verify an older copy and perform an approved offline export. Monthly test portable recovery independently and review seven-day and four-week selection, available disk space, credentials, certificate and provider scope. Rehearse changes before adding Auth, Storage, Vault, new schemas or durable payments. See [recovery](BACKUP-AND-RECOVERY.md).

@@ -1,5 +1,9 @@
 # Security changelog
 
+## v1.1 | 2026-12-21 PHT
+
+[PR 59](https://github.com/lemmynation/UsVsUs/pull/59), ab677d7. The owner-operated backup runner verified real logical data in isolation. B01 moves from BLOCKED to MITIGATED. M5 measured 1.805 seconds for the second restore and checks. Daily target 24 hours when successful. Independent media, scheduled history and full-service RTO remain open. No application, payment or database schema change.
+
 ## v1.0 | 2026-12-20
 
 - Established the verified application snapshot at 9a1cd49 after [#56](https://github.com/lemmynation/UsVsUs/pull/56) and [#57](https://github.com/lemmynation/UsVsUs/pull/57). Imported eight fixes and retained follow-up IDs.
