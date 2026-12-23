@@ -7,23 +7,25 @@ import { SITE_DESCRIPTION } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
+// `subsets` only picks what is preloaded; accented and Vietnamese letters still load when a page uses them.
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin", "latin-ext", "vietnamese"],
+  subsets: ["latin"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin", "latin-ext", "vietnamese"],
+  subsets: ["latin"],
+  preload: false, // only room codes use it
 });
 
 const display = Bricolage_Grotesque({
   variable: "--font-display",
-  subsets: ["latin", "latin-ext", "vietnamese"],
+  subsets: ["latin"],
   weight: ["700", "800"],
 });
 
-const title = "Us vs. Us — Free party game you play on your phones";
+const title = "Us vs. Us — Free online party game for couples and friends";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl(),
@@ -38,6 +40,8 @@ export const metadata: Metadata = {
     locale: "en_PH",
   },
   twitter: { card: "summary_large_image" },
+  // Lets search and AI results show long excerpts and big pictures.
+  robots: { "max-snippet": -1, "max-image-preview": "large" },
 };
 
 export const viewport: Viewport = {

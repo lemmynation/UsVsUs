@@ -110,7 +110,7 @@ async function JoinContent({ params }: { params: PageProps<"/join/[code]">["para
         </p>
       </section>
       <JoinRoomForm code={preview.joinCode} />
-      <HowToPlay game={game} />
+      <HowToPlay game={game} mode={preview.mode} />
     </div>
   );
 }

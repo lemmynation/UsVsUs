@@ -1,16 +1,20 @@
 import { T } from "@/components/i18n/language";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { createHref, type GameMeta } from "@/lib/games";
+import { createHref, howToPlay, type GameMeta } from "@/lib/games";
 import { cn } from "@/lib/utils";
+import type { Mode } from "@/types/room";
 
 /** The steps of a game, folded away until someone wants them (no JS needed). `children` shows above the steps. */
 export function HowToPlay({
   game,
+  mode,
   open = false,
   children,
 }: {
   game: GameMeta;
+  /** Where it's known, since the rounds differ per mode. */
+  mode?: Mode;
   open?: boolean;
   children?: React.ReactNode;
 }) {
@@ -24,7 +28,7 @@ export function HowToPlay({
       </summary>
       {children}
       <ol className="text-muted-foreground flex list-decimal flex-col gap-2 pb-4 pl-5 text-base">
-        {game.howToPlay.map((step) => (
+        {howToPlay(game, mode).map((step) => (
           <li key={step}>
             <T text={step} />
           </li>
@@ -58,8 +62,12 @@ export function GameCard({ game, tilt = "left" }: { game: GameMeta; tilt?: "left
         </h3>
       </header>
       <p className="flex flex-wrap gap-1.5 text-sm font-semibold">
-        <span className="rounded-full bg-white/10 px-2.5 py-0.5">👥 <T text={game.players} /></span>
-        <span className="rounded-full bg-white/10 px-2.5 py-0.5">⏱ <T text={game.duration} /></span>
+        <span className="rounded-full bg-white/10 px-2.5 py-0.5">
+          👥 <T text={game.players} />
+        </span>
+        <span className="rounded-full bg-white/10 px-2.5 py-0.5">
+          ⏱ <T text={game.duration} />
+        </span>
       </p>
       <p className="text-lg">
         <T text={game.pitch} />

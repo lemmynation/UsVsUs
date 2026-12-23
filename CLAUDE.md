@@ -115,14 +115,17 @@ Do not introduce a new dependency unless it materially simplifies the implementa
   Done: home to results, both games, free questions and Mutation Machine cards (`content/i18n/`). Still English: party
   TV, premium screens, legal pages (on purpose), paid pack questions. Everything but Filipino is machine-translated (marked at the top of each file) and
   needs a native speaker's review. Share cards in CJK, Thai and Hindi rely on next/og fetching Noto fonts at render time.
-- **Growth & events (Phases 3–4)**: occasion landing pages live in `lib/occasions.ts` (copy only, `/play/<slug>`,
-  listed in `app/sitemap.ts`); only promise what the free game does. Invoiced events are unlocked with
+- **Growth & events (Phases 3–4)**: landing pages live in `lib/occasions.ts` (copy only, `/play/<slug>`,
+  listed in `app/sitemap.ts`); only promise what the free game does. Each needs its own purpose, free questions (by id)
+  and FAQ, never a near-copy; add its path to `reportPath` in `lib/analytics/measurement.ts`. Invoiced events are unlocked with
   `scripts/grant-pack.mjs` (provider `manual`, same `grant_entitlement`). `scripts/load-test.mjs` measures
   capacity against local or staging only, never production. Plans and triggers: `docs/phase-0` … `docs/phase-5-6`.
 - **SEO & AI search** (`lib/seo.ts`, `lib/faq.ts`): the home page carries schema.org JSON-LD (site, games, FAQ) and a
   visible FAQ; `/llms.txt` summarises the games, occasion pages and FAQ for AI assistants. All three read the same
   data, so a rule change (players, price, length) means updating `lib/faq.ts` too. Only state what the free game does.
-  Public pages set a canonical; private ones stay out via `robots.ts` or `noindex`.
+  Public pages use `pageMetadata` (canonical, link preview); private ones stay out via `robots.ts` or `noindex`. Keep public
+  text out of `<Suspense>`: crawlers without JavaScript only see the fallback. When public pages change, bump
+  `CONTENT_UPDATED` and run `scripts/indexnow.mjs` after the deploy. Owner steps: `docs/seo.md`.
 - **Legal pages** (`/terms`, `/privacy`, `components/legal/`): English only. Bump `LAST_UPDATED` when either changes; keep
   the storage, cookie and retention claims true.
 - **Preserved pages**: with Cache Components, Next keeps visited pages alive (hidden `<Activity>`), so state

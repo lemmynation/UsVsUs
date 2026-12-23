@@ -12,6 +12,8 @@ async function newPlayer(browser: Browser): Promise<Page> {
 async function hostRoom(page: Page, mode: "Couple" | "Friends" | "Circle", nickname: string): Promise<string> {
   await page.goto("/");
   await page.getByRole("link", { name: "Play Mind Match" }).click();
+  // The home page has links to couples pages too, so wait until it is gone.
+  await expect(page.getByRole("heading", { name: "Who's playing?" })).toBeVisible();
   await page.getByRole("link", { name: new RegExp(`^.?\\s*${mode}`) }).click();
   await expect(page.getByText(/You'll get a link to share once it's ready\. About \d+–\d+ min\./)).toBeVisible();
   await page.getByLabel("Your nickname").fill(nickname);

@@ -5,9 +5,10 @@ import { CHAOS_CONTENT } from "@/lib/chaos/content";
 import { CATEGORY_META } from "@/lib/game/presentation";
 import { ROASTS, translateRoast } from "@/lib/game/wrapped";
 import { faqItems } from "@/lib/faq";
-import { GAMES, HOME_DEMO } from "@/lib/games";
+import { GAMES, HOME_DEMO, howToPlay } from "@/lib/games";
 import { isLanguage, isLoaded, LANGUAGES, loadLanguage, translate, translatePrompt, type Language } from "@/lib/i18n";
-import { OCCASIONS } from "@/lib/occasions";
+import { occasions } from "@/lib/occasions";
+import { shortTitle } from "@/lib/seo";
 import { PACKS } from "@/lib/premium/catalog";
 import { ROOM_ERRORS, errorMessage } from "@/lib/rooms/errors";
 
@@ -28,6 +29,7 @@ function usedKeys(): string[] {
     g.example.label,
     ...g.example.lines,
     ...g.howToPlay,
+    ...howToPlay(g, "circle"),
     ...g.audiences.flatMap((a) => [a.label, a.players, a.tagline]),
   ]);
   const errors = [...Object.values(ROOM_ERRORS).map((e) => e.message), errorMessage("unknown")];
@@ -40,23 +42,29 @@ function usedKeys(): string[] {
     "guessed",
     "picked",
   ];
-  const occasions = OCCASIONS.flatMap((o) => [o.title, o.headline, o.pitch, ...o.points]);
+  const landing = occasions(true).flatMap((o) => [
+    o.title,
+    o.headline,
+    o.pitch,
+    ...o.points,
+    ...o.faq.flatMap((f) => [f.question, f.answer]),
+  ]);
   const faq = faqItems(true).flatMap((f) => [f.question, f.answer]);
   const packs = PACKS.flatMap((p) => [p.tagline, ...p.perks]);
   // Tab titles the phone translates. "Lobby", "My packs" read the same; legal, TV and admin stay English.
   const titles = [
-    "Us vs. Us — Free party game you play on your phones",
+    "Us vs. Us — Free online party game for couples and friends",
     "Start a game — Us vs. Us",
     "Join a game — Us vs. Us",
     "You're invited — Us vs. Us",
-    "For teams — Us vs. Us",
+    "Team-building game for work and events — Us vs. Us",
   ];
   return [
     ...results,
     ...inSource,
     ...games,
     ...errors,
-    ...occasions,
+    ...landing,
     ...faq,
     ...packs,
     ...titles,
@@ -104,6 +112,11 @@ describe("translations", () => {
       expect(Object.keys(content).filter((key) => merged[key] !== content[key] && !fine.includes(key))).toEqual([]);
     },
   );
+
+  it.each(Object.entries(DICTIONARIES))("%s keeps the brand at the end of landing-page titles", (_code, dictionary) => {
+    // Links to the pages cut it off (shortTitle).
+    for (const o of occasions(true)) expect(shortTitle(dictionary[o.title])).not.toBe(dictionary[o.title]);
+  });
 
   it("keeps unsupported language keys out of the loader and its cache", async () => {
     for (const key of ["unknown", "en-PH", "FIL", ...Object.getOwnPropertyNames(Object.prototype)]) {
