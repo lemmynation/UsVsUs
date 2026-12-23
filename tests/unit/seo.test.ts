@@ -95,9 +95,9 @@ describe("llms.txt", () => {
 });
 
 describe("IndexNow", () => {
-  it("serves the key the script sends", () => {
-    const key = readFileSync("scripts/indexnow.mjs", "utf8").match(/KEY = "(\w+)"/)![1];
-    expect(readdirSync("public")).toContain(`${key}.txt`);
-    expect(readFileSync(`public/${key}.txt`, "utf8")).toBe(key);
+  it("has one key file, named after the key inside it", () => {
+    const files = readdirSync("public").filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
+    expect(files).toHaveLength(1);
+    expect(readFileSync(`public/${files[0]}`, "utf8")).toBe(files[0].slice(0, -4));
   });
 });

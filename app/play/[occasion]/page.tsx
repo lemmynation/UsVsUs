@@ -24,6 +24,8 @@ const findOccasion = (slug: string) => occasions(chainReactionsEnabled()).find((
 
 /** Unknown addresses wait for the finished page, so notFound() can still answer 404 (a streamed page is always 200). */
 export const ensureStatic = "navigation";
+/** The page loads whole rather than behind a placeholder (see OccasionPage), so skip that check in development. */
+export const instant = false;
 
 export function generateStaticParams() {
   return occasions(chainReactionsEnabled()).map((o) => ({ occasion: o.slug }));
