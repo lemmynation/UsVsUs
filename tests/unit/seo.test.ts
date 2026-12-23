@@ -94,6 +94,13 @@ describe("llms.txt", () => {
   });
 });
 
+describe("Google Search Console", () => {
+  it("keeps the file that proves we own the site", () => {
+    const file = "google50f7f50de8a858ec.html";
+    expect(readFileSync(`public/${file}`, "utf8").trim()).toBe(`google-site-verification: ${file}`);
+  });
+});
+
 describe("IndexNow", () => {
   it("has one key file, named after the key inside it", () => {
     const files = readdirSync("public").filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
