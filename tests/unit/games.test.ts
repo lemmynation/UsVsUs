@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { audienceFor, createHref, GAMES, gameForExperience } from "@/lib/games";
+import { ROUND_LINEUP } from "@/lib/game/engines";
+import { audienceFor, createHref, GAMES, gameForExperience, howToPlay } from "@/lib/games";
 import { MODE_RULES } from "@/lib/rooms/rules";
 
 describe("home games", () => {
@@ -18,6 +19,14 @@ describe("home games", () => {
         );
       }
     }
+  });
+
+  it("only promises a guessing round to modes that play one", () => {
+    for (const mode of ["couple", "friends", "circle"] as const) {
+      const guesses = howToPlay(GAMES.quiz, mode).some((step) => step.includes("guess"));
+      expect(guesses, mode).toBe(ROUND_LINEUP[mode].includes("mind_reader"));
+    }
+    expect(howToPlay(GAMES.chaos, "circle")).toBe(GAMES.chaos.howToPlay);
   });
 
   it("builds create links that keep old ?mode= links meaning Mind Match", () => {

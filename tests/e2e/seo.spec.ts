@@ -3,15 +3,34 @@ import { closeExtraPhones } from "./helpers";
 
 test.afterEach(closeExtraPhones);
 
+const SLUGS = [
+  "couples",
+  "long-distance",
+  "best-friends",
+  "most-likely-to",
+  "this-or-that",
+  "drawing-game",
+  "barkada",
+  "family",
+  "christmas-party",
+];
+
 test("search engines and AI assistants can read what the game is", async ({ page, request }) => {
   await page.goto("/");
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "");
-  expect(ld["@graph"].map((n: { "@type": string }) => n["@type"])).toEqual(["WebSite", "WebApplication", "FAQPage"]);
+  expect(ld["@graph"].map((n: { "@type": string | string[] }) => n["@type"])).toEqual([
+    "Organization",
+    "WebSite",
+    ["VideoGame", "WebApplication"],
+    "FAQPage",
+  ]);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/$/);
 
   const html = await (await request.get("/")).text();
-  for (const slug of ["couples", "barkada", "family", "christmas-party"]) {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const slug of SLUGS) {
     expect(html).toContain(`href="/play/${slug}"`);
+    expect(sitemap).toContain(`/play/${slug}</loc>`);
   }
 
   // The FAQ is on the page, not only in the structured data.
@@ -44,4 +63,27 @@ test("campaign preview stays within a 320px phone viewport at its widest animati
     });
     expect(widths).toEqual([320, 320]);
   }
+});
+
+test("landing pages are readable without JavaScript, and unknown ones are a real 404", async ({ browser, request }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const slug of SLUGS) {
+    await page.goto(`/play/${slug}`);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("region", { name: /Sample questions|Changes to watch out for/ })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Questions people ask" })).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`/play/${slug}$`));
+  }
+  await context.close();
+  expect((await request.get("/play/not-a-page")).status()).toBe(404);
+});
+
+test("a landing page starts the right room", async ({ page }) => {
+  await page.goto("/play/best-friends");
+  await page.getByRole("link", { name: /Start a game/ }).click();
+  await expect(page).toHaveURL(/\/create\?game=quiz&mode=friends$/);
+  await page.goto("/play/drawing-game");
+  await page.getByRole("link", { name: /Start a game/ }).click();
+  await expect(page).toHaveURL(/\/create\?game=chaos$/);
 });

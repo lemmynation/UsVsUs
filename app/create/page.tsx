@@ -10,9 +10,15 @@ import { ModePicker } from "@/components/room/mode-card";
 import { chainReactionsEnabled } from "@/lib/env";
 import { createHref, GAMES, type GameKey } from "@/lib/games";
 import { MODE_META } from "@/lib/modes";
+import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-export const metadata = { title: "Start a game — Us vs. Us" };
+export const metadata = pageMetadata({
+  title: "Start a game — Us vs. Us",
+  description:
+    "Open a free room, share the link, and play on your own phones. For couples, two friends or a group of 3–10.",
+  path: "/create",
+});
 
 export default function CreatePage(props: PageProps<"/create">) {
   return (
@@ -76,7 +82,7 @@ async function CreateContent({ searchParams }: { searchParams: PageProps<"/creat
         </p>
       </div>
       <CreateRoomForm mode={audience.mode} experience={game.experience} label={audience.label} />
-      <HowToPlay game={game} />
+      <HowToPlay game={game} mode={audience.mode} />
     </div>
   );
 }

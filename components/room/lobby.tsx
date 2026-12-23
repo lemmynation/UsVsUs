@@ -347,7 +347,7 @@ export function Lobby({
           )}
 
           {/* People who came in by link never saw the home page: explain the game here too. */}
-          <HowToPlay game={gameMeta} />
+          <HowToPlay game={gameMeta} mode={room.mode} />
 
           {actionError && (
             <p role="alert" className="text-destructive text-base">

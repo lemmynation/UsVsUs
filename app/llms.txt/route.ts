@@ -1,7 +1,7 @@
 import { chainReactionsEnabled } from "@/lib/env";
 import { faqItems } from "@/lib/faq";
 import { GAMES } from "@/lib/games";
-import { OCCASIONS } from "@/lib/occasions";
+import { occasions } from "@/lib/occasions";
 import { llmsText } from "@/lib/seo";
 import { siteOrigin } from "@/lib/site";
 
@@ -9,7 +9,7 @@ import { siteOrigin } from "@/lib/site";
 export function GET() {
   const chaos = chainReactionsEnabled();
   const games = chaos ? [GAMES.quiz, GAMES.chaos] : [GAMES.quiz];
-  return new Response(llmsText(siteOrigin(), games, OCCASIONS, faqItems(chaos)), {
+  return new Response(llmsText(siteOrigin(), games, occasions(chaos), faqItems(chaos)), {
     headers: { "content-type": "text/plain; charset=utf-8" },
   });
 }

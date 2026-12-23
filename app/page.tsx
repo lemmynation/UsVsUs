@@ -4,16 +4,19 @@ import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
 import { PageShell } from "@/components/layout/page-shell";
 import { TrackOnMount } from "@/components/analytics/track-on-mount";
+import { FaqList } from "@/components/home/faq-list";
 import { GameCard } from "@/components/home/game-card";
 import { HeroDemo } from "@/components/home/hero-demo";
 import { LandingFx } from "@/components/home/landing-fx";
+import { OccasionLinks } from "@/components/home/occasion-links";
 import { VersusBackdrop } from "@/components/home/versus-backdrop";
+import { CONTACT_EMAIL } from "@/components/legal/legal-page";
 import { JoinCodeForm } from "@/components/room/join-code-form";
 import { chainReactionsEnabled } from "@/lib/env";
 import { faqItems } from "@/lib/faq";
 import { createHref, GAMES } from "@/lib/games";
 import { homeStructuredData, jsonLd } from "@/lib/seo";
-import { OCCASIONS } from "@/lib/occasions";
+import { occasions } from "@/lib/occasions";
 import { siteOrigin } from "@/lib/site";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -24,7 +27,12 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function LandingPage() {
   const chaos = chainReactionsEnabled();
   const faq = faqItems(chaos);
-  const structuredData = homeStructuredData(siteOrigin(), chaos ? [GAMES.quiz, GAMES.chaos] : [GAMES.quiz], faq);
+  const structuredData = homeStructuredData(
+    siteOrigin(),
+    chaos ? [GAMES.quiz, GAMES.chaos] : [GAMES.quiz],
+    faq,
+    CONTACT_EMAIL,
+  );
 
   return (
     <PageShell className="gap-10">
@@ -49,6 +57,9 @@ export default function LandingPage() {
               ),
             }}
           />
+        </p>
+        <p className="text-muted-foreground text-lg text-balance">
+          <T text="A free party game for couples, friends and family" />
         </p>
         <HeroDemo />
         {/* Straight into Mind Match's "Who's playing?": one tap from the home page to choosing a room. */}
@@ -93,36 +104,14 @@ export default function LandingPage() {
         {chaos && <GameCard game={GAMES.chaos} tilt="right" />}
       </section>
 
-      <nav aria-label="Games by occasion" className="flex flex-col items-start gap-1">
-        {OCCASIONS.map((occasion) => (
-          <Link
-            key={occasion.slug}
-            href={`/play/${occasion.slug}`}
-            className="inline-flex min-h-11 items-center underline"
-          >
-            <T text={occasion.headline} />
-          </Link>
-        ))}
+      <nav aria-labelledby="occasions-heading" className="flex flex-col gap-3">
+        <h2 id="occasions-heading" className="font-heading text-xl font-extrabold">
+          <T text="Find a game for your group" />
+        </h2>
+        <OccasionLinks links={occasions(chaos).map(({ slug, emoji, title }) => ({ slug, emoji, title }))} />
       </nav>
 
-      <section aria-labelledby="faq-heading" className="flex flex-col gap-3">
-        <h2 id="faq-heading" className="font-heading text-xl font-extrabold">
-          <T text="Questions people ask" />
-        </h2>
-        {faq.map((item) => (
-          <details key={item.question} className="bg-card group rounded-2xl px-4">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 text-base font-semibold [&::-webkit-details-marker]:hidden">
-              <T text={item.question} />
-              <span aria-hidden className="text-muted-foreground transition-transform group-open:rotate-180">
-                ▾
-              </span>
-            </summary>
-            <p className="text-muted-foreground pb-4 text-base">
-              <T text={item.answer} />
-            </p>
-          </details>
-        ))}
-      </section>
+      <FaqList items={faq} />
 
       <section
         aria-labelledby="support-heading"

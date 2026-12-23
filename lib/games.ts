@@ -115,6 +115,16 @@ export const GAMES: Record<GameKey, GameMeta> = {
   },
 };
 
+/** The how-to steps for a mode. Circle's Mind Match has no guessing round (ROUND_LINEUP): it votes twice instead. */
+export const howToPlay = (game: GameMeta, mode?: Mode): string[] =>
+  game.key === "quiz" && mode === "circle"
+    ? game.howToPlay.map((step, i) =>
+        i === 1
+          ? `${GAME_CONFIG.rounds} rounds, ${GAME_CONFIG.questionsPerRound} quick questions each: vote on who's most likely to, pick This or That, then vote again.`
+          : step,
+      )
+    : game.howToPlay;
+
 export const gameForExperience = (experience: Experience): GameMeta =>
   experience === "chain_reactions" ? GAMES.chaos : GAMES.quiz;
 
