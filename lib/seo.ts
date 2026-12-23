@@ -56,6 +56,12 @@ export function homeStructuredData(origin: string, games: GameMeta[], faq: FaqIt
         url: `${origin}/`,
         logo: `${origin}/apple-icon`,
         email,
+        // Our own public profiles; add one only once it opens for people who aren't signed in.
+        sameAs: [
+          "https://www.youtube.com/@playusvsus2",
+          "https://www.tiktok.com/@_usvsus",
+          "https://www.facebook.com/Playusvsuscom",
+        ],
       },
       {
         "@type": "WebSite",
