@@ -28,3 +28,5 @@ Combined local QA uses only synthetic data. Keep authorization, recovery, hostin
 
 2026-12-26 | e2571bd | First pick on Barkada and This or That. Choice stays in React memory. Share uses fixed text and a literal public URL only after a tap. No room, query passthrough, player identity, durable storage, schema change or consent change. Two static campaign labels added. Existing hosting hold H01 remains open. See tests/e2e/first-pick.spec.ts for private fallback, width and route coverage. Release through protected review only.
 2026-12-26 | Follow-up to #72. Disable practice choices until the client is interactive. No change in transmitted data. Covered by the script-disabled and mobile tests in first-pick.spec.ts.
+
+- 2026-12-26 • growth/finish-audit fa6d998 from c7d08cf. Round scoreboard uses the reveal safe area and existing translated labels. No authorization, persistence, event, cookie or billing changes. Guest has no finish control. The Couple game regression checks host access on a 360 by 640 screen through 15 reveals. Existing room controls and register dispositions remain applicable. PR linked in branch history.

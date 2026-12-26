@@ -33,10 +33,10 @@ export function RoundEnd(props: GameScreenProps) {
         </h2>
         {room.mode === "circle" ? <Badges view={props.view} /> : <Standings view={props.view} showRound />}
       </section>
-      <div className="mt-auto flex flex-col">
+      <div className="bg-background sticky bottom-0 z-10 mt-auto flex flex-col pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <HostAdvance
           {...props}
-          label={lastRound ? t("Finish game") : t("Next round")}
+          label={lastRound ? `${t("Finish game")} · ${t("See results")}` : t("Next round")}
           waiting={
             lastRound ? msg("Waiting for {name} to finish…") : msg("Waiting for {name} to start the next round…")
           }
