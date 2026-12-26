@@ -13,6 +13,8 @@ Use the production HTTPS origin and a public landing page. The primary fields ar
 
 The application accepts exact public labels in lib/analytics/campaign.ts. Add newly approved labels there before distributing a campaign. Arbitrary strings that happen to look like slugs may still contain private information. Unrecognized values are omitted or grouped. Older campaigns xmas_awards_1206 and sunday-fam and medium social are accepted to preserve existing links.
 
+Recurring social series (from December 14, 2026) follow one rule instead of new list entries: utm_campaign is <series>_<MMDD> and utm_content is <series>_<YYYYMMDD>, where series is one of guess_their_answer, the_verdict, sabotage_gallery, this_or_that, receipts or host_notes (campaignSeries in the same file) and the date is a real calendar date. Anything else in those positions (another word, a name, an impossible date, a campaign label in the content field) is dropped. A new series is a code change, reviewed like a new label.
+
 Example expected to survive creation, joining and normal completion in a consented visit:
 
 ```text
