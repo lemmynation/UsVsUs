@@ -32,3 +32,5 @@ Combined local QA uses only synthetic data. Keep authorization, recovery, hostin
 2026-12-26 | Follow-up to #72. Disable practice choices until the client is interactive. No change in transmitted data. Covered by the script-disabled and mobile tests in first-pick.spec.ts.
 
 - 2026-12-26 • growth/finish-audit fa6d998 from c7d08cf. Round scoreboard uses the reveal safe area and existing translated labels. No authorization, persistence, event, cookie or billing changes. Guest has no finish control. The Couple game regression checks host access on a 360 by 640 screen through 15 reveals. Existing room controls and register dispositions remain applicable. PR linked in branch history.
+
+- 2026-12-26 • growth/couple-preview 18d579f from 6e29699. Existing local preview extended to Couples. No transmitted choice, query, user ID or change to cookies, analytics, hosting eligibility or payments. The new first-pick regression asserts identical user-initiated text for both answers, private parameter exclusion and the Couple host route. Existing controls and register unchanged. See protected PR for this branch.
