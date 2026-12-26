@@ -1,10 +1,16 @@
 "use client";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useLanguage } from "@/components/i18n/language";
 import { HeroDemo } from "./hero-demo";
 
+// The static page can paint before React attaches its click handlers.
+const subscribe = () => () => {};
+const ready = () => true;
+const pending = () => false;
+
 export function FirstPick({ slug }: { slug: string }) {
   const language = useLanguage();
+  const interactive = useSyncExternalStore(subscribe, ready, pending);
   const [pick, setPick] = useState<number | null>(null);
   const [fallback, setFallback] = useState("");
   const [copied, setCopied] = useState(false);
@@ -38,8 +44,9 @@ export function FirstPick({ slug }: { slug: string }) {
           <button
             type="button"
             key={i}
+            disabled={!interactive}
             aria-pressed={pick === i}
-            className="flex-1 rounded-2xl border-2 p-3 font-bold aria-pressed:bg-(--us-yellow) aria-pressed:text-(--us-ink)"
+            className="flex-1 rounded-2xl border-2 p-3 font-bold disabled:opacity-50 aria-pressed:bg-(--us-yellow) aria-pressed:text-(--us-ink)"
             onClick={() => {
               setPick(i);
               setCopied(false);
@@ -51,13 +58,17 @@ export function FirstPick({ slug }: { slug: string }) {
         ))}
       </div>
       <div aria-live="polite" className="mt-3 text-sm">
-        {pick === null
+        {!interactive
           ? ph
-            ? "Pumili ng isa."
-            : "Tap one to try it."
-          : ph
-            ? "Sino ang makahuhula? Lihim ang sagot mo."
-            : "Who could guess that? Your choice stays private."}
+            ? "Sandali lang…"
+            : "Getting ready…"
+          : pick === null
+            ? ph
+              ? "Pumili ng isa."
+              : "Tap one to try it."
+            : ph
+              ? "Sino ang makahuhula? Lihim ang sagot mo."
+              : "Who could guess that? Your choice stays private."}
       </div>
       {pick !== null && (
         <button type="button" className="mt-2 min-h-11 font-bold underline" onClick={challenge}>
