@@ -14,15 +14,32 @@ export function FirstPick({ slug }: { slug: string }) {
   const [pick, setPick] = useState<number | null>(null);
   const [fallback, setFallback] = useState("");
   const [copied, setCopied] = useState(false);
-  if (!["en", "fil"].includes(language) || !["this-or-that", "barkada"].includes(slug)) return <HeroDemo />;
+  const pair = slug === "couples";
+  if (!["en", "fil"].includes(language) || !(pair || ["this-or-that", "barkada"].includes(slug))) return <HeroDemo />;
   const ph = language === "fil";
-  const labels = ph ? ["Dagat", "Bundok"] : ["Beach", "Mountains"];
-  const question = ph ? "Saan mo gustong pumunta?" : "Your next trip. Where are you going?";
+  const labels = pair
+    ? ph
+      ? ["Kakainin ko", "Ibibigay ko"]
+      : ["Eat it", "Offer it"]
+    : ph
+      ? ["Dagat", "Bundok"]
+      : ["Beach", "Mountains"];
+  const question = pair
+    ? ph
+      ? "Huling piraso ng pizza. Anong gagawin mo?"
+      : "One slice of pizza left. Your move?"
+    : ph
+      ? "Saan mo gustong pumunta?"
+      : "Your next trip. Where are you going?";
   async function challenge() {
     const url = "https://playusvsus.com/play/" + slug + "?utm_source=invite&utm_medium=share&utm_campaign=first_pick";
-    const text = ph
-      ? "Dagat o bundok? Hulaan mo ang pinili ko!"
-      : "Beach or mountains? Guess my pick before I tell you.";
+    const text = pair
+      ? ph
+        ? "Huling piraso ng pizza. Kakainin ko o ibibigay ko sa iyo? Hulaan mo!"
+        : "Last slice of pizza. Would I eat it or offer it to you? Guess before I tell you."
+      : ph
+        ? "Dagat o bundok? Hulaan mo ang pinili ko!"
+        : "Beach or mountains? Guess my pick before I tell you.";
     try {
       if (navigator.share) {
         await navigator.share({ text, url });
@@ -53,7 +70,7 @@ export function FirstPick({ slug }: { slug: string }) {
               setFallback("");
             }}
           >
-            {i ? "⛰️" : "🏝️"} {label}
+            {pair ? (i ? "💝" : "🍕") : i ? "⛰️" : "🏝️"} {label}
           </button>
         ))}
       </div>
@@ -66,9 +83,13 @@ export function FirstPick({ slug }: { slug: string }) {
             ? ph
               ? "Pumili ng isa."
               : "Tap one to try it."
-            : ph
-              ? "Sino ang makahuhula? Lihim ang sagot mo."
-              : "Who could guess that? Your choice stays private."}
+            : pair
+              ? ph
+                ? "Pahulaan sa partner mo! Tanong lang ang ibabahagi. Gumawa ng room para maglaro kayong dalawa."
+                : "Let your partner guess in chat. Only the question is shared. Start a game to get a room for two."
+              : ph
+                ? "Sino ang makahuhula? Lihim ang sagot mo."
+                : "Who could guess that? Your choice stays private."}
       </div>
       {pick !== null && (
         <button type="button" className="mt-2 min-h-11 font-bold underline" onClick={challenge}>
