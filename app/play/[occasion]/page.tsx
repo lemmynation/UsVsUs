@@ -54,7 +54,7 @@ export default async function OccasionPage({ params }: PageProps<"/play/[occasio
   const others = occasions(chainReactionsEnabled()).filter((o) => o !== occasion);
 
   return (
-    <PageShell className="gap-8">
+    <PageShell className="gap-8 [@media(max-height:740px)]:gap-5">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(occasionStructuredData(siteOrigin(), occasion)) }}
@@ -63,11 +63,11 @@ export default async function OccasionPage({ params }: PageProps<"/play/[occasio
       <LandingFx />
       <Wordmark className="self-start" />
 
-      <section className="flex flex-col items-center gap-5 text-center">
-        <h1 className="font-heading text-3xl leading-tight font-extrabold text-balance">
+      <section className="flex flex-col items-center gap-5 text-center [@media(max-height:740px)]:gap-3">
+        <h1 className="font-heading text-3xl leading-tight font-extrabold text-balance [@media(max-height:740px)]:text-2xl">
           {occasion.emoji} <T text={occasion.headline} />
         </h1>
-        <p className="text-muted-foreground text-lg">
+        <p className="text-muted-foreground text-lg [@media(max-height:620px)]:order-last [@media(max-height:740px)]:text-base">
           <T text={occasion.pitch} />
         </p>
         {/* The demo plays a quiz round, so the drawing game goes without. */}

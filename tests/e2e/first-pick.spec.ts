@@ -1,4 +1,21 @@
 import { expect, test } from "@playwright/test";
+
+test("small phones keep the room link in view after a practice answer @layout", async ({ page }) => {
+  for (const [slug, choice, mode] of [
+    ["couples", "Eat it", "couple"],
+    ["barkada", "Beach", "circle"],
+  ]) {
+    await page.goto("/play/" + slug);
+    await page.evaluate(() => document.fonts.ready);
+    await page.getByRole("button", { name: new RegExp(choice) }).click();
+    await expect(page.getByText(/Only the question is shared/)).toBeVisible();
+    const host = page.getByRole("link", { name: /Start a game/ });
+    await expect(host).toHaveAttribute("href", "/create?game=quiz&mode=" + mode);
+    await expect(host).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: "Share the question" })).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test("couples share a question without revealing the choice @layout", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "share", { value: undefined });
