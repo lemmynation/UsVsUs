@@ -53,9 +53,9 @@ export function FirstPick({ slug }: { slug: string }) {
     }
   }
   return (
-    <div className="w-full rounded-3xl border-2 border-current p-4 text-center">
+    <div className="w-full rounded-3xl border-2 border-current p-4 text-center [@media(max-height:740px)]:p-3">
       <p className="text-xs font-bold tracking-widest uppercase">{ph ? "Subukan muna" : "Practice question"}</p>
-      <p className="font-heading my-3 text-xl font-bold">{question}</p>
+      <p className="font-heading my-3 text-xl font-bold [@media(max-height:740px)]:my-2">{question}</p>
       <div className="flex gap-3">
         {labels.map((label, i) => (
           <button
@@ -83,13 +83,9 @@ export function FirstPick({ slug }: { slug: string }) {
             ? ph
               ? "Pumili ng isa."
               : "Tap one to try it."
-            : pair
-              ? ph
-                ? "Pahulaan sa partner mo! Tanong lang ang ibabahagi. Gumawa ng room para maglaro kayong dalawa."
-                : "Let your partner guess in chat. Only the question is shared. Start a game to get a room for two."
-              : ph
-                ? "Sino ang makahuhula? Lihim ang sagot mo."
-                : "Who could guess that? Your choice stays private."}
+            : ph
+              ? "Tanong lang ang ibabahagi. Gumawa ng room para makakuha ng invite link."
+              : "Only the question is shared. Start a game to get an invite link."}
       </div>
       {pick !== null && (
         <button type="button" className="mt-2 min-h-11 font-bold underline" onClick={challenge}>
