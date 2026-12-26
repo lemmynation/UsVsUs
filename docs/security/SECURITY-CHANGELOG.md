@@ -25,3 +25,5 @@ Engineering and security review. All entries are drafts with no deployment recei
 | [#67](https://github.com/lemmynation/UsVsUs/pull/67) a221f18 | T6. Hosted fixture and webhook-only configuration denial checks. Commercial activation stays separately gated. |
 
 Combined local QA uses only synthetic data. Keep authorization, recovery, hosting, release checks, protected previews and an approved rollback target as independent conditions. Revert the report before the collector. No database rollback follows from a code revert.
+
+2026-12-26 | e2571bd | First pick on Barkada and This or That. Choice stays in React memory. Share uses fixed text and a literal public URL only after a tap. No room, query passthrough, player identity, durable storage, schema change or consent change. Two static campaign labels added. Existing hosting hold H01 remains open. See tests/e2e/first-pick.spec.ts for private fallback, width and route coverage. Release through protected review only.

@@ -5,7 +5,7 @@ import { TrackOnMount } from "@/components/analytics/track-on-mount";
 import { Wordmark } from "@/components/brand/wordmark";
 import { FaqList } from "@/components/home/faq-list";
 import { HowToPlay } from "@/components/home/game-card";
-import { HeroDemo } from "@/components/home/hero-demo";
+import { FirstPick } from "@/components/home/first-pick";
 import { LandingFx } from "@/components/home/landing-fx";
 import { OccasionLinks } from "@/components/home/occasion-links";
 import { T } from "@/components/i18n/language";
@@ -71,7 +71,7 @@ export default async function OccasionPage({ params }: PageProps<"/play/[occasio
           <T text={occasion.pitch} />
         </p>
         {/* The demo plays a quiz round, so the drawing game goes without. */}
-        {occasion.game === "quiz" && <HeroDemo />}
+        {occasion.game === "quiz" && <FirstPick slug={occasion.slug} />}
         <Link
           href={createHref(occasion.game, occasion.mode)}
           className={cn(buttonVariants({ size: "lg" }), "press-3d w-full text-xl")}
