@@ -1,5 +1,7 @@
 # Security changelog
 
+- 2026-12-26 • growth/public-availability 86917d3. M1/M4. Standard Linux runner on the public repository, no permissions, checkout, secrets, artifacts or player actions. Fixed HTTPS destinations only. The workflow checks visible page markers and reports failures to Actions. Review alongside existing alerts. Disable the schedule by reverting this file if hosting or repository visibility changes.
+
 ## v1.0 | 2026-12-20
 
 - Established the verified application snapshot at 9a1cd49 after [#56](https://github.com/lemmynation/UsVsUs/pull/56) and [#57](https://github.com/lemmynation/UsVsUs/pull/57). Imported eight fixes and retained follow-up IDs.
