@@ -90,6 +90,7 @@ test("Couple: a full game through all three game types ends with a Game Score wi
   test.setTimeout(180_000);
   const { host, guests } = await startGame(browser, "Couple", ["Ana"]);
   const [guest] = guests;
+  await host.setViewportSize({ width: 360, height: 640 });
   const prompts = new Set<string>();
   const roundTitles = ["Mind Reader", "This or That", "Who's More Likely"];
 
@@ -103,13 +104,16 @@ test("Couple: a full game through all three game types ends with a Game Score wi
       await answerFirst(host);
       await answerFirst(guest);
       const next = host.getByRole("button", { name: q < 5 ? "Next question" : "End round" });
-      await expect(next).toBeVisible();
+      await expect(next).toBeInViewport({ ratio: 0.95 });
       await expectPhoneFriendly(host);
       await next.click();
     }
     await expect(guest.getByRole("heading", { name: `Round ${round} done!` })).toBeVisible();
     await expect(guest.getByRole("list", { name: "Game Score" })).toBeVisible();
-    await host.getByRole("button", { name: round < 3 ? "Next round" : "Finish game" }).click();
+    const advance = host.getByRole("button", { name: round < 3 ? "Next round" : "Finish game · See results" });
+    await expect(advance).toBeInViewport({ ratio: 0.95 });
+    await expect(guest.getByRole("button", { name: "Finish game" })).toHaveCount(0);
+    await advance.click();
   }
 
   // Ana guessed 3 Mind Reader questions to Lem's 2, so Ana wins (925 to 825).

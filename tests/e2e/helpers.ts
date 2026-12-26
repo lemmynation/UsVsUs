@@ -57,7 +57,7 @@ export async function playToEnd(host: Page, players: Page[]) {
   // question like "Who's most likely to win…" would match them.
   const wrapped = host.getByText(/· Wrapped$/);
   const hostButton = host.getByRole("button", {
-    name: /^(Start round|Next question|End round|Next round|Finish game)$/,
+    name: /^(Start round|Next question|End round|Next round|Finish game · See results)$/,
   });
   for (let i = 0; i < 80; i++) {
     await expect(wrapped.or(hostButton).or(options(host).first())).toBeVisible();
