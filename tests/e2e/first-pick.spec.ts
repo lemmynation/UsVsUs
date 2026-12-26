@@ -14,3 +14,11 @@ test("private first pick and optional copy @layout", async ({ page }) => {
   await page.getByRole("link", { name: /Start a game/ }).click();
   await expect(page).toHaveURL(/create/);
 });
+
+test("practice waits for hydration but hosting stays linked", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  await page.goto("/play/this-or-that");
+  await expect(page.getByRole("button", { name: /Beach/ })).toBeDisabled();
+  await expect(page.getByRole("link", { name: /Start a game/ })).toHaveAttribute("href", /create/);
+  await page.close();
+});
