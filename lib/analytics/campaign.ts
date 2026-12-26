@@ -16,6 +16,8 @@ export const campaignValues = {
   ],
   medium: ["organic_social", "organic", "referral", "invite", "social", "share", "card", "dare", "paid_social"],
   campaign: [
+    "first_pick",
+    "barkada_2026",
     "christmas_2026",
     "xmas_awards_1206",
     "sunday-fam",

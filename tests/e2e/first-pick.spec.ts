@@ -1,0 +1,16 @@
+import { expect, test } from "@playwright/test";
+test("private first pick and optional copy @layout", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "share", { value: undefined });
+    Object.defineProperty(navigator, "clipboard", { value: undefined });
+  });
+  await page.goto("/play/barkada?utm_content=private");
+  await page.getByRole("button", { name: /Beach/ }).click();
+  await page.getByRole("button", { name: "Share the question" }).click();
+  await expect(page.getByRole("textbox", { name: "Copy challenge" })).toHaveValue(
+    "Beach or mountains? Guess my pick before I tell you. https://playusvsus.com/play/barkada?utm_source=invite&utm_medium=share&utm_campaign=first_pick",
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  await page.getByRole("link", { name: /Start a game/ }).click();
+  await expect(page).toHaveURL(/create/);
+});
