@@ -129,6 +129,13 @@ export default function LandingPage() {
         </p>
       </section>
 
+      <p className="text-muted-foreground mx-auto max-w-sm text-center text-sm">
+        Us vs. Us is owned and operated by XWATERLEMON SOFTWARE DEVELOPMENT SERVICE.{" "}
+        <Link href="/premium" className="underline underline-offset-4">
+          See planned pricing
+        </Link>
+      </p>
+
       <footer className="text-muted-foreground mt-auto flex justify-center gap-6 text-sm">
         <Link href="/teams" className="inline-flex min-h-11 items-center underline underline-offset-4">
           <T text="For teams" />
