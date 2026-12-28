@@ -98,18 +98,32 @@ Sources: Vercel team activity log, project settings, GitHub deployment records a
 | Invites | invite / invite |
 | QA | internal_qa / referral |
 
-## Promotion procedure (needs the owner's final approval)
+## Go-live record
 
-1. Merge PR 51 once CI is green. With automatic assignment off, `main` builds a production deployment that does
-   **not** take playusvsus.com.
-2. Read the GA4 ID built into that deployment's bundle. It must equal the Measurement ID of the GA4 web stream for
-   playusvsus.com (GA4 → Admin → Data streams).
-3. Owner approves. Promote it: Vercel → Deployments → the `main` deployment → **Promote**, or the Vercel CLI.
-4. Within 10 minutes:
-   - `curl -I https://playusvsus.com/analytics-frame.html` returns 200.
-   - In a fresh browser, open `https://playusvsus.com/?utm_source=internal_qa&utm_medium=referral&utm_campaign=internal_qa`
-     and click Allow.
-   - Network shows GA `collect` and Vercel `/view`, with no room ID, join code or nickname.
-   - GA4 Realtime shows the visit.
-5. Rollback if needed: promote `dpl_AnWbUUrVhnkkYCRBgfEqr27Geha4` (ef41bd0) again.
-6. Tell marketing the promotion time. Phase 1 labels before it were dropped.
+- **Live since 6 December 2026, 11:25 PM PHT** (15:25 UTC). Deployment `dpl_BooK8ZoJK9x5E8nHUYJ2u2YWQmoz`, commit
+  `d7361a5`.
+  - A first build of `d7361a5` (`dpl_937aqYWZQt5PijQHc4xnh6EA6qqX`) had an empty GA4 ID. After the owner set the ID,
+    `main` was rebuilt without the build cache. The rebuild contains `G-5N18G3RC54`.
+- Automatic production deploys were turned back on by the promotion (`autoAssignCustomDomains=true`). To roll back,
+  promote `dpl_AnWbUUrVhnkkYCRBgfEqr27Geha4`.
+- `scripts/smoke.mjs` against production: 21/21 PASS.
+- Production `internal_qa` browser run: two Playwright phones, both allowing analytics, played a full Couple game
+  (twice).
+  - Nothing was sent before consent.
+  - GA4 received `page_view`, `create_game_click`, `game_created`, `invite_opened`, `join_game_click`,
+    `game_joined`, `game_started`, `premium_viewed` and `game_completed`, all with `cs/cm/cn=internal_qa`.
+  - Paths were masked (`/room`, `/join/invite`). The room ID, join code and nicknames appeared in no request.
+  - Privacy flags on every hit: `gcs=G101`, `npa=1`, `ngs`.
+  - First-party `events` credited both games to `internal_qa`, from landing through completion.
+- Vercel (built-in browser, consented): `/…/view` and Speed Insights `/…/vitals` returned 200. Vercel's script
+  skips automated browsers, so Playwright cannot show those requests.
+- **Owner setting outstanding.** The GA4 web stream has Enhanced measurement and automatic user-provided data
+  detection turned on, which `OWNER-SETUP.md` says to turn off.
+  - Effect: one extra automatic `page_view` per page load, reported at `/analytics-frame.html` with no campaign.
+  - With the same tag code, an unrelated ID does not send it (tested with collect requests blocked), so it is not a
+    code defect.
+  - The frame is an empty page, so this sends no private data. Turn both settings off in GA4 Admin; no redeploy is
+    needed.
+- QA rows to exclude: 11:25–11:34 PM PHT on 6 December.
+  - The `internal_qa` games and landings.
+  - Two untagged smoke rooms at 11:25:42–11:25:46 PM.
